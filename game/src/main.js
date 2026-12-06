@@ -11,6 +11,7 @@ import { on, EVENTS } from './core/events.js';
 import { buildArena } from './world/arena.js';
 import { setupLighting } from './world/lighting.js';
 import { dressArena } from './world/assetDresser.js';
+import { Villagers } from './world/villagers.js';
 import { PLAYER_SPAWN, HAGE_LAYOUT } from './data/arenas/hage.js';
 import { SPAWNS } from './data/waves/ch1.js';
 import { ASTA } from './data/characters/asta.js';
@@ -74,6 +75,7 @@ cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
 const ctx = { scene, world, combat, projectiles, vfx, fx, director, player };
 const spawner = new Spawner(ctx, SPAWNS);
 const lockOn = new LockOn(cam, player, director);
+const villagers = new Villagers(scene, world, player); // Sister Lily, Yuno, orphans, farmers
 
 // ---- UI + audio ----
 const hud = new Hud(ASTA.name, player.skills, ['1', '2', '3', '4']);
@@ -111,7 +113,7 @@ on(COMBAT_EVENTS.HIT, (hit, target, dealt) => {
   sfx.hit(hit.heavy);
   dmg.spawn(target.pos.x, 1.9, target.pos.z, dealt, hit.heavy ? 'heavy' : 'normal');
 });
-on(COMBAT_EVENTS.KILL, (t) => { if (t !== player) sfx.enemyDie(); });
+on(COMBAT_EVENTS.KILL, (t) => { if (t !== player) sfx.enemyDie(); if (t.d?.kind === 'boss') villagers.setMood('cheer'); });
 on(COMBAT_EVENTS.SPELL_CUT, (p) => { sfx.cut(); fx.spark(p.x, p.y, p.z, 0xe8ffe8, 1.8); });
 on(BOSS_EVENTS.SHIELD, (up) => { if (!up) { sfx.shieldBreak(); hud.showBanner('Shield shattered!', 1); } else hud.showTip('Revchi raised a CHAIN SHIELD. Anti Magic shatters it!', 4); });
 on(BOSS_EVENTS.PARRY, () => { sfx.shieldBreak(); hud.showBanner('PARRY!', 0.9); });
@@ -178,7 +180,7 @@ document.addEventListener('pointerlockchange', () => {
   if (locked && state === 'paused') setPlaying();
   else if (!locked && state === 'playing' && results.el.hidden) pauseGame();
 });
-on(EVENTS.WAVE, (i) => { if (i === -1) music.play('boss'); });
+on(EVENTS.WAVE, (i) => { villagers.setMood('danger'); if (i === -1) music.play('boss'); });
 
 hud.root.hidden = true;
 if (DEMO) startChapter();
@@ -204,7 +206,7 @@ if (params.has('record')) {
   const secs = +params.get('record');
   if (secs > 0) setTimeout(() => recorder.stop(), secs * 1000);
 }
-results.onShow = () => { state = 'results'; if (recorder.recording) setTimeout(() => recorder.stop(), 2500); };
+results.onShow = (win) => { state = 'results'; villagers.setMood(win ? 'cheer' : 'danger'); if (recorder.recording) setTimeout(() => recorder.stop(), 2500); };
 
 // character-select showcase: Asta cycles through his moves on the village square
 const SHOW = [['idle', 1.6], ['attack1', 0.5], ['attack2', 0.5], ['attack3', 0.8], ['idle', 0.8], ['thrust', 0.7], ['hurricane', 1.0], ['meteorite', 1.2]];
@@ -231,7 +233,9 @@ const loop = new Loop({
     const s = input.update();
     if (s.pressed('debug')) debug.toggle();
     if (state === 'playing' && NO_LOCK && s.pressed('pause')) { pauseGame(); return; }
+    if (state === 'menu' || state === 'results') villagers.update(dt);
     if (state !== 'playing') return;
+    villagers.update(dt);
     cam.update(dt, s);
     if (dialogue.active) {
       if (s.pressed('attack') || s.pressed('jump')) dialogue.advance();
@@ -263,6 +267,7 @@ const loop = new Loop({
       const r = astaModel.root.position;
       cam.render(r.x, r.y, r.z, frameDt, a);
     }
+    villagers.render(state === 'paused' ? 0 : frameDt);
     fx.update(state === 'playing' ? frameDt : 0);
     engine.render();
     engine.sample(frameDt);

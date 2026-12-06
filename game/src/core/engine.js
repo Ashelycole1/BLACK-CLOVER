@@ -61,4 +61,27 @@ export class Engine {
   }
 
   render() { this.renderer.render(this.scene, this.camera); }
+
+  /**
+   * Adaptive quality (PERFORMANCE.md): in 'auto' mode, if the average frame over 2 s is slower than 40 ms,
+   * step the render scale down (0.85 -> 0.75 -> 0.65). Never scales back up automatically.
+   */
+  sample(frameDt) {
+    if (!this.auto) return;
+    this._acc = (this._acc || 0) + frameDt; this._n = (this._n || 0) + 1;
+    if (this._acc < 2) return;
+    const avg = this._acc / this._n; this._acc = 0; this._n = 0;
+    if (avg > 0.04 && this.scaleStep < 2) {
+      this.scaleStep++;
+      this.quality = { ...this.quality, renderScale: [0.85, 0.75, 0.65][this.scaleStep] };
+      this.resize();
+      console.info(`[engine] adaptive quality: render scale ${this.quality.renderScale}`);
+    }
+  }
+
+  /** 'auto' runs the low preset with adaptive render scale. */
+  setQualityMode(mode) {
+    this.auto = mode === 'auto'; this.scaleStep = 0;
+    this.setQuality(this.auto ? 'low' : mode);
+  }
 }

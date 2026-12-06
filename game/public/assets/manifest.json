@@ -1,0 +1,140 @@
+{
+ "generated": "2026-12-06T18:56:08.363Z",
+ "models": [
+  {
+   "file": "kenney-fantasy-town/banner-green.glb",
+   "name": "banner-green",
+   "category": "banner"
+  },
+  {
+   "file": "kenney-fantasy-town/banner-red.glb",
+   "name": "banner-red",
+   "category": "banner"
+  },
+  {
+   "file": "kenney-fantasy-town/cart-high.glb",
+   "name": "cart-high",
+   "category": "cart"
+  },
+  {
+   "file": "kenney-fantasy-town/cart.glb",
+   "name": "cart",
+   "category": "cart"
+  },
+  {
+   "file": "kenney-fantasy-town/fence-broken.glb",
+   "name": "fence-broken",
+   "category": "fence"
+  },
+  {
+   "file": "kenney-fantasy-town/fence.glb",
+   "name": "fence",
+   "category": "fence"
+  },
+  {
+   "file": "kenney-fantasy-town/fountain-round-detail.glb",
+   "name": "fountain-round-detail",
+   "category": "landmark"
+  },
+  {
+   "file": "kenney-fantasy-town/hedge-large.glb",
+   "name": "hedge-large",
+   "category": "bush"
+  },
+  {
+   "file": "kenney-fantasy-town/hedge.glb",
+   "name": "hedge",
+   "category": "bush"
+  },
+  {
+   "file": "kenney-fantasy-town/lantern.glb",
+   "name": "lantern",
+   "category": "light"
+  },
+  {
+   "file": "kenney-fantasy-town/pillar-wood.glb",
+   "name": "pillar-wood",
+   "category": "other"
+  },
+  {
+   "file": "kenney-fantasy-town/rock-large.glb",
+   "name": "rock-large",
+   "category": "rock"
+  },
+  {
+   "file": "kenney-fantasy-town/rock-small.glb",
+   "name": "rock-small",
+   "category": "rock"
+  },
+  {
+   "file": "kenney-fantasy-town/rock-wide.glb",
+   "name": "rock-wide",
+   "category": "rock"
+  },
+  {
+   "file": "kenney-fantasy-town/stall-bench.glb",
+   "name": "stall-bench",
+   "category": "stall"
+  },
+  {
+   "file": "kenney-fantasy-town/stall-green.glb",
+   "name": "stall-green",
+   "category": "stall"
+  },
+  {
+   "file": "kenney-fantasy-town/stall-red.glb",
+   "name": "stall-red",
+   "category": "stall"
+  },
+  {
+   "file": "kenney-fantasy-town/stall-stool.glb",
+   "name": "stall-stool",
+   "category": "stall"
+  },
+  {
+   "file": "kenney-fantasy-town/stall.glb",
+   "name": "stall",
+   "category": "stall"
+  },
+  {
+   "file": "kenney-fantasy-town/tree-crooked.glb",
+   "name": "tree-crooked",
+   "category": "tree"
+  },
+  {
+   "file": "kenney-fantasy-town/tree-high-crooked.glb",
+   "name": "tree-high-crooked",
+   "category": "tree"
+  },
+  {
+   "file": "kenney-fantasy-town/tree-high-round.glb",
+   "name": "tree-high-round",
+   "category": "tree"
+  },
+  {
+   "file": "kenney-fantasy-town/tree-high.glb",
+   "name": "tree-high",
+   "category": "tree"
+  },
+  {
+   "file": "kenney-fantasy-town/tree.glb",
+   "name": "tree",
+   "category": "tree"
+  },
+  {
+   "file": "kenney-fantasy-town/watermill.glb",
+   "name": "watermill",
+   "category": "landmark"
+  },
+  {
+   "file": "kenney-fantasy-town/wheel.glb",
+   "name": "wheel",
+   "category": "cart"
+  },
+  {
+   "file": "kenney-fantasy-town/windmill.glb",
+   "name": "windmill",
+   "category": "landmark"
+  }
+ ]
+}

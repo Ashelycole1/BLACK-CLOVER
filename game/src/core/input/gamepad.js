@@ -2,6 +2,7 @@
 import { radialDeadzone } from '../../util/math.js';
 import { INPUT_TUNING } from '../../data/bindings.js';
 import { FIXED_DT } from '../loop.js';
+import { settings } from '../settings.js';
 
 // standard mapping button indices
 const MAP = {
@@ -30,8 +31,8 @@ export class GamepadSource {
       if (tmp.x || tmp.y) { state.addAxis('move', tmp.x, -tmp.y); used = true; }
       radialDeadzone(pad.axes[2] || 0, pad.axes[3] || 0, dz, tmp);
       if (tmp.x || tmp.y) {
-        const r = INPUT_TUNING.gamepadLookRate * FIXED_DT;
-        state.addAxis('look', tmp.x * r, tmp.y * r * (INPUT_TUNING.invertY ? -1 : 1));
+        const r = INPUT_TUNING.gamepadLookRate * FIXED_DT * settings.get('mouseSensitivity');
+        state.addAxis('look', tmp.x * r, tmp.y * r * (settings.get('invertY') ? -1 : 1));
         used = true;
       }
     }

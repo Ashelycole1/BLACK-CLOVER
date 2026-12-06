@@ -1,6 +1,7 @@
 // Keyboard + mouse source with pointer lock. Produces actions only (never read by gameplay).
 // Presses that start and end between two polls are latched so quick taps are never lost.
 import { loadBindings, MOVE_KEYS, INPUT_TUNING } from '../../data/bindings.js';
+import { settings } from '../settings.js';
 
 const BLOCK_DEFAULT = new Set(['Space', 'Tab', 'AltLeft', 'AltRight', 'F3', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
@@ -69,8 +70,8 @@ export class KeyboardMouseSource {
     const x = (this._any(MOVE_KEYS.right) ? 1 : 0) - (this._any(MOVE_KEYS.left) ? 1 : 0);
     const y = (this._any(MOVE_KEYS.up) ? 1 : 0) - (this._any(MOVE_KEYS.down) ? 1 : 0);
     if (x || y) { state.addAxis('move', x, y); this.active = true; }
-    const s = INPUT_TUNING.mouseSensitivity;
-    state.addAxis('look', this.dx * s, this.dy * s * (INPUT_TUNING.invertY ? -1 : 1));
+    const s = INPUT_TUNING.mouseSensitivity * settings.get('mouseSensitivity');
+    state.addAxis('look', this.dx * s, this.dy * s * (settings.get('invertY') ? -1 : 1));
     this.dx = 0; this.dy = 0;
     this.latched.clear();
     const used = this.active; this.active = false;

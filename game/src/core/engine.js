@@ -68,10 +68,14 @@ export class Engine {
    */
   sample(frameDt) {
     if (!this.auto) return;
+    this._age = (this._age || 0) + frameDt;
+    if (this._age < 6 || frameDt > 0.25) return; // ignore start-up loading and one-off hitches (asset streaming, tab switches)
     this._acc = (this._acc || 0) + frameDt; this._n = (this._n || 0) + 1;
     if (this._acc < 2) return;
     const avg = this._acc / this._n; this._acc = 0; this._n = 0;
-    if (avg > 0.04 && this.scaleStep < 2) {
+    this._slow = avg > 0.04 ? (this._slow || 0) + 1 : 0;
+    if (this._slow >= 2 && this.scaleStep < 2) { // two slow windows in a row (4 s sustained)
+      this._slow = 0;
       this.scaleStep++;
       this.quality = { ...this.quality, renderScale: [0.85, 0.75, 0.65][this.scaleStep] };
       this.resize();

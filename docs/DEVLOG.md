@@ -2,6 +2,15 @@
 
 One entry per build session. Clips live in `recordings/` (local, git-ignored); upload them with the post text below.
 
+## Session 5 (2026-12-06): Kenney's CC0 props move into Hage
+- **Imported CC0 assets:** 27 props from Kenney's Fantasy Town Kit 2.0: market stalls with awnings, carts, lanterns, banners,
+  stylised trees, rocks, hedges, a fountain on the square, and a windmill and watermill beyond the walls. They're auto-placed and cel-shaded to match.
+- **Fixed:** "Auto" graphics no longer drops the resolution because of the one-off loading hitch.
+- 60 draw calls, about 109k triangles, 60 fps on the HD 520.
+- Clip: `recordings/demo-2026-12-06-19-00-48.webm`. Still: `docs/media/market-square.jpg`
+- **Post:** "Black Clover fan game devlog #5: Hage got a market day. Stalls, banners, a fountain and a windmill on the hills (free CC0 art by Kenney).
+  Open source: github.com/Ashelycole1/BLACK-CLOVER. Fan-made, non-commercial."
+
 ## Session 4 (2026-12-06): Front end, music, phone remote
 - **Opening + menus:** a gold five-leaf clover draws itself and the grimoire opens. The main menu is an oxblood grimoire page over a cinematic
   dusk flyover of Hage. Chapter select, character select (the character on a lit pedestal, stats, move list, roster swap), pause, settings.

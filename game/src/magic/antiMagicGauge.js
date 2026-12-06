@@ -20,11 +20,15 @@ export class AntiMagicGauge {
     this.value = Math.min(this.cfg.max, this.value + amount * this.gainScale);
   }
 
-  canAfford(cost) { return (this.blackAsta && this.black.skillsFree) || this.value >= cost; }
+  /** Skill cost after Black Asta's discount. */
+  cost(base) { return this.blackAsta ? base * (this.black.costScale ?? 1) : base; }
+
+  canAfford(cost) { return this.blackAsta ? this.blackTime > 0 : this.value >= cost; }
 
   spend(cost) {
     if (!this.canAfford(cost)) return false;
-    if (!this.blackAsta) this.value -= cost;
+    if (this.blackAsta) this.blackTime = Math.max(0.01, this.blackTime - this.black.duration * (this.cost(cost) / this.cfg.max)); // spends transformation time
+    else this.value -= cost;
     this.sinceCombat = 0;
     return true;
   }

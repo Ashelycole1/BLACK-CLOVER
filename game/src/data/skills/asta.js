@@ -29,5 +29,5 @@ export const GAUGE = {
 };
 
 export const BLACK_ASTA = {
-  duration: 10, drain: 10, moveScale: 1.3, rangeScale: 1.4, damageScale: 1.2, skillsFree: true,
+  duration: 10, drain: 10, moveScale: 1.3, rangeScale: 1.4, damageScale: 1.2, costScale: 0.5, // half-cost skills (free skills were spammable)
 };

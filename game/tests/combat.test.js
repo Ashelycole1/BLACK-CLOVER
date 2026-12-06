@@ -25,11 +25,13 @@ describe('Anti Magic gauge (Asta has no mana)', () => {
     expect(g.spend(35)).toBe(true);
     expect(g.value).toBe(65);
   });
-  it('Black Asta needs a full gauge, makes skills free, and drains over its duration', () => {
+  it('Black Asta needs a full gauge, discounts skills by spending transformation time, and drains', () => {
     const g = new AntiMagicGauge(GAUGE, BLACK_ASTA);
     g.gain(50); expect(g.transform()).toBe(false);
     g.gain(50); expect(g.transform()).toBe(true);
-    expect(g.spend(35)).toBe(true); expect(g.value).toBe(100); // free while transformed
+    const before = g.blackTime;
+    expect(g.spend(40)).toBe(true); // 40 * 0.5 = 20% of the transformation
+    expect(g.blackTime).toBeCloseTo(before - BLACK_ASTA.duration * 0.2);
     for (let i = 0; i < BLACK_ASTA.duration * 60 + 2; i++) g.update(DT);
     expect(g.blackAsta).toBe(false); expect(g.value).toBe(0);
   });

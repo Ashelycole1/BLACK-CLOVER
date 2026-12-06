@@ -83,7 +83,7 @@ Acceptance: phone controls the player with < 100 ms perceived latency on the sam
       (graphics, difficulty, volumes, sensitivity, invert, shake, damage numbers, FPS). Rebind screen still to do.
 - [x] Audio: synthesized SFX (16-voice cap) + procedural soundtrack (menu / battle / boss themes) + volume settings
 - [x] Adaptive quality ('Auto': render scale 0.85 -> 0.75 -> 0.65 when the 2 s average frame > 40 ms)
-- [x] CC0 asset pipeline (`tools/build-asset-manifest.mjs` + `world/assetDresser.js`, docs/ASSETS.md); packs pending a working network
+- [x] CC0 asset pipeline + first pack imported (Kenney Fantasy Town Kit: 27 props, landmarks), docs/ASSETS.md
 Acceptance: meets every row in `docs/PERFORMANCE.md`; a fresh playthrough takes about 5 minutes and is fun.
 
 ---

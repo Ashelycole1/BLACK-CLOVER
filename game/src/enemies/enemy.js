@@ -115,7 +115,7 @@ export class Enemy {
 // ---- shared states (this = Enemy) ----
 export const BASE = {
   spawn: {
-    enter() { this.ctx.vfx.ring(this.pos.x, this.pos.z, 1.6, 0x9b59d0, 0.6); this.ctx.vfx.burst(this.pos.x, 0.3, this.pos.z, 14, 0x9b59d0, 3, 0.6, 0.3, -1, 2); },
+    enter() { this.ctx.fx?.magicCircle(this.pos.x, 0, this.pos.z, 1.3, '#b36bff', 0.9); this.ctx.vfx.ring(this.pos.x, this.pos.z, 1.6, 0x9b59d0, 0.6); this.ctx.vfx.burst(this.pos.x, 0.3, this.pos.z, 14, 0x9b59d0, 3, 0.6, 0.3, -1, 2); },
     update() { if (this.fsm.time >= 0.6) return this.d.kind === 'caster' ? 'kite' : 'chase'; },
   },
   stagger: {
@@ -196,7 +196,12 @@ const CASTER = {
     },
   },
   telegraph: {
-    enter() { this.anim.action = this.d.attack.anim; },
+    enter() {
+      this.anim.action = this.d.attack.anim;
+      const a = this.d.attack, hand = this.pointAhead(0.75);
+      this.ctx.fx?.magicCircle(this.pos.x, 0, this.pos.z, 1.1, '#b36bff', a.telegraph + 0.35); // grimoire circle at the feet
+      this.ctx.fx?.magicCircle(hand.x, 1.3, hand.z, 0.45, '#d7a8ff', a.telegraph + 0.2, false, this.yaw); // and in front of the hand
+    },
     update(dt) {
       const a = this.d.attack, t = this.fsm.time;
       this.steer(0, 0, 0, dt);

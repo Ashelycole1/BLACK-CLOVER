@@ -62,4 +62,36 @@ export const LOOKS = {
     outfit: { shirt: 0x3a2350, sleeve: 'long', pants: 0x26202e, boots: 0x1d1820, bootTop: 0.3, belt: 0x5a4632,
       robe: { color: 0x2d1b40, length: 0.95, flare: 0.42, thetaStart: Math.PI * 0.2, theta: Math.PI * 1.6 } },
   },
+  // ---- Hage townsfolk (Chapter 1 ambience). Sister Lily is canon; the villagers are generic extras. ----
+  lily: {
+    name: 'Sister Lily', height: 1.62, skin: 0xf3d2bc, eyes: 0x3f7fc4, browAngle: 0.08,
+    hair: { style: 'hood', color: 0x232a4a }, face: { eyeSize: 1.15, eyeShape: 'round', mouth: 'smirk', brow: 0.06, lashes: true },
+    build: { shoulder: 0.88, muscle: 0.8, hip: 1.05, head: 1.18 },
+    outfit: { shirt: 0x232a4a, sleeve: 'long', pants: 0x232a4a, boots: 0x1a1a22, bootTop: 0.2, belt: 0xe8e2d4,
+      robe: { color: 0x1d2340, length: 1.0, flare: 0.42, thetaStart: Math.PI * 0.15, theta: Math.PI * 1.7 } },
+  },
+  villagerMan: {
+    name: 'Farmer', height: 1.74, skin: 0xd09a70, eyes: 0x5a4632, browAngle: 0.15,
+    hair: { style: 'buzz', color: 0x6b4a2e }, face: { eyeSize: 0.9, eyeShape: 'narrow', mouth: 'flat', brow: 0.15 }, stubble: 0x8a6448,
+    build: { shoulder: 1.05, muscle: 1.05 },
+    outfit: { shirt: 0xb8a37a, sleeve: 'short', pants: 0x5b4a33, boots: 0x3b2a1d, bootTop: 0.28, belt: 0x3b2a1d },
+  },
+  villagerWoman: {
+    name: 'Villager', height: 1.6, skin: 0xe8bf9a, eyes: 0x4a7a3a, browAngle: 0.1,
+    hair: { style: 'revchi', color: 0x8a4b2a }, face: { eyeSize: 1.05, eyeShape: 'round', mouth: 'smirk', brow: 0.1, lashes: true },
+    build: { shoulder: 0.88, muscle: 0.8, hip: 1.08 },
+    outfit: { shirt: 0x7d3b3b, sleeve: 'long', pants: 0x6b5a45, boots: 0x3b2a1d, bootTop: 0.25, belt: 0xd9c9a0 },
+  },
+  orphanBoy: {
+    name: 'Orphan', height: 1.15, skin: 0xe2b28c, eyes: 0x6a4a2a, browAngle: 0.2,
+    hair: { style: 'asta', color: 0x5a3b22 }, face: { eyeSize: 1.25, eyeShape: 'round', mouth: 'grin', brow: 0.2 },
+    build: { shoulder: 0.9, muscle: 0.85, head: 1.35 },
+    outfit: { shirt: 0xc9b98f, sleeve: 'short', pants: 0x4b5a6b, boots: 0x3b2a1d, bootTop: 0.22 },
+  },
+  orphanGirl: {
+    name: 'Orphan', height: 1.1, skin: 0xf0c8a8, eyes: 0x8a5a9a, browAngle: 0.1,
+    hair: { style: 'noelle', color: 0xd9a35a }, face: { eyeSize: 1.3, eyeShape: 'round', mouth: 'open', brow: 0.1, lashes: true },
+    build: { shoulder: 0.85, muscle: 0.8, head: 1.38 },
+    outfit: { shirt: 0x8fb4c9, sleeve: 'short', pants: 0x8fb4c9, legs: 0xf0c8a8, boots: 0x6b4a2e, bootTop: 0.15 },
+  },
 };

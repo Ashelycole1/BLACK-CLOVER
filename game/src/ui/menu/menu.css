@@ -1,0 +1,128 @@
+/* Front end: a grimoire page over the live 3D village.
+   Palette: night ink #141826, grimoire oxblood #3B1218, gold leaf #C9A24A, vellum #E9DFC6, anti-magic ash #8FA39A.
+   Type: Palatino (old-book serif) for display + headings, system sans for small UI text. Sentence case only. */
+:root {
+  --ink: #141826; --oxblood: #3b1218; --oxblood-2: #2a0c11; --gold: #c9a24a; --gold-dim: #8d7233;
+  --vellum: #e9dfc6; --vellum-dim: #b8ad94; --ash: #8fa39a;
+  --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.menu-root { position: fixed; inset: 0; z-index: 35; pointer-events: none; color: var(--vellum); font: 400 16px/1.5 var(--sans); }
+.menu-root[hidden] { display: none; }
+.menu-root > * { pointer-events: auto; }
+/* soft vignette so the page reads against any sky */
+.menu-root::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 24, 38, 0.82) 0%, rgba(20, 24, 38, 0.35) 34%, rgba(20, 24, 38, 0) 55%),
+    radial-gradient(ellipse at 70% 120%, rgba(20, 24, 38, 0.6), transparent 60%); }
+
+/* ---------- the grimoire page ---------- */
+.grimoire { position: absolute; left: clamp(16px, 4vw, 64px); top: 50%; translate: 0 -50%;
+  width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
+  padding: 26px 28px 24px 34px; border-radius: 4px 14px 14px 4px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0, rgba(0, 0, 0, 0) 14px), /* spine shadow */
+    radial-gradient(ellipse at 30% 0%, rgba(201, 162, 74, 0.08), transparent 60%),
+    linear-gradient(160deg, var(--oxblood), var(--oxblood-2));
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 74, 0.35), inset 0 0 0 6px var(--oxblood-2), inset 0 0 0 7px rgba(201, 162, 74, 0.5),
+    0 30px 60px rgba(0, 0, 0, 0.55);
+  scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent; }
+.grimoire-crest { width: 64px; height: 64px; margin: 2px 0 6px -4px; }
+.clover { width: 100%; height: 100%; overflow: visible; }
+.clover .leaf, .clover .stem { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.grimoire-crest .leaf { fill: rgba(201, 162, 74, 0.12); }
+
+.game-title { margin: 0; font: 700 clamp(40px, 5.2vw, 56px)/0.95 var(--serif); letter-spacing: -0.01em; color: var(--vellum);
+  text-shadow: 0 2px 0 var(--oxblood-2), 0 0 24px rgba(201, 162, 74, 0.18); }
+.game-sub { margin: 8px 0 22px; font: italic 400 17px/1.3 var(--serif); color: var(--gold); }
+.page-title { margin: 0 0 6px; font: 700 32px/1.1 var(--serif); }
+.page-lede { margin: 0 0 18px; max-width: 34ch; font: 400 16px/1.6 var(--serif); color: var(--vellum-dim); }
+
+/* menu entries: page lines with a gold rule; selection = gilded edge */
+.menu-list { display: flex; flex-direction: column; margin-top: 8px; border-top: 1px solid rgba(201, 162, 74, 0.28); }
+.menu-item { all: unset; box-sizing: border-box; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 11px 6px 11px 14px; border-bottom: 1px solid rgba(201, 162, 74, 0.18); cursor: pointer; position: relative;
+  transition: padding-left 160ms ease, background-color 160ms ease; }
+.menu-item::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--gold); transform: scaleY(0); transition: transform 160ms ease; }
+.menu-item:hover, .menu-item:focus-visible { padding-left: 20px; background: rgba(201, 162, 74, 0.08); }
+.menu-item:hover::before, .menu-item:focus-visible::before { transform: scaleY(1); }
+.menu-item:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.menu-item-name { font: 600 20px/1.2 var(--serif); color: var(--vellum); }
+.menu-item-hint { font-size: 13px; color: var(--vellum-dim); text-align: right; }
+.menu-item:disabled { cursor: default; opacity: 0.45; }
+
+/* chapters: a real sequence, so numbered */
+.chapter-list { list-style: none; margin: 0 0 6px; padding: 0; }
+.chapter-btn { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 34px 1fr auto; grid-template-rows: auto auto;
+  column-gap: 10px; padding: 10px 8px; border-bottom: 1px solid rgba(201, 162, 74, 0.18); cursor: pointer; }
+.chapter-btn:hover:not(:disabled), .chapter-btn:focus-visible { background: rgba(201, 162, 74, 0.08); }
+.chapter-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.chapter-num { grid-row: span 2; font: 700 26px/1 var(--serif); color: var(--gold); align-self: center; }
+.chapter-name { font: 600 18px/1.25 var(--serif); }
+.chapter-meta { grid-column: 2; font-size: 13px; color: var(--vellum-dim); }
+.chapter-stars { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: var(--gold); letter-spacing: 2px; }
+.chapter.is-locked .chapter-btn { cursor: default; }
+.chapter.is-locked .chapter-num, .chapter.is-locked .chapter-name { color: var(--vellum-dim); opacity: 0.6; }
+
+/* characters */
+.char-squad { margin: 0 0 10px; font: italic 16px var(--serif); color: var(--gold); }
+.char-stats { margin: 0 0 16px; display: grid; gap: 7px; }
+.stat { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; }
+.stat dt { font-size: 14px; color: var(--vellum-dim); }
+.stat dd { margin: 0; display: flex; align-items: center; gap: 8px; }
+.stat-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(233, 223, 198, 0.12); position: relative; overflow: hidden; }
+.stat-bar::after { content: ''; position: absolute; inset: 0; width: calc(var(--v) * 100%); background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+.stat-note { font-size: 12px; font-style: italic; color: var(--ash); white-space: nowrap; }
+.roster { display: flex; gap: 8px; margin: 4px 0 12px; }
+.roster-tile { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 6px; font: 600 14px var(--serif);
+  border: 1px solid rgba(201, 162, 74, 0.35); color: var(--vellum); }
+.roster-tile.is-current { background: var(--gold); color: var(--oxblood-2); border-color: var(--gold); }
+.roster-tile.is-locked:not(.is-current) { color: var(--vellum-dim); border-style: dashed; }
+.roster-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.menu-side { position: absolute; right: clamp(16px, 4vw, 56px); bottom: 64px; width: min(300px, 40vw); }
+.menu-root:not([data-screen="characters"]) .menu-side { display: none; }
+.side-title { margin: 0 0 8px; font: 700 20px var(--serif); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); }
+.move-list { list-style: none; margin: 0; padding: 0; }
+.move-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(233, 223, 198, 0.2);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+.move-name { font: 600 15px var(--serif); }
+.move-key { font-size: 13px; color: var(--vellum-dim); }
+
+/* settings */
+.settings { display: grid; gap: 12px; margin: 10px 0 14px; }
+.set-row { display: grid; gap: 6px; }
+.set-label { font-size: 14px; color: var(--vellum-dim); }
+.segmented { display: flex; flex-wrap: wrap; border: 1px solid rgba(201, 162, 74, 0.4); border-radius: 8px; overflow: hidden; width: fit-content; }
+.seg { all: unset; cursor: pointer; padding: 5px 12px; font-size: 14px; color: var(--vellum); }
+.seg + .seg { border-left: 1px solid rgba(201, 162, 74, 0.3); }
+.seg.is-on { background: var(--gold); color: var(--oxblood-2); font-weight: 600; }
+.seg:focus-visible { outline: 2px solid var(--vellum); outline-offset: -3px; }
+.set-slider { width: 100%; accent-color: var(--gold); }
+
+.menu-legal { position: absolute; right: 16px; bottom: 10px; margin: 0; max-width: 46ch; text-align: right; font-size: 11px; color: rgba(233, 223, 198, 0.6); }
+
+/* ---------- opening: the clover draws itself, then the grimoire opens ---------- */
+.opening { position: absolute; inset: 0; display: none; place-items: center; background: var(--ink); cursor: pointer; }
+.menu-root.is-opening .opening { display: grid; }
+.menu-root.is-opening .grimoire, .menu-root.is-opening .menu-legal { visibility: hidden; }
+.opening-clover { width: min(34vmin, 260px); aspect-ratio: 1; }
+.opening .leaf, .opening .stem { stroke-dasharray: 160; stroke-dashoffset: 160; stroke-width: 1.2; animation: draw 1.6s cubic-bezier(.6, .05, .3, 1) forwards; }
+.opening .leaf:nth-child(2) { animation-delay: 0.15s; } .opening .leaf:nth-child(3) { animation-delay: 0.3s; }
+.opening .leaf:nth-child(4) { animation-delay: 0.45s; } .opening .leaf:nth-child(5) { animation-delay: 0.6s; }
+.opening .stem { animation-delay: 0.9s; }
+.opening-clover .clover { animation: glow 1.2s ease 1.8s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes glow { to { filter: drop-shadow(0 0 18px rgba(201, 162, 74, 0.7)); transform: scale(1.04); } }
+.menu-root.is-open .grimoire { animation: cover-open 900ms cubic-bezier(.2, .7, .1, 1) both; transform-origin: left center; }
+@keyframes cover-open { from { opacity: 0; transform: perspective(900px) rotateY(-70deg); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening .leaf, .opening .stem { animation-duration: 1ms; animation-delay: 0s; }
+  .menu-root.is-open .grimoire { animation: none; }
+  .menu-item, .menu-item::before { transition: none; }
+}
+@media (max-width: 760px) {
+  .grimoire { top: auto; bottom: 12px; translate: none; max-height: 70vh; }
+  .menu-side { display: none; }
+}

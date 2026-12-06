@@ -23,6 +23,7 @@ import { LockOn } from './camera/lockOn.js';
 import { Combat, COMBAT_EVENTS } from './combat/combat.js';
 import { Projectiles } from './magic/projectiles.js';
 import { Vfx } from './fx/vfx.js';
+import { AnimeFx } from './fx/animeFx.js';
 import { Director } from './enemies/director.js';
 import { Spawner } from './enemies/spawner.js';
 import { BOSS_EVENTS } from './enemies/revchi.js';
@@ -56,6 +57,7 @@ const input = new InputManager([kbm, new GamepadSource()]);
 // ---- systems ----
 const combat = new Combat();
 const vfx = new Vfx(scene, engine.quality.particleCap);
+const fx = new AnimeFx(scene);
 const projectiles = new Projectiles(scene, world, combat, vfx);
 const director = new Director();
 const cam = new ThirdPersonCamera(engine.camera, world);
@@ -63,13 +65,13 @@ const cam = new ThirdPersonCamera(engine.camera, world);
 // ---- Asta ----
 const astaModel = await createCharacter('asta', LOOKS.asta); // VRoid model if public/models/asta.vrm exists
 scene.add(astaModel.root);
-const player = new Player(ASTA, { world, combat, projectiles, vfx, cam }, astaModel, new Animator(astaModel), animParams());
+const player = new Player(ASTA, { world, combat, projectiles, vfx, cam, fx }, astaModel, new Animator(astaModel), animParams());
 player.spawn(PLAYER_SPAWN);
 player.assistTargets = combat.targets;
 combat.add(player);
 cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
 
-const ctx = { scene, world, combat, projectiles, vfx, director, player };
+const ctx = { scene, world, combat, projectiles, vfx, fx, director, player };
 const spawner = new Spawner(ctx, SPAWNS);
 const lockOn = new LockOn(cam, player, director);
 
@@ -104,12 +106,13 @@ on(EVENTS.BLACK_ASTA, (onOff) => { if (onOff) { sfx.blackAsta(); hud.showBanner(
 on(EVENTS.ROOT_BROKEN, () => { sfx.cut(); hud.showBanner('Chains cut!', 0.9); });
 on(EVENTS.ENEMY_ATTACK, (e, kind) => { if (kind === 'cast' || kind === 'volley') sfx.enemyCast(); if (kind === 'lash' || kind === 'bind') sfx.chain(); });
 on(COMBAT_EVENTS.HIT, (hit, target, dealt) => {
-  if (target === player) { sfx.hurt(); dmg.spawn(target.pos.x, 1.8, target.pos.z, dealt, 'taken'); return; }
+  if (target === player) { sfx.hurt(); fx.spark(target.pos.x, 1.2, target.pos.z, 0xff6b3d, 1.1); dmg.spawn(target.pos.x, 1.8, target.pos.z, dealt, 'taken'); return; }
+  fx.spark(target.pos.x, 1.15, target.pos.z, hit.heavy ? 0xffe9a8 : 0xffffff, hit.heavy ? 2.0 : 1.3);
   sfx.hit(hit.heavy);
   dmg.spawn(target.pos.x, 1.9, target.pos.z, dealt, hit.heavy ? 'heavy' : 'normal');
 });
 on(COMBAT_EVENTS.KILL, (t) => { if (t !== player) sfx.enemyDie(); });
-on(COMBAT_EVENTS.SPELL_CUT, () => sfx.cut());
+on(COMBAT_EVENTS.SPELL_CUT, (p) => { sfx.cut(); fx.spark(p.x, p.y, p.z, 0xe8ffe8, 1.8); });
 on(BOSS_EVENTS.SHIELD, (up) => { if (!up) { sfx.shieldBreak(); hud.showBanner('Shield shattered!', 1); } else hud.showTip('Revchi raised a CHAIN SHIELD. Anti Magic shatters it!', 4); });
 on(BOSS_EVENTS.PARRY, () => { sfx.shieldBreak(); hud.showBanner('PARRY!', 0.9); });
 on(BOSS_EVENTS.PHASE, () => { hud.showBanner('Revchi: "Chains, rise!"', 2); hud.showTip('Phase 2: destroy the chain pillars or keep moving.', 5); });
@@ -260,6 +263,7 @@ const loop = new Loop({
       const r = astaModel.root.position;
       cam.render(r.x, r.y, r.z, frameDt, a);
     }
+    fx.update(state === 'playing' ? frameDt : 0);
     engine.render();
     engine.sample(frameDt);
     recorder.afterRender();

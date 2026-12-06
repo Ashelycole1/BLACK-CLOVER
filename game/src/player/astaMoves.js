@@ -46,8 +46,12 @@ export const MOVE_STATES = {
         const cuts = this.projectiles.cutInArc(o, this.yaw, range, c.arc); // the blade itself eats magic
         feedback(this, hits, cuts, c.heavy);
         const col = this.gauge.blackAsta ? BLACK : ANTI;
-        this.vfx.trail(o.x, o.y + (c.trail === 'vertical' ? 0.3 : 0.1), o.z, this.yaw, range * 0.9, col, c.trail === 'vertical');
-        if (c.heavy) this.vfx.ring(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 2.2, ANTI, 0.3);
+        this.fx?.slash(o.x, o.y + (c.trail === 'vertical' ? 0.3 : 0.1), o.z, this.yaw, range * 0.9, c.trail === 'vertical', true, c.trail === 'flatRev');
+        if (c.heavy) {
+          this.vfx.ring(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 2.2, ANTI, 0.3);
+          this.fx?.dust(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 6, 1.1);
+          if (hits) this.fx?.flash(0.22);
+        }
       }
       this.anim.actionU = Math.min(1, t / total);
       const canChain = t >= c.windup + c.active * 0.5;
@@ -79,7 +83,7 @@ export const MOVE_STATES = {
         const cuts = this.projectiles.cutInArc(o, this.yaw, s.range * b.range, s.arc);
         const hits = this.combat.arc(o, this.yaw, s.range * b.range, s.arc, hit(this, s.damage, s.knock));
         feedback(this, hits, cuts, false);
-        if (t - dt < s.activeStart) this.vfx.trail(o.x, o.y + 0.15, o.z, this.yaw, s.range * b.range * 0.95, ANTI);
+        if (t - dt < s.activeStart) this.fx?.slash(o.x, o.y + 0.15, o.z, this.yaw, s.range * b.range * 0.95, false, true);
       }
       this.anim.actionU = Math.min(1, t / s.duration);
       if (t >= s.activeEnd) { const n = this.cancelInto(); if (n) return n; }
@@ -108,6 +112,7 @@ export const MOVE_STATES = {
       switch (k.id) {
         case 'bullThrust': {
           if (t >= k.dashStart && t <= k.dashEnd) {
+            if (t - dt < k.dashStart) { this.fx?.speedLines(0.45); this.fx?.dust(this.pos.x, this.pos.z, 6); }
             const v = k.distance / (k.dashEnd - k.dashStart);
             this.ctrl.setHorizontal(fx * v, fz * v);
             const o = origin(this, 0.7, 1.0);
@@ -125,7 +130,7 @@ export const MOVE_STATES = {
             this.projectiles.fire({ wave: true, team: 'player', x: o.x, y: o.y, z: o.z, vx: fx * k.speed, vz: fz * k.speed,
               life: (k.range * b.range) / k.speed, radius: k.radius * b.range, damage: Math.round(k.damage * b.damage),
               knock: k.knock, pierce: true, spell: false, color: BLACK });
-            this.vfx.trail(o.x, o.y + 0.1, o.z, this.yaw, 1.6, ANTI);
+            this.fx?.slash(o.x, o.y + 0.1, o.z, this.yaw, 2.2, true, true);
             this.cam?.shake(0.06, 0.1);
           }
           break;
@@ -141,6 +146,7 @@ export const MOVE_STATES = {
               this.attackId = newAttackId();
               feedback(this, this.combat.sphere(o, r, hit(this, k.damage, k.knock)), 0, false);
               this.vfx.ring(o.x, o.z, r, ANTI, 0.3, 0.9);
+              this.fx?.slash(o.x, 1.0, o.z, this.yaw + i * Math.PI, r * 0.8, false, true, i % 2 === 1);
               this.vfx.burst(o.x, o.y, o.z, 18, ANTI, 6, 0.35, 0.3, 0, 0.2);
             }
           }
@@ -157,6 +163,7 @@ export const MOVE_STATES = {
             this.vfx.ring(o.x, o.z, r * 0.7, 0x333333, 0.35);
             this.vfx.burst(o.x, 0.2, o.z, 40, ANTI, 8, 0.6, 0.35, 10, 3);
             this.cam?.shake(0.3, 0.15);
+            this.fx?.flash(0.35); this.fx?.dust(o.x, o.z, 12, 1.6); this.fx?.speedLines(0.35);
           }
           break;
         }

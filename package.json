@@ -8,6 +8,7 @@
     "remote"
   ],
   "scripts": {
+    "start": "npm run dev",
     "dev": "npm run dev -w game",
     "remote": "npm run start -w remote",
     "build": "npm run build -w game",

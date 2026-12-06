@@ -36,4 +36,10 @@ export const HAGE_LAYOUT = {
   rocks: [{ x: 14, z: 21, s: 1 }, { x: -22, z: 20, s: 0.8 }, { x: 24, z: 12, s: 1.2 }, { x: -8, z: -24, s: 0.7 }],
   paths: [{ x: 0, z: 0, w: 4, d: 50 }, { x: 0, z: 2, w: 44, d: 4 }, { x: 0, z: -11, w: 3, d: 3 }],
   wheat: [{ x: -20, z: 19, w: 12, d: 12, count: 260 }, { x: 20.5, z: -19, w: 11, d: 9, count: 200 }],
+  // imported CC0 landmarks (docs/ASSETS.md): matched by model name; size = longest side in metres
+  landmarks: [
+    { match: 'windmill', x: -42, z: -26, size: 16, ry: 0.6 }, // on the hills beyond the wall
+    { match: 'watermill', x: 40, z: 30, size: 11, ry: -2.2 },
+    { match: 'fountain', x: -8, z: -1.5, size: 3.6, collide: 3.4 },
+  ],
 };

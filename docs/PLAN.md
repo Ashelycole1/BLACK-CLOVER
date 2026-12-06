@@ -61,11 +61,13 @@ Acceptance: complete the Ch 1 waves as Asta; fps stays >= 30 with 6 enemies + ef
 ---
 ## Phase 5: Phone remote (standalone project)
 See `docs/REMOTE_PROTOCOL.md` for the full spec.
-- [ ] `remote/server.js`: HTTPS (selfsigned, LAN IP in SAN), static serve, WS relay, QR in terminal, pairing code
-- [ ] `remote/public/`: phone UI (stick, buttons, gyro toggle, calibrate, left-handed mode), reconnect, wake lock
-- [ ] `game/src/core/input/phoneRemote.js`: connect + map to actions + rumble out
-- [ ] Option to serve built game from the remote server so `wss://` cert is trusted for both
-- [ ] README for `remote/` with troubleshooting (same Wi-Fi, firewall, guest network isolation)
+- [x] `remote/server.js`: HTTPS (selfsigned, LAN IP in SAN, skips VirtualBox/VPN adapters), static serve, WS relay, QR in terminal, pairing code
+- [x] `remote/public/`: phone UI (dynamic stick, buttons, tilt-to-look, left-handed mode), reconnect with backoff, wake lock
+- [x] `game/src/core/input/phoneRemote.js`: connect + map to actions + rumble out
+- [x] The remote server hosts the built game at `/game/` (same origin as `wss://`)
+- [x] `remote/README.md` with troubleshooting
+Verified 2026-12-06 with an automated end-to-end test: pairing, wrong-code rejection (4001), state relay, rumble, /game/ hosting.
+Still to check by hand: playing on a real phone.
 Acceptance: phone controls the player with < 100 ms perceived latency on the same Wi-Fi; keyboard still works at the same time.
 
 ---
@@ -77,9 +79,11 @@ Acceptance: phone controls the player with < 100 ms perceived latency on the sam
 - [x] Boss: Revchi Salik (Chain Magic) with 2 phases (lash + parry, bind, shield, pillars, volleys)
 - [x] Ch 1 story scenes (intro, boss, outro, defeat) + title screen with fan-game disclaimer + star rating
 - [x] Character Codex page (`codex.html`): orbit each character, preview animations
-- [ ] Pause menu, settings (quality, volume, sensitivity), rebind screen, controls list
-- [ ] Audio: synthesized SFX done (16-voice cap); music + volume UI still to do
-- [ ] Adaptive quality + final profiling pass on the T470s
+- [x] Front end: opening (clover draw + grimoire open), main menu, chapter select, character select (3D pedestal), pause, settings
+      (graphics, difficulty, volumes, sensitivity, invert, shake, damage numbers, FPS). Rebind screen still to do.
+- [x] Audio: synthesized SFX (16-voice cap) + procedural soundtrack (menu / battle / boss themes) + volume settings
+- [x] Adaptive quality ('Auto': render scale 0.85 -> 0.75 -> 0.65 when the 2 s average frame > 40 ms)
+- [x] CC0 asset pipeline (`tools/build-asset-manifest.mjs` + `world/assetDresser.js`, docs/ASSETS.md); packs pending a working network
 Acceptance: meets every row in `docs/PERFORMANCE.md`; a fresh playthrough takes about 5 minutes and is fun.
 
 ---

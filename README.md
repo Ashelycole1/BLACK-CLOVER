@@ -7,6 +7,10 @@ fill your gauge and go **Black Asta**. Chapter 1, *The Boy's Vow*, is fully play
 > Fan-made, non-commercial. Black Clover © Yūki Tabata / Shueisha (anime: Studio Pierrot).
 > Not affiliated with or endorsed by the rights holders. Never for sale. All art, music and dialogue are original fan work.
 
+![Main menu](docs/media/main-menu.jpg)
+
+![Character select](docs/media/character-select.jpg)
+
 ![Hage at dusk](docs/media/hage-village.png)
 
 ## Features
@@ -18,6 +22,9 @@ fill your gauge and go **Black Asta**. Chapter 1, *The Boy's Vow*, is fully play
   hand-made anime characters ([guide](docs/CHARACTER_MODELS.md)).
 - **Character Codex** (`/codex.html`): orbit every character and preview their moves.
 - **Built for weak hardware:** 60 fps on an Intel HD 520 (about 30 draw calls).
+- **Designer front end:** an animated grimoire opening, chapter select, a 3D character select, pause and settings.
+- **Original soundtrack:** procedural menu, battle and boss themes. No audio files, nothing to license.
+- **Phone as controller:** `npm run remote`, scan the QR code, play ([remote/README.md](remote/README.md)).
 - **Session recorder:** F9 video, F8 screenshots, `?demo` autopilot for trailers ([guide](docs/RECORDING.md)).
 
 ## Play

@@ -15,10 +15,11 @@ const PLAN = {
   crate: { count: 4, zone: 'village', size: [0.9, 1.2], collide: 0.8 },
   cart: { count: 1, zone: 'village', size: [2.4, 3], collide: 2 },
   light: { count: 3, zone: 'village', size: [2.2, 2.8], collide: 0.4 },
-  stall: { count: 2, zone: 'village', size: [3, 4], collide: 2.6 },
+  stall: { count: 3, zone: 'village', size: [3, 4], collide: 2.6 },
+  banner: { count: 3, zone: 'village', size: [2.4, 3], collide: 0.4 },
 };
 
-export async function dressArena(scene, world, rnd) {
+export async function dressArena(scene, world, rnd, landmarks = []) {
   let manifest;
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}assets/manifest.json`);
@@ -48,6 +49,18 @@ export async function dressArena(scene, world, rnd) {
   };
 
   let placed = 0;
+  // fixed landmarks first (windmill on the horizon, fountain on the square...)
+  for (const L of landmarks) {
+    const m = (byCat.landmark || []).find((x) => x.name.includes(L.match));
+    if (!m) continue;
+    const src = await load(m.file); if (!src) continue;
+    const obj = src.clone(true);
+    fitTo(obj, L.size);
+    obj.position.set(L.x, obj.position.y, L.z); obj.rotation.y = L.ry || 0;
+    scene.add(obj);
+    if (L.collide) world.addBox(L.x, L.z, L.collide, L.collide, 2);
+    placed++;
+  }
   for (const [cat, plan] of Object.entries(PLAN)) {
     const options = byCat[cat]; if (!options?.length) continue;
     for (let i = 0; i < plan.count; i++) {
@@ -55,7 +68,7 @@ export async function dressArena(scene, world, rnd) {
       const src = await load(options[Math.floor(rnd() * options.length)].file); if (!src) continue;
       const obj = src.clone(true);
       fitTo(obj, plan.size[0] + rnd() * (plan.size[1] - plan.size[0]));
-      obj.position.set(spot[0], 0, spot[1]);
+      obj.position.set(spot[0], obj.position.y, spot[1]); // keep fitTo's ground offset
       obj.rotation.y = rnd() * Math.PI * 2;
       scene.add(obj);
       if (plan.collide) world.addBox(spot[0], spot[1], plan.collide, plan.collide, 2);

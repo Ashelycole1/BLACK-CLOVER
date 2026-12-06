@@ -36,6 +36,7 @@ export class Chapter1 {
     await dialogue.play(CH1_SCENES.boss);
     const boss = spawner.spawnBoss(CH1.boss.type, CH1.boss.spawn);
     hud.setBoss(boss);
+    emit(EVENTS.WAVE, -1, 'boss'); // music switches to the boss theme
     hud.showBanner('BOSS: Revchi Salik', 2.5);
     await new Promise((r) => on(COMBAT_EVENTS.KILL, (t) => { if (t === boss) r(); }));
     if (this.over) return;

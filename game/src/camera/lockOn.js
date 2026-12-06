@@ -16,7 +16,7 @@ export class LockOn {
     this.player.lockTarget = this.target;
   }
 
-  release() { this.target = null; this.player.lockTarget = null; }
+  release() { this.target = null; this.player.lockTarget = null; this.cam.extraDistance = 0; }
 
   pick() {
     const p = this.player.pos, fx = -Math.sin(this.cam.yaw), fz = -Math.cos(this.cam.yaw);
@@ -48,7 +48,7 @@ export class LockOn {
     if (!t.alive || Math.hypot(t.pos.x - this.player.pos.x, t.pos.z - this.player.pos.z) > MAX_DIST + 4) {
       // retarget to the next enemy automatically, or release
       this.target = this.pick(); this.player.lockTarget = this.target;
-      if (!this.target) return;
+      if (!this.target) { this.cam.extraDistance = 0; return; }
     }
     const p = this.player.pos;
     const want = Math.atan2(-(t.pos.x - p.x), -(t.pos.z - p.z)); // camera forward = (-sin, -cos)

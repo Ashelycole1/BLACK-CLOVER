@@ -6,9 +6,11 @@ import { Loop } from './core/loop.js';
 import { InputManager } from './core/input/inputManager.js';
 import { KeyboardMouseSource } from './core/input/keyboardMouse.js';
 import { GamepadSource } from './core/input/gamepad.js';
+import { PhoneRemoteSource } from './core/input/phoneRemote.js';
 import { on, EVENTS } from './core/events.js';
 import { buildArena } from './world/arena.js';
 import { setupLighting } from './world/lighting.js';
+import { dressArena } from './world/assetDresser.js';
 import { PLAYER_SPAWN } from './data/arenas/hage.js';
 import { SPAWNS } from './data/waves/ch1.js';
 import { ASTA } from './data/characters/asta.js';
@@ -28,7 +30,11 @@ import { DebugOverlay } from './util/debug.js';
 import { Hud } from './ui/hud.js';
 import { DamageNumbers } from './ui/damageNumbers.js';
 import { Dialogue } from './ui/dialogue.js';
-import { TitleScreen } from './ui/titleScreen.js';
+import { Menu } from './ui/menu/menu.js';
+import './ui/menu/menu.css';
+import { MenuCamera } from './game/menuCamera.js';
+import { Music } from './audio/music.js';
+import { settings, DIFFICULTY } from './core/settings.js';
 import { ResultScreen } from './ui/resultScreen.js';
 import { Sfx } from './audio/sfx.js';
 import { Chapter1 } from './game/chapter1.js';
@@ -41,6 +47,7 @@ const scene = engine.scene;
 const SUN = new Vector3(-0.5, 0.3, 0.8).normalize(); // low dusk sun in the south-west
 setupLighting(scene, engine.quality, 'dusk', SUN);
 const { world } = buildArena(scene, SUN);
+{ let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }); } // CC0 packs, if imported (docs/ASSETS.md)
 
 // ---- input ----
 const kbm = new KeyboardMouseSource(engine.canvas);
@@ -71,7 +78,7 @@ const hud = new Hud(ASTA.name, player.skills, ['1', '2', '3', '4']);
 const dmg = new DamageNumbers();
 const dialogue = new Dialogue();
 const sfx = new Sfx();
-const results = new ResultScreen(() => { location.search = params.has('nolock') ? '?nolock&retry' : '?retry'; });
+const results = new ResultScreen(() => results.onRetry?.());
 const debug = new DebugOverlay(engine.renderer);
 debug.lines = () => {
   const p = player.pos;
@@ -106,21 +113,85 @@ on(COMBAT_EVENTS.SPELL_CUT, () => sfx.cut());
 on(BOSS_EVENTS.SHIELD, (up) => { if (!up) { sfx.shieldBreak(); hud.showBanner('Shield shattered!', 1); } else hud.showTip('Revchi raised a CHAIN SHIELD. Anti Magic shatters it!', 4); });
 on(BOSS_EVENTS.PARRY, () => { sfx.shieldBreak(); hud.showBanner('PARRY!', 0.9); });
 on(BOSS_EVENTS.PHASE, () => { hud.showBanner('Revchi: "Chains, rise!"', 2); hud.showTip('Phase 2: destroy the chain pillars or keep moving.', 5); });
-let wasFull = false;
 
-// ---- pause: pointer lock (or ?nolock for keyboard-only/automation) ----
+// ---- settings -> systems ----
+const music = new Music(sfx);
+settings.onChange((k, v) => {
+  const vol = () => { sfx.setVolume(settings.get('masterVolume'), settings.get('sfxVolume')); music.setVolume(settings.get('masterVolume') * settings.get('musicVolume')); };
+  if (k === 'quality') engine.setQualityMode(v);
+  else if (k === 'masterVolume' || k === 'sfxVolume' || k === 'musicVolume') vol();
+  else if (k === 'screenShake') cam.shakeEnabled = v;
+  else if (k === 'damageNumbers') dmg.enabled = v;
+  else if (k === 'difficulty') { combat.enemyDamageScale = DIFFICULTY[v].enemyDamage; player.gauge.gainScale = DIFFICULTY[v].gaugeGain; }
+  else if (k === 'showFps') debug.el.hidden = !v;
+});
+
+// ---- game state: menu -> playing <-> paused -> results ----
 const DEMO = params.has('demo');
 const NO_LOCK = params.has('nolock') || DEMO;
-let started = NO_LOCK, paused = !NO_LOCK;
-const title = new TitleScreen(() => kbm.requestLock());
-title.setPaused(paused, started);
-document.addEventListener('pointerlockchange', () => {
-  paused = !NO_LOCK && document.pointerLockElement !== engine.canvas;
-  if (!paused && !started) { started = true; chapter.run(params.has('retry')); }
-  title.setPaused(paused && results.el.hidden, started); // never cover the results screen
-});
+const GOD = params.has('god');
 const chapter = new Chapter1({ dialogue, hud, spawner, player, sfx, results });
-if (NO_LOCK) chapter.run(params.has('retry'));
+const menuCam = new MenuCamera(engine.camera);
+let state = 'menu';
+const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}retry&play`;
+const menu = new Menu({
+  sfx,
+  onStart: () => startChapter(),
+  onResume: () => { if (NO_LOCK) setPlaying(); else kbm.requestLock(); },
+  onRestart: () => { location.search = restartUrl(); },
+  onQuit: () => { location.search = NO_LOCK ? '?nolock' : ''; },
+  onScreen: (name) => { menuCam.setMode(name === 'characters' ? 'pedestal' : 'flyover', player.pos); if (name !== 'characters') showModel('asta'); },
+  onCharacter: (c) => showModel(c.id),
+});
+
+// character select: swap the figure on the square to the selected character (models cached)
+const showModels = new Map([['asta', { h: astaModel, anim: player.animator, params: player.anim }]]);
+let shown = 'asta';
+async function showModel(id) {
+  if (id === shown) return;
+  shown = id;
+  if (!showModels.has(id)) {
+    const h = await createCharacter(id, LOOKS[id]);
+    const params = animParams(); params.weaponStance = LOOKS[id].weapon?.id === 'demonSlayer' ? 'sword' : 'none';
+    showModels.set(id, { h, anim: new Animator(h), params });
+    scene.add(h.root);
+  }
+  for (const [k, m] of showModels) m.h.root.visible = k === shown;
+}
+results.onRetry = () => { location.search = restartUrl(); };
+
+function setPlaying() { state = 'playing'; menu.hide(); hud.root.hidden = false; showModel('asta'); }
+function startChapter() {
+  setPlaying();
+  music.play('battle');
+  cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
+  if (!NO_LOCK) kbm.requestLock(); // the menu click is the user gesture pointer lock needs
+  chapter.run(params.has('retry'));
+}
+function pauseGame() { if (state !== 'playing') return; state = 'paused'; menu.pause(); }
+
+document.addEventListener('pointerlockchange', () => {
+  const locked = document.pointerLockElement === engine.canvas;
+  if (locked && state === 'paused') setPlaying();
+  else if (!locked && state === 'playing' && results.el.hidden) pauseGame();
+});
+on(EVENTS.WAVE, (i) => { if (i === -1) music.play('boss'); });
+
+hud.root.hidden = true;
+if (DEMO) startChapter();
+else {
+  music.play('menu');
+  if (params.has('play')) { menu.root.classList.add('is-open'); menu.chapters(); } else menu.opening();
+}
+
+// ---- phone remote (Phase 5): active when served by `npm run remote` or with ?remote=wss://ip:8443/ws ----
+const remoteUrl = PhoneRemoteSource.urlFromPage();
+if (remoteUrl) {
+  const phone = new PhoneRemoteSource(remoteUrl);
+  input.addSource(phone);
+  phone.onInfo = (code) => hud.showTip(`Phone remote ready. Pairing code: ${code}`, 12);
+  on(COMBAT_EVENTS.HIT, (hit, target) => phone.rumble(target === player ? 120 : 40, target === player ? 0.9 : 0.4));
+}
 
 // ---- recording + demo autopilot (devlogs / YouTube / TikTok) ----
 const recorder = new Recorder(engine.canvas, sfx);
@@ -130,14 +201,34 @@ if (params.has('record')) {
   const secs = +params.get('record');
   if (secs > 0) setTimeout(() => recorder.stop(), secs * 1000);
 }
-results.onShow = () => { if (recorder.recording) setTimeout(() => recorder.stop(), 2500); };
-const GOD = params.has('god');
+results.onShow = () => { state = 'results'; if (recorder.recording) setTimeout(() => recorder.stop(), 2500); };
 
+// character-select showcase: Asta cycles through his moves on the village square
+const SHOW = [['idle', 1.6], ['attack1', 0.5], ['attack2', 0.5], ['attack3', 0.8], ['idle', 0.8], ['thrust', 0.7], ['hurricane', 1.0], ['meteorite', 1.2]];
+let showI = 0, showT = 0;
+function showcase(dt) {
+  const a = player.anim;
+  showT += dt;
+  if (showT > SHOW[showI][1]) { showT = 0; showI = (showI + 1) % SHOW.length; }
+  const [name, dur] = SHOW[showI];
+  const on = menu.screen === 'characters' && name !== 'idle';
+  a.action = on ? name : null; a.actionU = Math.min(1, showT / dur);
+  a.spin = on && name === 'hurricane' ? a.actionU * Math.PI * 4 : 0;
+  a.speed = 0; a.grounded = true; a.roll = -1; a.dead = 0;
+  const m = showModels.get(shown) || showModels.get('asta');
+  if (m.params !== a) { m.params.action = shown === 'asta' ? a.action : (on ? 'cast' : null); m.params.actionU = a.actionU; }
+  m.h.root.position.set(player.pos.x, 0, player.pos.z);
+  m.h.root.rotation.y = PLAYER_SPAWN.yaw;
+  m.anim.update(dt, m.params);
+}
+
+let wasFull = false;
 const loop = new Loop({
   update(dt) {
     const s = input.update();
     if (s.pressed('debug')) debug.toggle();
-    if (paused || !results.el.hidden) return;
+    if (state === 'playing' && NO_LOCK && s.pressed('pause')) { pauseGame(); return; }
+    if (state !== 'playing') return;
     cam.update(dt, s);
     if (dialogue.active) {
       if (s.pressed('attack') || s.pressed('jump')) dialogue.advance();
@@ -158,12 +249,19 @@ const loop = new Loop({
     wasFull = player.gauge.full;
   },
   render(alpha, frameDt) {
-    const a = paused ? 1 : alpha;
-    player.render(a, paused ? 0 : frameDt);
-    spawner.render(a, paused ? 0 : frameDt);
-    const r = astaModel.root.position;
-    cam.render(r.x, r.y, r.z, frameDt, a);
+    if (state === 'menu') {
+      showcase(frameDt);
+      menuCam.update(frameDt);
+    } else {
+      const live = state === 'playing';
+      const a = live ? alpha : 1;
+      player.render(a, live ? frameDt : 0);
+      spawner.render(a, live ? frameDt : 0);
+      const r = astaModel.root.position;
+      cam.render(r.x, r.y, r.z, frameDt, a);
+    }
     engine.render();
+    engine.sample(frameDt);
     recorder.afterRender();
     hud.update(player, engine.camera, frameDt);
     dmg.update(engine.camera, frameDt);
@@ -173,4 +271,4 @@ const loop = new Loop({
 loop.start();
 
 // dev-only handle for debugging in the browser console (stripped from production builds)
-if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder };
+if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder, menu, music, engine, settings };

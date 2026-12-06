@@ -106,7 +106,9 @@ export class Enemy {
     this.animator.update(frameDt, a);
     this.h.flash(this.flashT > 0 ? 0.9 : 0);
     // spawn: rise out of the ground; death: sink after falling
-    r.position.y = st === 'spawn' ? -1.6 * (1 - Math.min(1, this.fsm.time / 0.6)) : st === 'dead' ? -Math.max(0, this.fsm.time - 1.2) * 0.8 : 0;
+    // spawn: rise from the ground; death: minions sink after falling, bosses stay down (no half-buried body)
+    const sink = st === 'dead' && this.d.kind !== 'boss' ? -Math.min(1.8, Math.max(0, this.fsm.time - 1.2) * 0.8) : 0;
+    r.position.y = st === 'spawn' ? -1.6 * (1 - Math.min(1, this.fsm.time / 0.6)) : sink;
   }
 }
 

@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'game', 'public', 'assets');
 const CATEGORIES = [
+  ['landmark', /windmill|watermill|fountain|statue|well-?big/i], // placed at fixed spots (data/arenas/*.js landmarks)
+  ['banner', /banner|flag/i],
   ['tree', /tree|pine|birch|oak|maple|willow|palm/i],
   ['bush', /bush|shrub|hedge|fern/i],
   ['rock', /rock|stone|boulder|pebble/i],
@@ -14,7 +16,7 @@ const CATEGORIES = [
   ['fence', /fence|wall_?low|railing/i],
   ['barrel', /barrel|keg|bucket/i],
   ['crate', /crate|box|chest|sack|bag/i],
-  ['cart', /cart|wagon|wheelbarrow/i],
+  ['cart', /cart|wagon|wheelbarrow|wheel/i],
   ['light', /lantern|lamp|torch|candle/i],
   ['stall', /stall|market|tent|awning/i],
   ['house', /house|home|building|tavern|inn|shop|mill|tower|church|barn/i],

@@ -36,6 +36,11 @@ export class Sfx {
     return this.dest.stream.getAudioTracks()[0] || null;
   }
 
+  setVolume(master, sfx) {
+    this.volume = master * sfx;
+    if (this.master) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+  }
+
   _voice(dur) {
     if (!this.ctx || this.voices >= MAX_VOICES) return false;
     this.voices++; setTimeout(() => { this.voices--; }, dur * 1000 + 50);

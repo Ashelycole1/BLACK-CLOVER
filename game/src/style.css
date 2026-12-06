@@ -88,7 +88,8 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
   border-radius: 12px; background: rgba(239, 227, 196, 0.95); color: var(--ink); font: 500 15px/1.35 system-ui, sans-serif; }
 .hud-tip::before { content: ''; position: absolute; left: 10px; top: 12px; width: 24px; height: 18px; border-radius: 50% 50% 40% 40%;
   background: #15131b; box-shadow: 8px -6px 0 -4px #15131b; } /* Nero, the anti-bird */
-.hud-boss { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); width: min(560px, 60vw); text-align: center; }
+.hud-boss { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); width: min(560px, 60vw); text-align: center;
+  padding: 6px 14px 10px; border-radius: 10px; background: linear-gradient(rgba(20, 24, 38, 0.65), rgba(20, 24, 38, 0)); }
 .hud-boss-name { font: 900 18px Georgia, serif; margin-bottom: 4px; text-shadow: 0 1px 3px #000; }
 .bar.boss { height: 16px; }
 .bar.boss span { background: linear-gradient(90deg, #6e1f22, #c0392b); }
@@ -116,6 +117,6 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .stars { font-size: 44px; margin: 6px 0; color: #d4af37; letter-spacing: 6px; }
 .codex-link { color: var(--ink); font-weight: 700; }
 
-.rec-badge { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 40; padding: 3px 10px; border-radius: 6px;
+.rec-badge { position: fixed; bottom: 14px; left: 14px; z-index: 40; padding: 3px 10px; border-radius: 6px;
   background: rgba(176, 20, 20, 0.85); color: #fff; font: 700 13px system-ui, sans-serif; letter-spacing: 0.08em; pointer-events: none; }
 .rec-badge[hidden] { display: none; }

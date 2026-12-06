@@ -1,27 +1,47 @@
-# Clover Arena
+# Clover Arena: a Black Clover fan game
 
-**A Black Clover fan game.** Play as Asta, the boy with no magic, in a low-poly 3D action game built with
-three.js to run well on modest laptops. Play with keyboard + mouse, or turn your phone into a motion remote.
+**Play as Asta, the boy born with no magic, in a 3D anime action game that runs in your browser,
+even on an old laptop with integrated graphics.** Cut spells apart with Anti Magic, chain the Demon-Slayer combo,
+fill your gauge and go **Black Asta**. Chapter 1, *The Boy's Vow*, is fully playable: defend Hage and defeat Revchi Salik.
 
 > Fan-made, non-commercial. Black Clover © Yūki Tabata / Shueisha (anime: Studio Pierrot).
 > Not affiliated with or endorsed by the rights holders. Never for sale. All art, music and dialogue are original fan work.
 
-## Quick start
+![Hage at dusk](docs/media/hage-village.png)
+
+## Features
+- **Asta's Anti Magic kit:** 3-hit Demon-Slayer combo, Anti Magic slash that destroys spells, Bull Thrust, Black Slash,
+  Black Hurricane, Black Meteorite, and the Black Asta transformation. Canon move names come from our research scripts.
+- **Readable, punchy combat:** telegraphed enemy attacks, hit-stop, knockback, screen shake, lock-on, perfect dodges.
+- **Boss: Revchi Salik:** chain lash (parry it!), chain bind, a chain shield that Anti Magic shatters, and a second phase.
+- **Anime-style world and characters:** painted textures, cel shading, painted faces. Drop in **VRoid** (`.vrm`) models for
+  hand-made anime characters ([guide](docs/CHARACTER_MODELS.md)).
+- **Character Codex** (`/codex.html`): orbit every character and preview their moves.
+- **Built for weak hardware:** 60 fps on an Intel HD 520 (about 30 draw calls).
+- **Session recorder:** F9 video, F8 screenshots, `?demo` autopilot for trailers ([guide](docs/RECORDING.md)).
+
+## Play
 ```
 npm install
-npm run dev        # game at http://localhost:5173
-npm run remote     # optional: phone remote (HTTPS + QR code)
-npm run research   # optional: refresh canon research (Python 3)
+npm run dev        # http://localhost:5173  (Character Codex: /codex.html)
 ```
-Requires Node.js 22.12+. Controls: WASD move, mouse look (click to lock), Space jump, Shift sprint,
-Ctrl/Alt dodge, F3 debug overlay.
+Requires Node.js 22.12+.
+
+| Action | Keys |
+|--------|------|
+| Move / look | WASD / mouse (click to lock) |
+| Combo / Anti Magic slash | Left click (or J) / Right click (or K) |
+| Skills | 1 2 3 4 (spend gauge) |
+| Black Asta | V (full gauge) |
+| Dodge / jump / sprint | Alt or C / Space / Shift |
+| Lock on | T or middle mouse |
 
 ## Project layout
 ```
-game/    three.js game (Vite)
-remote/  standalone phone-remote project (relay server + phone page)
-docs/    plan, architecture, controls, performance budget, remote protocol
-assets/  models, textures, audio (+ CREDITS.md)
-research/ wiki research scripts + generated canon digest
+game/      three.js game (Vite): src/characters, combat, enemies, world, ui, dev (recorder)
+research/  wiki research scripts + generated canon digests (npm run research)
+remote/    phone-as-controller project (Phase 5)
+docs/      design, story bible, combat, plan, legal, devlog
+recordings/ local session clips (git-ignored)
 ```
-Start with `CLAUDE.md`, then `docs/README.md` (documentation index) and `docs/PLAN.md`.
+Start with `CLAUDE.md`, then `docs/README.md` and `docs/PLAN.md`. Progress is logged in [docs/DEVLOG.md](docs/DEVLOG.md).

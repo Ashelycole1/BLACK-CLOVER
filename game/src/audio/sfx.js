@@ -29,6 +29,13 @@ export class Sfx {
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
   }
 
+  /** Audio track for the recorder (game SFX into the video). */
+  streamTrack() {
+    if (!this.ctx) return null;
+    if (!this.dest) { this.dest = this.ctx.createMediaStreamDestination(); this.comp.connect(this.dest); }
+    return this.dest.stream.getAudioTracks()[0] || null;
+  }
+
   _voice(dur) {
     if (!this.ctx || this.voices >= MAX_VOICES) return false;
     this.voices++; setTimeout(() => { this.voices--; }, dur * 1000 + 50);

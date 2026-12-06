@@ -102,6 +102,7 @@ export class Animator {
       body.rotation.x = -(p.dead || 0) * Math.PI * 0.5;
       body.position.set(0, (p.dead || 0) * 0.15, 0);
     }
+    this.h.sync?.(dt); // VRM models: convert proxy bones to the VRM rig
   }
 }
 

@@ -1,5 +1,6 @@
 // Boot: engine, arena, characters, combat, enemies, UI, audio, Chapter 1 flow. See docs/ARCHITECTURE.md.
 import './style.css';
+import { Vector3 } from 'three';
 import { Engine } from './core/engine.js';
 import { Loop } from './core/loop.js';
 import { InputManager } from './core/input/inputManager.js';
@@ -12,7 +13,7 @@ import { PLAYER_SPAWN } from './data/arenas/hage.js';
 import { SPAWNS } from './data/waves/ch1.js';
 import { ASTA } from './data/characters/asta.js';
 import { LOOKS } from './data/characters/looks.js';
-import { buildHumanoid } from './characters/humanoid.js';
+import { createCharacter } from './characters/factory.js';
 import { Animator, animParams } from './characters/animator.js';
 import { Player } from './player/player.js';
 import { ThirdPersonCamera } from './camera/thirdPersonCamera.js';
@@ -31,12 +32,15 @@ import { TitleScreen } from './ui/titleScreen.js';
 import { ResultScreen } from './ui/resultScreen.js';
 import { Sfx } from './audio/sfx.js';
 import { Chapter1 } from './game/chapter1.js';
+import { Recorder } from './dev/recorder.js';
+import { DemoPilot } from './dev/demoPilot.js';
 
 const params = new URLSearchParams(location.search);
 const engine = new Engine(document.getElementById('app'));
 const scene = engine.scene;
-setupLighting(scene, engine.quality, 'dusk');
-const { world } = buildArena(scene);
+const SUN = new Vector3(-0.5, 0.3, 0.8).normalize(); // low dusk sun in the south-west
+setupLighting(scene, engine.quality, 'dusk', SUN);
+const { world } = buildArena(scene, SUN);
 
 // ---- input ----
 const kbm = new KeyboardMouseSource(engine.canvas);
@@ -50,7 +54,7 @@ const director = new Director();
 const cam = new ThirdPersonCamera(engine.camera, world);
 
 // ---- Asta ----
-const astaModel = buildHumanoid(LOOKS.asta);
+const astaModel = await createCharacter('asta', LOOKS.asta); // VRoid model if public/models/asta.vrm exists
 scene.add(astaModel.root);
 const player = new Player(ASTA, { world, combat, projectiles, vfx, cam }, astaModel, new Animator(astaModel), animParams());
 player.spawn(PLAYER_SPAWN);
@@ -105,7 +109,8 @@ on(BOSS_EVENTS.PHASE, () => { hud.showBanner('Revchi: "Chains, rise!"', 2); hud.
 let wasFull = false;
 
 // ---- pause: pointer lock (or ?nolock for keyboard-only/automation) ----
-const NO_LOCK = params.has('nolock');
+const DEMO = params.has('demo');
+const NO_LOCK = params.has('nolock') || DEMO;
 let started = NO_LOCK, paused = !NO_LOCK;
 const title = new TitleScreen(() => kbm.requestLock());
 title.setPaused(paused, started);
@@ -116,6 +121,17 @@ document.addEventListener('pointerlockchange', () => {
 });
 const chapter = new Chapter1({ dialogue, hud, spawner, player, sfx, results });
 if (NO_LOCK) chapter.run(params.has('retry'));
+
+// ---- recording + demo autopilot (devlogs / YouTube / TikTok) ----
+const recorder = new Recorder(engine.canvas, sfx);
+if (DEMO) input.addSource(new DemoPilot({ player, director, projectiles, dialogue, results }));
+if (params.has('record')) {
+  recorder.start(DEMO ? 'demo' : 'session');
+  const secs = +params.get('record');
+  if (secs > 0) setTimeout(() => recorder.stop(), secs * 1000);
+}
+results.onShow = () => { if (recorder.recording) setTimeout(() => recorder.stop(), 2500); };
+const GOD = params.has('god');
 
 const loop = new Loop({
   update(dt) {
@@ -132,6 +148,7 @@ const loop = new Loop({
     if (s.pressed('lockOn')) lockOn.toggle();
     lockOn.update(dt);
     if (combat.hitstop > 0) { combat.hitstop -= dt; return; } // hit-stop: freeze the world for a few frames
+    if (GOD) player.hp = player.d.maxHp;
     player.update(dt);
     spawner.update(dt);
     projectiles.update(dt);
@@ -147,6 +164,7 @@ const loop = new Loop({
     const r = astaModel.root.position;
     cam.render(r.x, r.y, r.z, frameDt, a);
     engine.render();
+    recorder.afterRender();
     hud.update(player, engine.camera, frameDt);
     dmg.update(engine.camera, frameDt);
     debug.frame(frameDt);
@@ -155,4 +173,4 @@ const loop = new Loop({
 loop.start();
 
 // dev-only handle for debugging in the browser console (stripped from production builds)
-if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter };
+if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder };

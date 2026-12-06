@@ -31,5 +31,6 @@ export class ResultScreen {
     this.card.append(b, document.createElement('br'), codex);
     this.el.hidden = false;
     document.exitPointerLock?.();
+    this.onShow?.(win);
   }
 }

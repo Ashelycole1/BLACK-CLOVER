@@ -2,7 +2,7 @@
 import '../style.css';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildHumanoid } from '../characters/humanoid.js';
+import { createCharacter } from '../characters/factory.js';
 import { Animator, animParams } from '../characters/animator.js';
 import { LOOKS } from '../data/characters/looks.js';
 import { CODEX } from '../data/characters/codex.js';
@@ -42,10 +42,10 @@ const turn = document.querySelector('.codex-turn input');
 
 function el(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
 
-function show(entry) {
-  if (current) { scene.remove(current.root); current.mesh.geometry.dispose(); }
+async function show(entry) {
+  if (current) { scene.remove(current.root); current.mesh?.geometry.dispose(); }
   const looks = LOOKS[entry.id];
-  current = buildHumanoid(looks);
+  current = await createCharacter(entry.id, looks);
   anim = new Animator(current);
   p.weaponStance = looks.weapon?.id === 'demonSlayer' ? 'sword' : 'none';
   scene.add(current.root);
@@ -68,7 +68,7 @@ function show(entry) {
 for (const entry of CODEX) {
   const li = el('li'); li.dataset.id = entry.id;
   const b = el('button', LOOKS[entry.id].name);
-  b.addEventListener('click', () => show(entry));
+  b.addEventListener('click', () => { show(entry); });
   li.appendChild(b); list.appendChild(li);
 }
 
@@ -78,7 +78,7 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 resize();
-show(CODEX[0]);
+await show(CODEX[0]);
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
@@ -95,6 +95,7 @@ renderer.setAnimationLoop((now) => {
       if (move === 'hurricane') p.spin = u * Math.PI * 4;
     }
   }
+  if (!anim) return;
   anim.update(dt, p);
   if (turn.checked) current.root.rotation.y += dt * 0.5;
   controls.update();

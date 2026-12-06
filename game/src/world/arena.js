@@ -1,78 +1,81 @@
-// Chapter 1 greybox arena: Hage at dusk (church, orphanage cottages, well, crates, ruined tower).
-// All static props are merged into ONE vertex-coloured mesh (1 draw call) + ground. Colliders go to StaticWorld.
+// Builds the Chapter 1 arena (Hage) from data/arenas/hage.js: textured village props merged per material
+// (about 12 draw calls), instanced grass + wheat, painted ground, sky dome + mountains. Colliders -> StaticWorld.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { StaticWorld } from './colliders.js';
 import { HAGE_LAYOUT, ARENA_HALF } from '../data/arenas/hage.js';
+import { TEX, worldUV } from './textures.js';
+import { Kit, house, church, well, tree, bush, rock, fence, lantern, crate, barrel, ruin } from './props.js';
+import { buildSky } from './sky.js';
+import { buildVegetation } from './vegetation.js';
 
-const _c = new THREE.Color();
-
-function colored(geo, hex) {
-  geo = geo.index ? geo.toNonIndexed() : geo;
-  _c.setHex(hex);
-  const n = geo.attributes.position.count, arr = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { arr[i * 3] = _c.r; arr[i * 3 + 1] = _c.g; arr[i * 3 + 2] = _c.b; }
-  geo.setAttribute('color', new THREE.BufferAttribute(arr, 3));
-  if (geo.attributes.uv) geo.deleteAttribute('uv');
-  return geo;
+function materials() {
+  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  return {
+    plaster: lam({ map: TEX.plaster() }),
+    timber: lam({ map: TEX.timber() }),
+    roofRed: lam({ map: TEX.roofTiles('#b14c32') }),
+    roofBrown: lam({ map: TEX.roofTiles('#8a5a3a') }),
+    roofSlate: lam({ map: TEX.roofTiles('#5d6577') }),
+    stone: lam({ map: TEX.stone() }),
+    planks: lam({ map: TEX.planks() }),
+    bark: lam({ map: TEX.bark() }),
+    leaves: new THREE.MeshToonMaterial({ vertexColors: true }),
+    glass: lam({ color: 0xffd18a, emissive: 0xffa94d, emissiveIntensity: 0.85 }),
+    water: lam({ color: 0x3f6f8f, emissive: 0x10283a }),
+    metal: lam({ color: 0x4a4a52 }),
+  };
 }
 
-export function buildArena(scene) {
+export function buildArena(scene, sunDir) {
   const world = new StaticWorld(ARENA_HALF);
-  const geos = [];
+  const kit = new Kit(world);
+  const L = HAGE_LAYOUT;
+  let s = 42; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 
-  const block = (p) => {
-    const g = new THREE.BoxGeometry(p.w, p.h, p.d);
-    if (p.rotY) g.rotateY(p.rotY);
-    g.translate(p.x, (p.y || 0) + p.h / 2, p.z);
-    geos.push(colored(g, p.color));
-    if (p.collide !== false) world.addBox(p.x, p.z, p.w, p.d, p.h, p.y || 0);
-  };
-  const roof = (p) => { // 4-sided pyramid roof, visual only
-    const g = new THREE.ConeGeometry(p.r, p.h, 4, 1);
-    g.rotateY(Math.PI / 4);
-    g.scale(p.sx || 1, 1, p.sz || 1);
-    g.translate(p.x, p.y + p.h / 2, p.z);
-    geos.push(colored(g, p.color));
-  };
-  const tree = (p) => {
-    const trunk = new THREE.CylinderGeometry(0.25, 0.35, 2, 6);
-    trunk.translate(p.x, 1, p.z);
-    geos.push(colored(trunk, 0x5b3a24));
-    const crown = new THREE.ConeGeometry(1.6 * p.s, 3.6 * p.s, 7);
-    crown.translate(p.x, 2 + 1.8 * p.s, p.z);
-    geos.push(colored(crown, 0x3f6b3a));
-    world.addBox(p.x, p.z, 0.7, 0.7, 4);
-  };
-  const well = (p) => {
-    const g = new THREE.CylinderGeometry(1.2, 1.3, 1, 10);
-    g.translate(p.x, 0.5, p.z);
-    geos.push(colored(g, 0x8a8478));
-    world.addBox(p.x, p.z, 2.3, 2.3, 1);
-  };
-  const patch = (p) => { // flat ground decal (wheat, path), visual only
-    const g = new THREE.PlaneGeometry(p.w, p.d);
-    g.rotateX(-Math.PI / 2);
-    g.translate(p.x, 0.02, p.z);
-    geos.push(colored(g, p.color));
-  };
+  church(kit, L.church);
+  for (const h of L.houses) house(kit, h);
+  well(kit, L.well);
+  for (const r of L.ruins) ruin(kit, r, rnd);
+  for (const c of L.crates) crate(kit, c);
+  for (const b of L.barrels) barrel(kit, b);
+  for (const l of L.lanterns) lantern(kit, l);
+  for (const f of L.fences) fence(kit, f);
+  for (const t of L.trees) tree(kit, t, rnd);
+  for (const b of L.bushes) bush(kit, b, rnd);
+  for (const r of L.rocks) rock(kit, r, rnd);
+  // low boundary wall
+  for (const [x, z, w, d] of [[0, -29.5, 60, 1], [0, 29.5, 60, 1], [-29.5, 0, 1, 58], [29.5, 0, 1, 58]]) {
+    kit.put('stone', new THREE.BoxGeometry(w, 1.1, d), x, 0.55, z, 0, 1.5); kit.collide(x, z, w, d, 1.1);
+  }
 
-  const builders = { block, roof, tree, well, patch };
-  for (const item of HAGE_LAYOUT) builders[item.type](item);
+  const mats = materials();
+  const meshes = [];
+  for (const [key, geos] of kit.buckets) {
+    const mesh = new THREE.Mesh(mergeGeometries(geos, false), mats[key]);
+    for (const g of geos) g.dispose();
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.matrixAutoUpdate = false;
+    scene.add(mesh); meshes.push(mesh);
+  }
 
-  const props = new THREE.Mesh(mergeGeometries(geos, false), new THREE.MeshLambertMaterial({ vertexColors: true }));
-  props.matrixAutoUpdate = false;
-  props.castShadow = true; props.receiveShadow = true;
-  for (const g of geos) g.dispose();
+  // ground: grass with dirt/cobble paths painted on top, subtle colour variation
+  const ground = new THREE.PlaneGeometry(ARENA_HALF * 2 + 60, ARENA_HALF * 2 + 60, 30, 30).rotateX(-Math.PI / 2);
+  worldUV(ground, 6);
+  const groundMesh = new THREE.Mesh(ground, new THREE.MeshLambertMaterial({ map: TEX.grass() }));
+  groundMesh.receiveShadow = true;
+  const pathGeos = L.paths.map((p) => worldUV(new THREE.PlaneGeometry(p.w, p.d).rotateX(-Math.PI / 2).translate(p.x, 0.02, p.z), 3));
+  const paths = new THREE.Mesh(mergeGeometries(pathGeos), new THREE.MeshLambertMaterial({ map: TEX.cobble(), polygonOffset: true, polygonOffsetFactor: -1 }));
+  const fieldGeos = L.wheat.map((f) => worldUV(new THREE.PlaneGeometry(f.w + 1, f.d + 1).rotateX(-Math.PI / 2).translate(f.x, 0.015, f.z), 4));
+  const fields = new THREE.Mesh(mergeGeometries(fieldGeos), new THREE.MeshLambertMaterial({ map: TEX.dirt(), polygonOffset: true, polygonOffsetFactor: -1 }));
+  scene.add(groundMesh, paths, fields);
 
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(ARENA_HALF * 2 + 40, ARENA_HALF * 2 + 40),
-    new THREE.MeshLambertMaterial({ color: 0x6f7d4a }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  ground.updateMatrix(); ground.matrixAutoUpdate = false;
+  // vegetation, avoiding paths, fields and props
+  const inRect = (x, z, r, pad = 0) => Math.abs(x - r.x) < r.w / 2 + pad && Math.abs(z - r.z) < r.d / 2 + pad;
+  const blocked = (x, z) => L.paths.some((p) => inRect(x, z, p, 0.3)) || L.wheat.some((f) => inRect(x, z, f, 0.5))
+    || world.boxes.some((b) => x > b.minX - 0.4 && x < b.maxX + 0.4 && z > b.minZ - 0.4 && z < b.maxZ + 0.4);
+  buildVegetation(scene, { grassCount: 700, wheatFields: L.wheat, blocked, rnd });
 
-  scene.add(ground, props);
-  return { world, meshes: [ground, props] };
+  buildSky(scene, 'dusk', sunDir);
+  return { world, meshes };
 }

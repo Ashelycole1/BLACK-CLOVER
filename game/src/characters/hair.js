@@ -8,14 +8,52 @@ const _q = new THREE.Quaternion(), _d = new THREE.Vector3(), _m = new THREE.Matr
 /** Direction from azimuth (0 = front/+Z, PI/2 = left/+X) and elevation (0 = horizontal, PI/2 = up). */
 function dir(az, el) { return _d.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).normalize(); }
 
-/** A cone lock rooted on the scalp at (az, el), pointing along (paz, pel), length len, base radius r. */
-function lock(c, R, az, el, paz, pel, len, r) {
-  const g = new THREE.ConeGeometry(r, len, 5, 1);
-  g.translate(0, len / 2, 0);
-  _q.setFromUnitVectors(UP, dir(paz, pel).clone());
-  const root = dir(az, el).clone().multiplyScalar(R * 0.82);
-  _m.compose(new THREE.Vector3(c.x + root.x, c.y + root.y, c.z + root.z), _q, _s);
-  return g.applyMatrix4(_m);
+/**
+ * A hair clump rooted on the scalp at (az, el), growing along (paz, pel): a flattened, tapered, curved
+ * strand (quadratic bezier with a little gravity) instead of a straight cone, so hair reads as anime clumps.
+ */
+const RING = 6, STEPS = 6;
+const _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3(), _p2 = new THREE.Vector3(), _c = new THREE.Vector3(),
+  _t = new THREE.Vector3(), _n = new THREE.Vector3(), _b = new THREE.Vector3(), _ref = new THREE.Vector3();
+
+function lock(c, R, az, el, paz, pel, len, r, droop = 0.25) {
+  const root = dir(az, el).clone();
+  const grow = dir(paz, pel).clone();
+  _p0.set(c.x, c.y, c.z).addScaledVector(root, R * 0.8);
+  _p1.copy(_p0).addScaledVector(grow, len * 0.55).addScaledVector(root, len * 0.15);
+  _p2.copy(_p0).addScaledVector(grow, len);
+  _p2.y -= len * droop; // gravity bend
+  const pos = [];
+  const ringAt = (t) => {
+    const u = 1 - t;
+    _c.set(0, 0, 0).addScaledVector(_p0, u * u).addScaledVector(_p1, 2 * u * t).addScaledVector(_p2, t * t);
+    _t.set(0, 0, 0).addScaledVector(_p1.clone().sub(_p0), 2 * u).addScaledVector(_p2.clone().sub(_p1), 2 * t).normalize();
+    _ref.copy(root);
+    _n.crossVectors(_t, _ref); if (_n.lengthSq() < 1e-6) _n.set(1, 0, 0); _n.normalize();
+    _b.crossVectors(_n, _t).normalize();
+    const w = r * Math.pow(1 - t, 0.85) * 1.25, th = r * Math.pow(1 - t, 0.85) * 0.55; // flat ribbon-ish clump
+    const ring = [];
+    for (let k = 0; k < RING; k++) {
+      const a = (k / RING) * Math.PI * 2;
+      ring.push(_c.clone().addScaledVector(_n, Math.cos(a) * w).addScaledVector(_b, Math.sin(a) * th));
+    }
+    return ring;
+  };
+  const rings = [];
+  for (let i = 0; i < STEPS; i++) rings.push(ringAt(i / STEPS));
+  const tip = _p2.clone();
+  for (let i = 0; i < STEPS - 1; i++) {
+    for (let k = 0; k < RING; k++) {
+      const a = rings[i][k], b = rings[i][(k + 1) % RING], c2 = rings[i + 1][k], d = rings[i + 1][(k + 1) % RING];
+      pos.push(a, c2, b, b, c2, d);
+    }
+  }
+  const last = rings[STEPS - 1];
+  for (let k = 0; k < RING; k++) pos.push(last[k], tip, last[(k + 1) % RING]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos.flatMap((v) => [v.x, v.y, v.z]), 3));
+  g.computeVertexNormals();
+  return g;
 }
 
 function cap(c, R, cover = 0.56, back = 0.012) {

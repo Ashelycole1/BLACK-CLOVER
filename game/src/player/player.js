@@ -188,7 +188,7 @@ export class Player {
     if (st === 'hurt') { a.action = 'hurt'; a.actionU = Math.min(1, this.fsm.time / this.d.hurt.duration); }
     this.animator.update(frameDt, a);
     this.h.flash(this.flashT > 0 ? 0.8 : 0);
-    if (this.gauge.blackAsta) this.h.mesh.material.color.setHex(0x55555f); else this.h.mesh.material.color.setHex(0xffffff);
+    if (this.gauge.blackAsta !== this.wasDark) { this.wasDark = this.gauge.blackAsta; this.h.setDark(this.wasDark); }
   }
 }
 

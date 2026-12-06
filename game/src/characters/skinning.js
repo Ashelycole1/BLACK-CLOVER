@@ -106,8 +106,20 @@ let gradient = null;
 /** Shared 3-band toon ramp (ART_DIRECTION.md). */
 export function toonGradient() {
   if (gradient) return gradient;
-  gradient = new THREE.DataTexture(new Uint8Array([90, 170, 255]), 3, 1, THREE.RedFormat);
+  gradient = new THREE.DataTexture(new Uint8Array([125, 125, 255, 255]), 4, 1, THREE.RedFormat); // 2 crisp anime bands
   gradient.minFilter = gradient.magFilter = THREE.NearestFilter;
   gradient.needsUpdate = true;
   return gradient;
+}
+
+/** Cel material: toon ramp + vertex colours + a thin warm rim light (anime "edge glow"). */
+export function celMaterial(opts = {}) {
+  const m = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonGradient(), ...opts });
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
+      float rimF = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+      outgoingLight += vec3(1.0, 0.93, 0.82) * smoothstep(0.62, 0.7, rimF) * 0.28;
+      #include <opaque_fragment>`);
+  };
+  return m;
 }

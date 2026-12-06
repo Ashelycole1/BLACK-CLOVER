@@ -23,7 +23,7 @@ export class Engine {
     container.appendChild(this.canvas);
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 150);
+    this.camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 320); // far enough for the sky dome + mountains
 
     this.qualityName = localStorage.getItem('clover.quality') || 'low';
     if (!QUALITY[this.qualityName]) this.qualityName = 'low';
@@ -45,7 +45,7 @@ export class Engine {
   applyQuality() {
     this.quality = QUALITY[this.qualityName];
     this.renderer.shadowMap.enabled = this.quality.shadows;
-    this.camera.far = this.quality.drawDistance;
+    // draw distance is enforced by fog (sky/mountains are fog-free backdrops)
     if (this.scene.fog) this.scene.fog.far = this.quality.drawDistance * 0.9;
     this.resize();
   }

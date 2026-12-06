@@ -7,11 +7,11 @@ export const LIGHT_PRESETS = Object.freeze({
   night: { sky: 0x4a5a8a, ground: 0x15131f, hemi: 1.0, sun: 0x9fb4ff, sunI: 0.8, bg: 0x1a2038, fog: 0x1f2742 },
 });
 
-export function setupLighting(scene, quality, presetName = 'dusk') {
+export function setupLighting(scene, quality, presetName = 'dusk', sunDir = null) {
   const p = LIGHT_PRESETS[presetName];
   const hemi = new THREE.HemisphereLight(p.sky, p.ground, p.hemi);
   const sun = new THREE.DirectionalLight(p.sun, p.sunI);
-  sun.position.set(-30, 40, 20);
+  if (sunDir) sun.position.set(sunDir.x * 50, Math.max(25, sunDir.y * 50), sunDir.z * 50); else sun.position.set(-30, 40, 20);
   if (quality.shadows) {
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);

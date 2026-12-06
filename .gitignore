@@ -8,3 +8,7 @@ recordings/*.webm
 recordings/*.mp4
 .vite/
 coverage/
+# VRM models are often "no redistribution" (e.g. VRoid Hub terms): keep them local unless the licence allows sharing
+game/public/models/*.vrm
+.impeccable/
+recordings/*.png

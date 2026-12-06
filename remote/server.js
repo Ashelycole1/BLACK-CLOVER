@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import selfsigned from 'selfsigned';
 import { WebSocketServer } from 'ws';
 import qrcode from 'qrcode-terminal';
+import { execSync } from 'node:child_process';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = +(process.env.PORT || 8443);
@@ -66,6 +67,10 @@ const ip = lanIp();
 const code = String(Math.floor(1000 + Math.random() * 9000));
 const { key, cert } = certFor(ip);
 const publicDir = path.join(here, 'public'), gameDir = path.resolve(here, '..', 'game', 'dist');
+if (!fs.existsSync(path.join(gameDir, 'index.html'))) { // first run: build the game so /game/ works
+  console.log('[remote] No game build found, building it now (one time)...');
+  try { execSync('npm run build', { cwd: path.resolve(here, '..'), stdio: 'inherit' }); } catch { console.log('[remote] Build failed: run "npm run build" in the project folder.'); }
+}
 
 const server = https.createServer({ key, cert }, (req, res) => {
   const url = new URL(req.url, `https://${req.headers.host}`);
@@ -120,10 +125,12 @@ wss.on('connection', (ws, req) => {
   ws.close(4003, 'unknown role');
 });
 
-server.listen(PORT, ip, () => {
+server.listen(PORT, '0.0.0.0', () => { // all interfaces: localhost on this PC + the Wi-Fi address for phones
   const ctrl = `https://${ip}:${PORT}/controller.html?code=${code}`;
   console.log('\nClover Arena phone remote');
-  console.log(`  1. On this PC open the game:   https://${ip}:${PORT}/game/   (accept the certificate warning once)`);
+  console.log(`  1. On this PC open the game:   https://localhost:${PORT}/game/`);
+  console.log('     The browser warns "Your connection is not private": that is expected for this LAN-only certificate.');
+  console.log('     Click Advanced > Proceed to localhost (unsafe). Windows may also ask to allow Node.js on private networks: allow it.');
   console.log(`  2. On your phone (same Wi-Fi):  ${ctrl}`);
   console.log(`     Pairing code: ${code}\n`);
   qrcode.generate(ctrl, { small: true });

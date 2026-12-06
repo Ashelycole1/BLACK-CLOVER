@@ -1,0 +1,20 @@
+{
+  "name": "clover-arena",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Low-poly 3D Black Clover fan game (non-commercial) with an optional phone motion remote.",
+  "workspaces": [
+    "game",
+    "remote"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w game",
+    "remote": "npm run start -w remote",
+    "build": "npm run build -w game",
+    "research": "python research/scripts/fetch_wiki.py && python research/scripts/fetch_spells.py && python research/scripts/fetch_appearance.py && python research/scripts/build_digest.py",
+    "test": "npm run test -w game"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,377 @@
+{
+ "Anti Magic": {
+  "Weapons": [
+   "Demon-Slayer Sword",
+   "Demon-Dweller Sword",
+   "Demon-Destroyer Sword",
+   "Demon-Slasher Katana"
+  ],
+  "Offensive": [
+   "Bull Thrust",
+   "Black Meteorite",
+   "Black Hurricane",
+   "Demon-Slayer Sword: Black Divider",
+   "Demon-Dweller Sword: Black Slash",
+   "Demon-Slasher: Infinite Slash Equinox",
+   "Demon-Slasher: Infinite Slash"
+  ],
+  "Supplementary": [
+   "Black Asta"
+  ],
+  "Union": [
+   "Mirrors Slash",
+   "Mirrors Meteorite"
+  ]
+ },
+ "Wind Magic": {
+  "Offensive": [
+   "Towering Tornado",
+   "Swift White Hawk",
+   "Wind Blades Shower",
+   "Crescent Kamaitachi",
+   "Sylph's Breath",
+   "Piercing Tornado Needle",
+   "Tornado Fang",
+   "Gale White Bow",
+   "Slicing Wind Emperor",
+   "Slicing Wind Emperor: Wintry Wind",
+   "Slicing Wind Emperor: Gale",
+   "Spirit Storm",
+   "Spirit of Zephyr",
+   "Spirit of Boreas",
+   "Spirit of Euros",
+   "Saint Spirit of Zephyr",
+   "Killing Kakara Blade",
+   "Saint Spirit of Boreas",
+   "Black Tornado Fang",
+   "Black Crescent Kamaitachi",
+   "Black Wind Blade Shower"
+  ],
+  "Defensive": [
+   "Slicing Wind Emperor: Mountain Retreat",
+   "Spirit of Notos"
+  ],
+  "Supplementary": [
+   "Thief's Wind Cloud",
+   "Heavenly Wind Ark",
+   "Slicing Wind Emperor: Whirlwind",
+   "Liable Tempest",
+   "Spirit's Hushed Dance"
+  ],
+  "Union": [
+   "Never-Never Land",
+   "Black Neverland"
+  ]
+ },
+ "Water Magic": {
+  "Offensive": [
+   "Holy Fist of Love",
+   "Sea Dragon's Waterball",
+   "Holy Water Assassination Bullet",
+   "Death Dealing Sea Serpent",
+   "Sea God's Hammer",
+   "Sea Dragon's Roar",
+   "Climbing Coelacanth",
+   "Aqua Javelin",
+   "Tainted Culvert Wyrm",
+   "Surging Waves",
+   "Cascade Destroyer",
+   "Point-Blank Sea Dragon's Roar",
+   "Sea Serpent's Bellow",
+   "Sea Dragon God's Vortex",
+   "Sea Dragon God's Tail"
+  ],
+  "Defensive": [
+   "Sea Dragon's Nest",
+   "Sea Dragon's Cradle",
+   "Sea God's Shield",
+   "Valkyrie Dress"
+  ],
+  "Supplementary": [
+   "Current of the Fortune River",
+   "Sea Serpent Twine",
+   "Rough Water Falcon",
+   "Qualle Operation",
+   "Aqua Curtain",
+   "Ludic Sanctuary",
+   "Saint Valkyrie Dress",
+   "Aquenelle Lore"
+  ],
+  "Union": [
+   "Sachiel's Flash",
+   "Mirrors Meteor Dragon"
+  ]
+ },
+ "Fire Magic": {
+  "Spells": [
+   "Exploding Fireball",
+   "Exploding Buckshot",
+   "Prison Kill Buckshot",
+   "Spiral Flame",
+   "Leo Rugiens",
+   "Sol Linea",
+   "Wild Bursting Flame",
+   "Explosive Reheating",
+   "Shining Flame Cross",
+   "Salamander's Breath",
+   "Grand Slam",
+   "Salamander's Claw",
+   "Burst Javelin",
+   "Flame Spike",
+   "Combo Eruption",
+   "Extreme Killing Vanishing Fireball",
+   "Calidus Brachium",
+   "Calidus Brachium Barrage",
+   "Calidus Brachium Purgatory",
+   "Explosive Vanishing Scattershot",
+   "Timed Explosion Scattershot",
+   "Maximum Exploding Fireball",
+   "Profound Spiral Flames",
+   "Calidus Brachium Purgatory: Abyss",
+   "Calidus Brachium Purgatory: Flame Burial",
+   "Ignis Columna",
+   "Flame Rope Solid Binding Formation",
+   "Phoenix Feathers Robe",
+   "Dux Leo",
+   "Leo Palma",
+   "Soothing Holy Light",
+   "Guiding Light Leopard",
+   "Base Run Gamble",
+   "Trace Mirage",
+   "Hellfire Incarnate",
+   "Soul Chain Deathmatch",
+   "Exercitus Leonum",
+   "Flame-Lightning Explosive Cannon",
+   "Dimension Slash Scorching Light",
+   "Crimson Eruption",
+   "Soul Chain Tag Deathmatch",
+   "Black Flame Black Lightning Explosive Cannon"
+  ]
+ },
+ "Dark Magic": {
+  "Offensive": [
+   "Dark Cloaked Avidya Slash",
+   "Dark Cloaked Black Blade",
+   "Dark Cloaked Dimension Slash",
+   "Dark Cloaked Avidya Wild Slash",
+   "Dark Cloaked Avidya Blunt Strike",
+   "Black Blade Shadow Strike",
+   "Dark Cloaked Dimension Slash: Equinox",
+   "Dark Cloaked Iai Slash",
+   "Death Thrust",
+   "Dark Cloaked Deep Black Blade",
+   "Black Crescent Moon"
+  ],
+  "Defensive": [
+   "Black Hole",
+   "Black Cocoon",
+   "Dusk"
+  ],
+  "Supplementary": [
+   "Dark Binding",
+   "Dark Cloaked Black Blade Blunt Sweep",
+   "Black Moon",
+   "Dark Cloaked Black Warrior",
+   "Black Star",
+   "Kids' Playground",
+   "Doppelganger",
+   "Dimension Slash Scorching Light",
+   "Black Heavens",
+   "Walpurgis Night"
+  ]
+ },
+ "Lightning Magic": {
+  "Offensive": [
+   "God of Lightning Rising Salim",
+   "Thunderclap Crumbling Orb",
+   "Thunderbird Cavalry: Sky-Splitting Magic Bow Armament",
+   "Thunder Fiend",
+   "Tenjiolia",
+   "Apocalypra Astrauza",
+   "Diamond Yasha Princess ☆ Fivefold Dance",
+   "Irial Astrauza",
+   "Keraunos",
+   "Nadaras do Astrauza"
+  ],
+  "Supplementary": [
+   "Thunder God's Boots",
+   "Thunder God's Gloves",
+   "Lightning Battle Fiend",
+   "Pulsaranta",
+   "Black Lightning Battle Fiend"
+  ],
+  "Compound": [
+   "Flame-Lightning Explosive Cannon",
+   "Thunder Arrow"
+  ],
+  "Union": [
+   "Black Flame Black Lightning Explosive Cannon"
+  ]
+ },
+ "Star Magic": {
+  "Spells": [
+   "Quartile Hasta",
+   "Quartile Flagellum",
+   "Quintile: Atrum Flagellum",
+   "Quintile: Atrum Hasta",
+   "Quartile Scutum",
+   "Quintile: Atrum Scutum",
+   "Conjunction"
+  ],
+  "Union": [
+   "Never-Never Land",
+   "Black Neverland"
+  ]
+ },
+ "Spatial Magic": {
+  "Offensive": [
+   "Myriad Black",
+   "Crevice Men",
+   "Archangel Shootdown",
+   "Archangel Destruction"
+  ],
+  "Supplementary": [
+   "Fallen Angel Gate",
+   "Blackout",
+   "Different Dimension Sphere",
+   "Unopening Red Room",
+   "Fallen Angel Flapping",
+   "Spatial Mana Domination",
+   "Sacred Mana Domination"
+  ],
+  "Compound": [
+   "Demon Sword Dainsleif",
+   "Spatial Rupture",
+   "Endless Ice Fangs",
+   "Sachiel's Flash",
+   "Door of Fate"
+  ]
+ },
+ "Mercury Magic": {
+  "Offensive": [
+   "Silver Rain",
+   "Silver Spear",
+   "Silver Bullet",
+   "Silver Blade",
+   "Silver Shining Regal Spear",
+   "Silver Star of Execution"
+  ],
+  "Defensive": [
+   "Silver Guardian"
+  ],
+  "Supplementary": [
+   "Silver Eagle (spell)"
+  ],
+  "Compound": [
+   "Dimension Slash Scorching Light"
+  ]
+ },
+ "Briar Magic": {
+  "Offensive": [
+   "Corpse-Hunting Briar Tree",
+   "Scarlet-Braided Beautiful Battle Spear",
+   "Blue Rose Paradise"
+  ],
+  "Supplementary": [
+   "Queen of Briars"
+  ]
+ },
+ "Light Magic": {
+  "Offensive": [
+   "Light Sword of Judgment",
+   "Bright Judgment Whip",
+   "Heaven-Splitting Flash",
+   "Light Shaft of Divine Punishment",
+   "Arrows of Judgment",
+   "Lamp of Avior",
+   "Lamp of Avior Gloria"
+  ],
+  "Supplementary": [
+   "Healing Ray of Light",
+   "Absolute Monarch of Divine Brilliance"
+  ],
+  "Compound": [
+   "Elemental Quintet",
+   "Storm of Light Imperial Swords of Conviction",
+   "Demon-Dweller Sword: Protecting Light"
+  ]
+ },
+ "Sword Magic": {
+  "Swords": [
+   "Demon-Slayer Sword",
+   "Demon-Dweller Sword",
+   "Demon-Destroyer Sword"
+  ],
+  "Offensive": [
+   "Origin Flash",
+   "Origin Flash Barrage",
+   "Demon-Dweller Sword: Conquering Eon"
+  ],
+  "Union": [
+   "Demon-Dweller Sword: Protecting Light",
+   "Demon-Dweller Sword: Spirit Light Tree"
+  ]
+ },
+ "Ash Magic": {
+  "Offensive": [
+   "Ash Absorbing Formation",
+   "Joyful Destructive Ash",
+   "Counterattack of the Weak"
+  ],
+  "Supplementary": [
+   "Revelation of the Cowardly"
+  ]
+ },
+ "Plant Magic": {
+  "Offensive": [
+   "Magic Cannon Flower",
+   "Flower on the Roadside",
+   "Evergreen Vida Valtoria"
+  ],
+  "Supplementary": [
+   "Magic Flower Guidepost",
+   "Dream Healing Flower Basket",
+   "Princess-Healing Flower Robe",
+   "Magic Pollen",
+   "Control Magic Grass",
+   "Flower of Truth",
+   "Princess-Healing Flower Paradise",
+   "Flower Princess Utopia"
+  ]
+ },
+ "Bone Magic": {
+  "Offensive": [
+   "Eternal Fangs",
+   "Bone Bullets"
+  ],
+  "Union": [
+   "Demon Sword Dainsleif",
+   "Spatial Rupture"
+  ]
+ },
+ "Gravity Magic": {
+  "Offensive": [
+   "Presence of the Demon King",
+   "Heavy Infighting",
+   "Heavy Infighting Gladiator",
+   "Gravity Singularity"
+  ],
+  "Supplementary": [
+   "Evil God's Pressure Craft"
+  ]
+ },
+ "Beast Magic": {
+  "Offensive": [
+   "Bear Claw",
+   "Holy Hunting"
+  ],
+  "Defensive": [
+   "Rhinoceros Armor"
+  ],
+  "Supplementary": [
+   "Cheetah Charge",
+   "Holy Howling",
+   "Bogeyman"
+  ]
+ }
+}

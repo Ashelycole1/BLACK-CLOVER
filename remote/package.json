@@ -1,0 +1,14 @@
+{
+  "name": "remote",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "selfsigned": "^2.4.1",
+    "ws": "^8.18.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

@@ -1,0 +1,714 @@
+[
+ {
+  "title": "Clover Kingdom",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Clover_Kingdom",
+  "infobox": {
+   "image": "Clover Kingdom layout.png",
+   "colors": "CloverColors",
+   "kanji": "クローバー王国",
+   "romaji": "Kurōbā Ōkoku",
+   "english": "Clover Kingdom (VIZ, Funimation)",
+   "resident": "#Citizens\n##Royals\n##Nobles\n##Commoners\n##Peasants\n#Magic Knights\n}}"
+  },
+  "lead": "The Clover Kingdom is a country bordering the Diamond and Heart Kingdoms and near the Spade Kingdom. It is the home country of the Wizard King and the Magic Knight Squads. It is currently ruled by King Augustus Kira Clover XIII.",
+  "sections": [
+   "Description",
+   "Notable Locations",
+   "Trivia",
+   "Footnotes",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Hage",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Hage",
+  "infobox": {
+   "image": "Hage village.png",
+   "colors": "CloverColors",
+   "kanji": "ハージ",
+   "romaji": "Hāji",
+   "english": "Hage (VIZ, Funimation)",
+   "resident": "#Asta (former)\n#Yuno (former)\n#Lily Aquaria\n#Orsi Orfai\n#Recca\n#Nash\n#Aruru\n#Hollo\n#Drouot\n}}"
+  },
+  "lead": "Hage is a village in the Forsaken Realm of the Clover Kingdom. It is the hometown of Asta and Yuno, who were raised at the church's orphanage.",
+  "sections": [
+   "Description",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Spade Kingdom",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Spade_Kingdom",
+  "infobox": {
+   "image": "Spade Kingdom.png",
+   "colors": "SpadeColors",
+   "kanji": "スペード王国",
+   "romaji": "Supēdo Ōkoku",
+   "english": "Spade Kingdom (VIZ, Funimation)",
+   "resident": "#Zenon Zogratis\n#Dante Zogratis\n#Vanica Zogratis\n#Ralph Niaflem\n#Ciel Grinberryall\n#Loyce Grinberryall\n#Yuno Grinberryall (former)\n#Gaderois Godroc\n#Foyal Migusteau\n#Svenkin Gatard\n#Sivoir Snyle\n#Halbet Chevour\n#Hischer "
+  },
+  "lead": "The Spade Kingdom is a country near the Clover, Heart and Diamond Kingdoms. Under the rule of the Dark Triad, the Kingdom develops hostile relationships with the other kingdoms.",
+  "sections": [
+   "Description",
+   "Notable Locations",
+   "History",
+   "Trivia",
+   "Footnotes",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Heart Kingdom",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Heart_Kingdom",
+  "infobox": {
+   "image": "Heart Kingdom.png",
+   "colors": "HeartColors",
+   "kanji": "ハート王国",
+   "romaji": "Hāto Ōkoku",
+   "english": "Heart Kingdom (VIZ, Funimation)",
+   "resident": "#Lolopechka\n#Gadjah\n#Potrof\n#Undine\n#Floga\n#Smurik\n#Sarado\n}}"
+  },
+  "lead": "The Heart Kingdom is a country bordering the Clover Kingdom. It is the home of Undine, the spirit of water, who formed a covenant with the country's rulers. The current ruler is Princess Lolopechka, and she has entered into an alliance with the Clover Kingdom to invade the Spade Kingdom.",
+  "sections": [
+   "Description",
+   "Notable Locations",
+   "History",
+   "Trivia",
+   "Footnotes",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Diamond Kingdom",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Diamond_Kingdom",
+  "infobox": {
+   "image": "Diamond Kingdom.png",
+   "colors": "DiamondColors",
+   "kanji": "ダイヤモンド王国",
+   "romaji": "Daiyamondo Ōkoku",
+   "english": "Diamond Kingdom (VIZ, Funimation)",
+   "resident": "#Broccos\n#Dominante Code(former)\n#Fana(former)\n#Fanzell Kruger(former)\n#Galleo\n#Ladros\n#Lotus Whomalt\n#Mariella(former)\n#Mars\n#Mohawq\n#Moris Libardirt\n#Ragus\n#Yagos\n#Feremena\n}}"
+  },
+  "lead": "The Diamond Kingdom is a rival country of the Clover Kingdom.",
+  "sections": [
+   "Description",
+   "History",
+   "Trivia",
+   "Footnotes",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Hino Country",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Hino_Country",
+  "infobox": {
+   "image": "Hino Country.png",
+   "colors": "HinoColors",
+   "kanji": "日ノ国",
+   "romaji": "Hino Kuni",
+   "english": "Land of the Sun (VIZ, Funimation)",
+   "resident": "#Ryuya Ryudo\n#Ichika Yami\n#Jozou Hanegatsuji\n#Daizaemon Ōoka\n#Komari Imari\n#Ginnojomorifuyu Kezoukaku\n#Yosuga Musyogatake\n#Fujio Tenmanyashiki\n#Humito Mikuriya\n#Yami Sukehiro (former)\n}}"
+  },
+  "lead": "Hino Country is the distant homeland of Yami Sukehiro. It is currently ruled by Shogun Ryuya Ryudo.",
+  "sections": [
+   "Description",
+   "Notable Locations",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Grimoire",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Grimoire",
+  "infobox": {
+   "image": "Grimoire Acceptance Ceremony.png",
+   "title": "Grimoire",
+   "romaji": "Gurimowāru",
+   "english": "Grimoire (VIZ, Funimation)",
+   "user": "Various mages from the Clover, Diamond, Heart, and Spade Kingdoms, etc.\n}}"
+  },
+  "lead": "A grimoire|gurimowāru}} is a book that allows its user to cast specific spells that are far in advance of their own natural magical abilities. It is one of the primary sources of power for the Magic Knights and other mages on the continent of the Clover, Diamond, Heart, and Spade Kingdoms. Mages from the distant Hino Country use scrolls instead of grimoires.",
+  "sections": [
+   "Description",
+   "Trivia",
+   "References",
+   "Site Navigation"
+  ]
+ },
+ {
+  "title": "Mana",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Mana",
+  "infobox": {
+   "name": "Mana",
+   "image": "Mana.png",
+   "romaji": "Mana",
+   "english": "Mana (VIZ, Funimation)\n}}"
+  },
+  "lead": "Mana}} is a form of energy that exists in nature and within people. It is the source of all magic.",
+  "sections": [
+   "Overview",
+   "Magic",
+   "Magic Tools",
+   "Significance",
+   "Trivia",
+   "References"
+  ]
+ },
+ {
+  "title": "Mana",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Mana",
+  "infobox": {
+   "name": "Mana",
+   "image": "Mana.png",
+   "romaji": "Mana",
+   "english": "Mana (VIZ, Funimation)\n}}"
+  },
+  "lead": "Mana}} is a form of energy that exists in nature and within people. It is the source of all magic.",
+  "sections": [
+   "Overview",
+   "Magic",
+   "Magic Tools",
+   "Significance",
+   "Trivia",
+   "References"
+  ]
+ },
+ {
+  "title": "Anti Magic",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Anti_Magic",
+  "infobox": {
+   "image": "Asta senses Anti Magic with ki.png",
+   "title": "Anti Magic",
+   "kanji": "魔法",
+   "romaji": "Anchi Mahō",
+   "english": "Anti-Magic (VIZ, Funimation)",
+   "user": "#Asta\n#Liebe\n}}"
+  },
+  "lead": "Anti Magic魔法|Anchi Mahō}} is an energy that is capable of nullifying other forms of magic. It stems from the devil connected to Asta's grimoire.",
+  "sections": [
+   "Description",
+   "Spells",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Devil",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Devil",
+  "infobox": {
+   "image": "Horde of devils.png",
+   "colors": "DevilColors",
+   "title": "Devils",
+   "kanji": "悪魔",
+   "romaji": "Akuma",
+   "english": "Devil, Demon (VIZ, Funimation)",
+   "manga": "Chapter 1",
+   "anime": "Episode 1\n}}"
+  },
+  "lead": "Devils are an ancient race of magical and malevolent beings that dwell in the underworld, a bleak world where the only amusement comes from tormenting each other and toying with the humans of the living world.",
+  "sections": [
+   "Overview",
+   "Devil Hosts",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Elf Tribe",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Elf_Tribe",
+  "infobox": {
+   "image": "Elves last supper.png",
+   "colors": "ElfTribeColors",
+   "title": "Elf Tribe",
+   "kanji": "エルフ族",
+   "romaji": "Erufu-zoku",
+   "english": "Elf Tribe",
+   "leader": "Licht",
+   "manga": "Chapter 47",
+   "anime": "Episode 34\n}}"
+  },
+  "lead": "The Elf Tribe are an ancient race of people who lived in the Forsaken Realm of Clover Kingdom.",
+  "sections": [
+   "Overview",
+   "Members",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Mana Zone",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Mana_Zone",
+  "infobox": {
+   "image": "Mana Zone.png",
+   "title": "Mana Zone",
+   "kanji": "マナゾーン",
+   "romaji": "Manazōn",
+   "english": "Mana Zone (VIZ, Funimation)",
+   "user": "#Edward Avalaché\n#Julius Novachrono\n#Langris Vaude\n#Lemiel Silvamillion Clover\n#Lolopechka\n#Mereoleona Vermillion\n#Nacht Faust\n#Theresa Rapual\n#Yami Sukehiro\n#Yuno Grinberryall\n}}"
+  },
+  "lead": "Mana Zone is an advanced mana control technique that allows the user to manipulate the mana in the surrounding area.",
+  "sections": [
+   "Description",
+   "Spells",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Ki",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Ki",
+  "infobox": {
+   "image": "Ki flow.png",
+   "name": "Ki",
+   "kanji": "氣",
+   "romaji": "Ki",
+   "english": "Ki (VIZ, Funimation), Force (Shueisha)\n}}"
+  },
+  "lead": "Ki is the flow of life energy in people. Although it exists separate from mana, they can influence each other.",
+  "sections": [
+   "Overview",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Spirit Magic",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Spirit_Magic",
+  "infobox": {
+   "image": "Yuno summons Sylph to protect him.png",
+   "title": "Spirit Magic",
+   "kanji": "精霊魔法",
+   "romaji": "Seirei Mahō",
+   "english": "Spirit Magic (VIZ, Funimation)",
+   "user": "Salamander:\n#Fana\n#Fuegoleon Vermillion\n#Ladros\n#Rhya\nSylph:\n#Yuno Grinberryall\nUndine:\n#Lolopechka\n#Noelle Silva\nSpirit of Earth:\n#Feremena\n}}"
+  },
+  "lead": "Spirit Magic is a rare form of magic that allows the user to summon an elemental spirit. Mages who use this magic are known as spirit hosts.",
+  "sections": [
+   "Description",
+   "Known Spirits",
+   "Spells",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Eye of the Midnight Sun",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Eye_of_the_Midnight_Sun",
+  "infobox": {
+   "image": "Eye of the Midnight Sun Insignia.png",
+   "colors": "WhiteNightColors",
+   "title": "Eye of the Midnight Sun",
+   "kanji": "白夜の魔眼",
+   "romaji": "Byakuya no Magan",
+   "english": "Eye of the Midnight Sun (VIZ, Funimation)",
+   "leader": "Patolli",
+   "base": "Gravito Rock Zone",
+   "manga": "Chapter 34",
+   "anime": "Episode 26\n}}"
+  },
+  "lead": "The Eye of the Midnight Sun is a group of rogue mages with a goal to decimate the Clover Kingdom.",
+  "sections": [
+   "Overview",
+   "Members",
+   "Base of Operations",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Dark Triad",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Dark_Triad",
+  "infobox": {
+   "image": "Spade Kingdom Insignia.png",
+   "colors": "SpadeColors",
+   "title": "Dark Triad",
+   "romaji": "Dāku Toraiado",
+   "english": "Dark Triad (VIZ, Sub)",
+   "base": "Spade Kingdom",
+   "manga": "Chapter 227",
+   "anime": "Episode 129\n}}"
+  },
+  "lead": "The Dark Triad|Dāku Toraiado}} is a trio of powerful mages who used to rule over the Spade Kingdom.",
+  "sections": [
+   "Overview",
+   "Members",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Paladin",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Paladin",
+  "infobox": {
+   "image": "Paladins.png",
+   "colors": "SpadeColors",
+   "title": "Paladin",
+   "romaji": "Paradin",
+   "english": "Paladin (VIZ)",
+   "leader": "Lucius Zogratis",
+   "manga": "Chapter 334",
+   "anime": "}}"
+  },
+  "lead": "The Paladins|Paradin|literally meaning: \"Holy Knights\"}}, also known as \"Archangels\", are human mages who have been bestowed with purified devils by Lucius Zogratis.",
+  "sections": [
+   "Overview",
+   "Members",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Compound Magic",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Compound_Magic",
+  "infobox": {
+   "image": "Team O combination.png",
+   "title": "Compound Magic",
+   "kanji": "複合魔法",
+   "romaji": "Fukugō Mahō",
+   "english": "Compound Magic (VIZ, Funimation)",
+   "user": "Compound:\n#Heath Graice & Eye of the Midnight Sun members\n#Fana (elf), Rhya & Vetto\n#Alecdora Sandler, Dmitri Brint & Solid Silva\n#Klaus Lunettes, Luck Voltia & Puli Angel\n#Rhya, Lira, Rossa & two other elves\n#Henry Lego"
+  },
+  "lead": "Compound Magic is the combination of multiple different spells to create a single, more powerful spell.",
+  "sections": [
+   "Description",
+   "Spells",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Grimoire Acceptance Ceremony",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Grimoire_Acceptance_Ceremony",
+  "infobox": {
+   "image": "15-year-olds receive their grimoire.png",
+   "chapters": "1",
+   "location": "Hage, Grimoire Tower",
+   "outcome": "Yuno receives a four-leaf clover grimoire, Asta receives a five-leaf clover grimoire",
+   "characters": "#Asta\n#Yuno",
+   "prev": "N/A",
+   "next": "Magic Knights Entrance Exam\n}}"
+  },
+  "lead": "The Grimoire Acceptance Ceremony is an event where 15-year-olds from Hage and the surrounding area receive their grimoire for the first time.",
+  "sections": [
+   "Prologue",
+   "Grimoire Acceptance Ceremony",
+   "Epilogue",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Magic Knights Entrance Exam",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Magic_Knights_Entrance_Exam",
+  "infobox": {
+   "image": "Magic Knights entrance exam venue.png",
+   "chapters": "2-3",
+   "episodes": "4-5",
+   "location": "Magic Knights entrance exam venue",
+   "outcome": "*Yuno is accepted into the Golden Dawn squad\n*Asta is accepted into the Black Bull squad\n*Sekke Bronzazza is accepted into the Green Mantis squad",
+   "characters": "#Asta\n#Yuno\n#Sekke Bronzazza\n#Yami Sukehiro\n#William Vangeance",
+   "prev": "Grimoire Acceptance Ceremony",
+   "next": "Black Bull Initiation Ceremony\n}}"
+  },
+  "lead": "The Magic Knights Entrance Exam is an event where people would attend for a chance to be accepted into the ranks of a squad of the Magic Knights.",
+  "sections": [
+   "Prologue",
+   "Magic Knights Entrance Exam",
+   "Epilogue",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Forbidden Magic",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Forbidden_Magic",
+  "infobox": {
+   "image": "Licht casts forbidden magic spell.png",
+   "title": "Forbidden Magic",
+   "kanji": "禁術魔法",
+   "romaji": "Kinjutsu Mahō",
+   "english": "Forbidden Magic (VIZ, Funimation)",
+   "user": "#Conrad Leto\n#Fana\n#Licht\n#Megicula\n#Patolli\n#Secre Swallowtail\n#Vetto\n#Zagred\n}}"
+  },
+  "lead": "Forbidden Magic is a classification for spells that draw power from the underworld.",
+  "sections": [
+   "Description",
+   "Spells",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Demon-Slayer Sword",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Demon-Slayer_Sword",
+  "infobox": {
+   "image": "Demon-Slayer Sword.png",
+   "title": "Demon-Slayer Sword",
+   "kanji": "断魔の剣",
+   "romaji": "Danma no Tsurugi",
+   "english": "Demon-Slayer Sword (VIZ, Funimation), Magic-Cutting Sword (Shueisha)",
+   "user": "#Asta\n#Licht\n#Liebe",
+   "magic": "Sword Magic, Anti Magic",
+   "type": "Offensive",
+   "range": "Close-range\n}}"
+  },
+  "lead": "The Demon-Slayer Sword is a magic greatsword previously wielded by Licht. It became an Anti Magic Weapon after Licht's grimoire was corrupted and Liebe developed Anti Magic within the book. This is the first sword wielded by Asta.",
+  "sections": [
+   "Description",
+   "Games",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Demon-Dweller Sword",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Demon-Dweller_Sword",
+  "infobox": {
+   "image": "Demon-Dweller Sword.png|Anti Magic\nDemon-Dweller Sword Licht.png|Sword Magic",
+   "title": "Demon-Dweller Sword",
+   "kanji": "宿魔の剣",
+   "romaji": "Shukuma no Tsurugi",
+   "english": "Demon-Dweller Sword (VIZ, Funimation), Demon-Destroyer Sword (Shueisha)",
+   "user": "#Asta\n#Licht\n#Liebe\n#Yuno Grinberryall",
+   "magic": "Sword Magic, Anti Magic",
+   "type": "Offensive",
+   "range": "Close to Mid-range\n}}"
+  },
+  "lead": "The Demon-Dweller Sword is an ancient Anti Magic Weapon. Asta finds the sword in a hidden room within a dungeon treasury.",
+  "sections": [
+   "Description",
+   "Games",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Demon-Destroyer Sword",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Demon-Destroyer_Sword",
+  "infobox": {
+   "image": "Demon-Destroyer Sword.png|Anti Magic\nDemon-Destroyer Sword Licht.png|Sword Magic",
+   "title": "Demon-Destroyer Sword",
+   "kanji": "滅魔の剣",
+   "romaji": "Metsuma no Tsurugi",
+   "english": "Demon-Destroyer Sword (VIZ, Funimation), Demon-Destroying Sword, Demon-Annihilating Sword (VIZ)",
+   "user": "#Asta\n#Licht\n#Liebe",
+   "magic": "Sword Magic, Anti Magic",
+   "type": "Offensive",
+   "range": "Close-range\n}}"
+  },
+  "lead": "The Demon-Destroyer Sword is an ancient Anti Magic Weapon. The sword is found within the central room of the Gravito Rock Zone's floating dungeon.",
+  "sections": [
+   "Description",
+   "Games",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Black Asta",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Black_Asta",
+  "infobox": {
+   "image": "Black Asta after completed Unite.png",
+   "title": "Black Asta",
+   "kanji": "ブラックアスタ",
+   "romaji": "Burakku Asuta",
+   "english": "Black Asta (VIZ, Funimation)",
+   "user": "#Asta",
+   "magic": "Anti Magic",
+   "type": "Supplementary",
+   "range": "}}"
+  },
+  "lead": "",
+  "sections": [
+   "Description",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Unite",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Unite",
+  "infobox": {
+   "image": "Asta united with Liebe.png",
+   "title": "Unite",
+   "romaji": "Yunaito",
+   "english": "Devil Union (VIZ, Crunchyroll)",
+   "user": "#Asta (Liebe)\n#Nacht Faust (Gimodelo, Slotos, Plumede, Walgner)\n}}"
+  },
+  "lead": "Unite|Yunaito|literally meaning: \"Devil Assimilation\"}} is a special transformation available to devil hosts who have undergone the Devil-Binding Ritual.",
+  "sections": [
+   "Description",
+   "Forms",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Devil",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Devil",
+  "infobox": {
+   "image": "Horde of devils.png",
+   "colors": "DevilColors",
+   "title": "Devils",
+   "kanji": "悪魔",
+   "romaji": "Akuma",
+   "english": "Devil, Demon (VIZ, Funimation)",
+   "manga": "Chapter 1",
+   "anime": "Episode 1\n}}"
+  },
+  "lead": "Devils are an ancient race of magical and malevolent beings that dwell in the underworld, a bleak world where the only amusement comes from tormenting each other and toying with the humans of the living world.",
+  "sections": [
+   "Overview",
+   "Devil Hosts",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Star Awards Festival",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Star_Awards_Festival",
+  "infobox": {
+   "image": "Star Awarding Festival.png",
+   "chapters": "104-107",
+   "episodes": "67-70",
+   "location": "Clover Kingdom Royal Capital",
+   "outcome": "The Magic Knight Squads' rankings are revealed.",
+   "characters": "#Asta\n#Yuno\n#Julius Novachrono\n#Augustus Kira Clover XIII",
+   "prev": "Invasion of the Witches' Forest",
+   "next": "The Hot Spring Training Camp\n}}"
+  },
+  "lead": "Star Awards Festival is an annual festival that celebrates the Magic Knights' achievements and reveals the squads' rankings, based on the number of stars obtained during the year.",
+  "sections": [
+   "Prologue",
+   "Star Awards Ceremony",
+   "Epilogue",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Royal Capital",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Royal_Capital",
+  "infobox": {
+   "image": "Royal Capital.png",
+   "colors": "CloverColors",
+   "kanji": "王都",
+   "romaji": "Ōto",
+   "english": "Royal Capital (VIZ, Funimation)",
+   "resident": "#Augustus Kira Clover XIII\n#Julius Novachrono\n#House Kira\n#House Silva\n#House Vermillion\n}}"
+  },
+  "lead": "The Royal Capital is the city at the heart of the Clover Kingdom.",
+  "sections": [
+   "Description",
+   "Notable Events",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Shadow Palace",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Shadow_Palace",
+  "infobox": {
+   "image": "Shadow Palace appears.png",
+   "colors": "CloverColors",
+   "kanji": "影の王宮",
+   "romaji": "Kage no Ōkyū",
+   "english": "Shadow Palace (VIZ, Funimation)",
+   "resident": "}}"
+  },
+  "lead": "The Shadow Palace is the magical space between the living world and the underworld.",
+  "sections": [
+   "Description",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Mana Skin",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Mana_Skin",
+  "infobox": {
+   "image": "Mana Skin.png",
+   "title": "Mana Skin",
+   "kanji": "マナスキン",
+   "romaji": "Manasukin",
+   "english": "Mana Skin (VIZ, Funimation)",
+   "user": "#Magic Knights",
+   "magic": "Reinforcement Magic",
+   "type": "Supplementary",
+   "range": "}}"
+  },
+  "lead": "Mana Skin is a basic Reinforcement Magic spell.",
+  "sections": [
+   "Description",
+   "Trivia",
+   "References",
+   "Navigation"
+  ]
+ },
+ {
+  "title": "Reincarnation Magic",
+  "group": "world",
+  "url": "https://blackclover.fandom.com/wiki/Reincarnation_Magic",
+  "infobox": {
+   "image": "Patolli revives Fana.png",
+   "title": "Reincarnation Magic",
+   "kanji": "転生魔法",
+   "romaji": "Tensei Mahō",
+   "english": "Reincarnation Magic (VIZ, Funimation)",
+   "user": "#Patolli\n#Zagred\n}}"
+  },
+  "lead": "Reincarnation Magic is a forbidden form of magic that allows the users to revive the souls of the dead within new bodies.",
+  "sections": [
+   "Description",
+   "Spells",
+   "References",
+   "Navigation"
+  ]
+ }
+]

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.certs/
+.DS_Store
+*.log
+research/raw/
+recordings/*.webm
+recordings/*.mp4
+.vite/
+coverage/

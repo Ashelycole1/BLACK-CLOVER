@@ -2,13 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <title>Clover Remote</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#3b1218" />
+    <title>Clover Arena remote</title>
     <link rel="stylesheet" href="controller.css" />
   </head>
   <body>
-    <main id="remote">
-      <button id="enable">Enable motion sensors</button>
+    <div class="rotate">Turn your phone sideways to play.</div>
+    <header class="bar">
+      <span class="status" data-state="off">Not connected</span>
+      <button class="chip" id="gyro" aria-pressed="false">Tilt to look: off</button>
+      <button class="chip" id="hand" aria-pressed="false">Left-handed</button>
+    </header>
+    <form class="pair" id="pair">
+      <label>Pairing code <input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required /></label>
+      <button type="submit">Connect</button>
+    </form>
+    <main class="pad">
+      <div class="stick-zone" id="stick" aria-label="Move"><div class="stick-base"><div class="stick-knob"></div></div></div>
+      <div class="buttons">
+        <button data-btn="cast1" class="b skill">1</button><button data-btn="cast2" class="b skill">2</button>
+        <button data-btn="cast3" class="b skill">3</button><button data-btn="cast4" class="b skill">4</button>
+        <button data-btn="lockOn" class="b small">Lock</button><button data-btn="transform" class="b small">Black</button>
+        <button data-btn="slash" class="b slash">Slash</button>
+        <button data-btn="attack" class="b big">Attack</button>
+        <button data-btn="dodge" class="b mid">Dodge</button><button data-btn="jump" class="b mid">Jump</button>
+        <button data-btn="pause" class="b small">Pause</button>
+      </div>
     </main>
     <script type="module" src="controller.js"></script>
   </body>

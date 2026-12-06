@@ -120,3 +120,9 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .rec-badge { position: fixed; bottom: 14px; left: 14px; z-index: 40; padding: 3px 10px; border-radius: 6px;
   background: rgba(176, 20, 20, 0.85); color: #fff; font: 700 13px system-ui, sans-serif; letter-spacing: 0.08em; pointer-events: none; }
 .rec-badge[hidden] { display: none; }
+
+/* ---- screen-space anime FX ---- */
+.fx-flash { position: fixed; inset: 0; z-index: 9; pointer-events: none; background: #fff; opacity: 0; transition: opacity 90ms linear; mix-blend-mode: screen; }
+.fx-lines { position: fixed; left: 50%; top: 50%; width: 150vmax; height: 150vmax; z-index: 9; pointer-events: none; opacity: 0;
+  transform: translate(-50%, -50%); mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) { .fx-flash, .fx-lines { display: none; } }

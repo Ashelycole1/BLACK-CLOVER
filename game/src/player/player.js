@@ -21,7 +21,7 @@ export class Player {
     this.ctrl = new PlayerController(data, ctx.world);
     this.stamina = new Stamina(data.stamina);
     this.gauge = new AntiMagicGauge(GAUGE, BLACK_ASTA);
-    this.combat = ctx.combat; this.projectiles = ctx.projectiles; this.vfx = ctx.vfx; this.cam = ctx.cam;
+    this.combat = ctx.combat; this.projectiles = ctx.projectiles; this.vfx = ctx.vfx; this.cam = ctx.cam; this.fx = ctx.fx;
     this.h = humanoid; this.animator = animator; this.anim = animParams;
     if (this.anim) { this.anim.walkSpeed = data.move.walkSpeed; this.anim.sprintSpeed = data.move.sprintSpeed; this.anim.weaponStance = 'sword'; }
     this.hp = data.maxHp;
@@ -74,11 +74,12 @@ export class Player {
     const wasBlack = this.gauge.blackAsta;
     this.gauge.update(dt);
     if (wasBlack && !this.gauge.blackAsta) emit(EVENTS.BLACK_ASTA, false);
-    if (this.alive && this.consume('transform') && this.gauge.transform()) { emit(EVENTS.BLACK_ASTA, true); this.cam?.shake(0.2, 0.15); }
+    if (this.alive && this.consume('transform') && this.gauge.transform()) { emit(EVENTS.BLACK_ASTA, true); this.cam?.shake(0.2, 0.15); this.fx?.flash(0.35); this.fx?.speedLines(0.9); }
+    if (this.gauge.blackAsta && this.fx && Math.random() < 0.7) this.fx.aura(p.x, p.y, p.z);
 
     this.fsm.update(dt);
     const landed = this.ctrl.integrate(dt);
-    if (landed) emit(EVENTS.PLAYER_LAND);
+    if (landed) { emit(EVENTS.PLAYER_LAND); this.fx?.dust(p.x, p.z, 4, 0.7); }
     this.stamina.update(dt, this.sprinting);
     if (this.gauge.blackAsta && this.vfx && Math.random() < 0.5) {
       this.vfx.burst(p.x + (Math.random() - 0.5) * 0.6, p.y + 0.5 + Math.random(), p.z + (Math.random() - 0.5) * 0.6, 1, Math.random() < 0.5 ? 0xe8ffe8 : 0x445544, 1, 0.5, 0.3, -2, 0.5);
@@ -228,6 +229,7 @@ const LOCO_STATES = {
         this.dodgeDir.x = Math.sin(this.yaw); this.dodgeDir.z = Math.cos(this.yaw);
       }
       this.yaw = Math.atan2(this.dodgeDir.x, this.dodgeDir.z);
+      this.fx?.dust(this.pos.x, this.pos.z, 5, 0.8);
       emit(EVENTS.PLAYER_DODGE);
     },
     update(dt) {

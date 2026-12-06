@@ -30,6 +30,7 @@ export class ThirdPersonCamera {
     this._o = { x: 0, y: 0, z: 0 };
     this._d = { x: 0, y: 0, z: 0 };
     this._snapped = false;
+    this.extraDistance = 0; // lock-on adds distance to keep big targets in frame
   }
 
   setYaw(yaw) { this.yaw = this.prevYaw = yaw; }
@@ -69,8 +70,9 @@ export class ThirdPersonCamera {
     d.x = sy * cp; d.y = sp; d.z = cy * cp;
 
     // wall pull-in: snap in instantly, ease back out
-    const hit = this.world.raycast(o, d, t.distance + t.pullInPadding) - t.pullInPadding;
-    const want = clamp(hit, t.minDistance, t.distance);
+    const maxD = t.distance + this.extraDistance;
+    const hit = this.world.raycast(o, d, maxD + t.pullInPadding) - t.pullInPadding;
+    const want = clamp(hit, t.minDistance, maxD);
     this.dist = want < this.dist ? want : this.dist + (want - this.dist) * damp(t.zoomOutRate, frameDt);
 
     let px = o.x + d.x * this.dist, py = o.y + d.y * this.dist, pz = o.z + d.z * this.dist;

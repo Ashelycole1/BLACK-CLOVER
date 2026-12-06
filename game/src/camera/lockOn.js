@@ -53,6 +53,10 @@ export class LockOn {
     const p = this.player.pos;
     const want = Math.atan2(-(t.pos.x - p.x), -(t.pos.z - p.z)); // camera forward = (-sin, -cos)
     this.cam.yaw = lerpAngle(this.cam.yaw, want, damp(6, dt));
-    this.cam.pitch += (0.28 - this.cam.pitch) * damp(3, dt);
+    // frame the whole target: tall/boss targets and close ones pull the camera up and back a little
+    const d = Math.hypot(t.pos.x - p.x, t.pos.z - p.z);
+    const wantPitch = t.d?.kind === 'boss' ? 0.18 : 0.26;
+    this.cam.pitch += (wantPitch - this.cam.pitch) * damp(3, dt);
+    this.cam.extraDistance = t.d?.kind === 'boss' ? Math.max(0, 3 - d * 0.3) : 0;
   }
 }

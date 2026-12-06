@@ -155,6 +155,7 @@ const BOSS = {
       if (!this.struck && t >= L.telegraph) {
         this.struck = true;
         const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+        this.ctx.fx?.chainWhip(this.pos.x, this.pos.z, this.yaw, L.length, 0.55);
         for (let i = 1; i <= 12; i++) this.ctx.vfx.burst(this.pos.x + fx * i * L.length / 12, 1.0, this.pos.z + fz * i * L.length / 12, 2, 0xb8c2cc, 1.5, 0.3, 0.25, 2, 0.3);
         const pl = this.player, px = pl.pos.x - this.pos.x, pz = pl.pos.z - this.pos.z;
         const along = px * fx + pz * fz, side = Math.abs(px * fz - pz * fx);
@@ -180,6 +181,7 @@ const BOSS = {
       const B = this.d.bind, p = this.player.pos;
       this.bx = p.x; this.bz = p.z; this.struck = false;
       this.ctx.vfx.telegraph(this.bx, this.bz, B.radius, B.telegraph, this);
+      this.ctx.fx?.magicCircle(this.bx, 0, this.bz, B.radius, '#9fc0d8', B.telegraph + 0.4);
       this.anim.action = 'cast';
     },
     update(dt) {
@@ -205,7 +207,10 @@ const BOSS = {
     exit() { this.anim.action = null; },
   },
   volley: {
-    enter() { this.anim.action = 'cast'; this.fired = false; },
+    enter() {
+      this.anim.action = 'cast'; this.fired = false;
+      const h = this.pointAhead(0.8); this.ctx.fx?.magicCircle(h.x, 1.3, h.z, 0.8, '#9fc0d8', this.d.volley.telegraph + 0.3, false, this.yaw);
+    },
     update(dt) {
       const V = this.d.volley, t = this.fsm.time;
       this.steer(0, 0, 0, dt);

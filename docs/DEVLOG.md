@@ -2,6 +2,18 @@
 
 One entry per build session. Clips live in `recordings/` (local, git-ignored); upload them with the post text below.
 
+## Session 4 (2026-12-06): Front end, music, phone remote
+- **Opening + menus:** a gold five-leaf clover draws itself and the grimoire opens. The main menu is an oxblood grimoire page over a cinematic
+  dusk flyover of Hage. Chapter select, character select (the character on a lit pedestal, stats, move list, roster swap), pause, settings.
+- **Soundtrack:** original procedural music (menu, battle and boss themes) plus volume settings.
+- **Settings:** graphics (Auto adapts render scale), difficulty, volumes, look sensitivity, invert, shake, damage numbers.
+- **Phone remote (Phase 5):** `npm run remote`, scan the QR code, and play with your phone (stick, skills, tilt to look, rumble).
+- **Balance:** Revchi now has 900 HP and takes 40% less damage while his chain pillars stand. Black Asta skills cost half instead of nothing.
+- **CC0 asset pipeline** ready for Quaternius packs (the network was down this session).
+- Clip: `recordings/demo-2026-12-06-18-42-17.webm` (full Chapter 1 clear, about 2 min). Menu stills: `docs/media/main-menu.jpg`, `docs/media/character-select.jpg`
+- **Post:** "Black Clover fan game devlog #4: the grimoire opens. New title screen, character select, an original soundtrack, and you can
+  now play with your phone as the controller. Free and open source: github.com/Ashelycole1/BLACK-CLOVER. Fan-made, non-commercial."
+
 ## Session 3 (2026-12-06): Anime village, painted faces, recorder
 - **World art pass:** Hage is now a textured village. All textures are painted in code: timber-framed houses, tiled roofs, glowing windows,
   a stone church with a bell tower and spire, a well, lanterns, fences, wheat fields, wildflower grass, trees, a dusk sky with sun glow, clouds,

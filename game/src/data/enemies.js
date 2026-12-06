@@ -13,12 +13,12 @@ export const ENEMIES = {
     stagger: 0.4, knockResist: 0,
   },
   revchi: {
-    looks: 'revchi', hp: 700, speed: 3.6, radius: 0.5, kind: 'boss', name: 'Revchi Salik',
+    looks: 'revchi', hp: 900, speed: 3.6, radius: 0.5, kind: 'boss', name: 'Revchi Salik',
     shield: 100, // chain shield: Anti Magic breaks it instantly
     lash: { telegraph: 0.7, length: 9, width: 1.2, damage: 14, recover: 0.8, knock: 7 },
     bind: { telegraph: 0.9, radius: 2.2, damage: 6, root: 1.2, recover: 0.6 },
     volley: { count: 5, spread: 0.5, speed: 9, damage: 9, projRadius: 0.3, life: 3, color: 0x9aa3ad, telegraph: 0.5 },
-    phase2At: 0.5, pillarCount: 3, pillarInterval: 3.2, stagger: 0.25, knockResist: 0.7,
+    phase2At: 0.5, pillarArmor: 0.6, pillarCount: 3, // takes 60% damage while any pillar stands pillarInterval: 3.2, stagger: 0.25, knockResist: 0.7,
   },
 };
 

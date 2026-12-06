@@ -50,7 +50,7 @@ export class Enemy {
 
   receiveHit(h) {
     if (!this.alive || this.fsm.is('spawn')) return false;
-    let dmg = this.ctx.combat.damage(h.damage, h.attr, this.d.attr);
+    let dmg = Math.max(1, Math.round(this.ctx.combat.damage(h.damage, h.attr, this.d.attr) * this.damageTakenScale()));
     if (this.shield > 0) {
       if (h.antiMagic) { this.breakShield(); } else { const a = Math.min(this.shield, dmg); this.shield -= a; dmg -= a; }
     }
@@ -65,6 +65,7 @@ export class Enemy {
   }
 
   superArmor() { return false; }
+  damageTakenScale() { return 1; }
   breakShield() { this.shield = 0; }
 
   die() {

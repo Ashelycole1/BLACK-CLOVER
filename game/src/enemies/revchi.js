@@ -23,6 +23,7 @@ export class Revchi extends Enemy {
   }
 
   states() { return { ...BASE, ...BOSS }; }
+  damageTakenScale() { return this.phase === 2 && this.pillars.some((p) => p.alive) ? this.d.pillarArmor : 1; }
   superArmor() { return !this.fsm.is('chase'); } // armored while attacking; shield break or parry still staggers
 
   raiseShield() {

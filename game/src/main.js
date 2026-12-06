@@ -11,7 +11,7 @@ import { on, EVENTS } from './core/events.js';
 import { buildArena } from './world/arena.js';
 import { setupLighting } from './world/lighting.js';
 import { dressArena } from './world/assetDresser.js';
-import { PLAYER_SPAWN } from './data/arenas/hage.js';
+import { PLAYER_SPAWN, HAGE_LAYOUT } from './data/arenas/hage.js';
 import { SPAWNS } from './data/waves/ch1.js';
 import { ASTA } from './data/characters/asta.js';
 import { LOOKS } from './data/characters/looks.js';
@@ -47,7 +47,7 @@ const scene = engine.scene;
 const SUN = new Vector3(-0.5, 0.3, 0.8).normalize(); // low dusk sun in the south-west
 setupLighting(scene, engine.quality, 'dusk', SUN);
 const { world } = buildArena(scene, SUN);
-{ let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }); } // CC0 packs, if imported (docs/ASSETS.md)
+{ let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, HAGE_LAYOUT.landmarks); } // CC0 packs, if imported (docs/ASSETS.md)
 
 // ---- input ----
 const kbm = new KeyboardMouseSource(engine.canvas);

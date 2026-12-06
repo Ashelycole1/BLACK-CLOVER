@@ -25,6 +25,7 @@ function saveRecordings() {
 
 export default defineConfig({
   plugins: [saveRecordings()],
+  base: './', // relative URLs: the build also runs from the phone-remote server at /game/
   server: { port: 5173 },
   build: {
     target: 'es2022',

@@ -4,3 +4,4 @@
 *.webm binary
 *.vrm binary
 *.glb binary
+*.bat text eol=crlf

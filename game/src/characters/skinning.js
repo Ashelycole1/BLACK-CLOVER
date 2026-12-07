@@ -81,8 +81,8 @@ export function limb(x, z, yTop, yBot, rTop, rBot, bulge = 1.08, seg = 8) {
   const L = yTop - yBot, rMid = ((rTop + rBot) / 2) * bulge;
   // dense rings (every ~L/12) so per-triangle colours and skin weights have resolution
   const prof = [[rBot * 0.92, 0]];
-  for (let i = 1; i <= 11; i++) {
-    const u = i / 12;
+  for (let i = 1; i <= 7; i++) { // 8 rings: enough for colour bands and elbow/knee bends
+    const u = i / 8;
     const r = u < 0.62 ? rBot + (rMid - rBot) * Math.sin((u / 0.62) * Math.PI / 2) : rMid + (rTop - rMid) * ((u - 0.62) / 0.38);
     prof.push([r, L * u]);
   }

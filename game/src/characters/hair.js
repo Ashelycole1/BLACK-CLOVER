@@ -12,7 +12,7 @@ function dir(az, el) { return _d.set(Math.sin(az) * Math.cos(el), Math.sin(el), 
  * A hair clump rooted on the scalp at (az, el), growing along (paz, pel): a flattened, tapered, curved
  * strand (quadratic bezier with a little gravity) instead of a straight cone, so hair reads as anime clumps.
  */
-const RING = 6, STEPS = 6;
+const RING = 5, STEPS = 4; // hair clumps: low ring count, the outline + toon shading carry the shape
 const _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3(), _p2 = new THREE.Vector3(), _c = new THREE.Vector3(),
   _t = new THREE.Vector3(), _n = new THREE.Vector3(), _b = new THREE.Vector3(), _ref = new THREE.Vector3();
 

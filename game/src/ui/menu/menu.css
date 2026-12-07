@@ -89,6 +89,16 @@
 .move-name { font: 600 15px var(--serif); }
 .move-key { font-size: 13px; color: var(--vellum-dim); }
 
+/* rebind */
+.rebind-list { display: grid; margin: 4px 0 12px; border-top: 1px solid rgba(201, 162, 74, 0.28); }
+.rebind { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; padding: 8px 6px;
+  border-bottom: 1px solid rgba(201, 162, 74, 0.18); }
+.rebind:hover, .rebind:focus-visible { background: rgba(201, 162, 74, 0.08); }
+.rebind:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.rebind-name { font: 600 15px var(--serif); }
+.rebind-key { font-size: 14px; color: var(--gold); }
+.rebind.is-listening .rebind-key { color: var(--vellum); font-style: italic; }
+
 /* settings */
 .settings { display: grid; gap: 12px; margin: 10px 0 14px; }
 .set-row { display: grid; gap: 6px; }

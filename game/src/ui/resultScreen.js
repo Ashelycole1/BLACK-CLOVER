@@ -26,11 +26,11 @@ export class ResultScreen {
     this.onShow?.(false);
   }
 
-  show({ win, stars = 0, time = 0, damageTaken = 0, best = 0 }) {
+  show({ win, stars = 0, time = 0, damageTaken = 0, best = 0, title = '', next = null }) {
     this.card.replaceChildren();
     const h = document.createElement('h1'); h.textContent = win ? 'Victory!' : 'Defeated';
     const sub = document.createElement('p'); sub.className = 'subtitle';
-    sub.textContent = win ? "Chapter 1: The Boy's Vow, clear" : 'Asta never gives up. Neither should you.';
+    sub.textContent = win ? `${title || 'Chapter'}, clear` : 'Asta never gives up. Neither should you.';
     this.card.append(h, sub);
     if (win) {
       const s = document.createElement('p'); s.className = 'stars';
@@ -42,6 +42,11 @@ export class ResultScreen {
     }
     const b = document.createElement('button'); b.className = 'play'; b.textContent = win ? 'Play again' : 'Retry';
     b.addEventListener('click', (e) => { e.stopPropagation(); this.onRetry(); });
+    if (win && next && this.onNext) { // continue the story: travel on the world map
+      const n = document.createElement('button'); n.className = 'play'; n.textContent = 'Continue the journey';
+      n.addEventListener('click', (e) => { e.stopPropagation(); this.onNext(next); });
+      this.card.append(n, document.createElement('br'));
+    }
     const codex = document.createElement('a'); codex.href = './codex.html'; codex.textContent = 'Character Codex'; codex.className = 'codex-link';
     this.card.append(b, document.createElement('br'), codex);
     this.el.hidden = false;

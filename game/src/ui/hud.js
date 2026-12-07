@@ -95,7 +95,7 @@ export class Hud {
     if (this.tipT > 0 && (this.tipT -= dt) <= 0) this.tip.hidden = true;
 
     const b = this.bossEnemy;
-    if (b) { this.setBar(this.bossBar, b.hp / b.maxHp); this.bossShield.hidden = !(b.shield > 0); }
+    if (b) { this.setBar(this.bossBar, b.hp / b.maxHp); this.bossShield.hidden = !(b.shield > 0); this.bossShield.textContent = b.d.shieldName || 'SHIELD'; }
 
     const t = player.lockTarget;
     if (t && t.alive) {

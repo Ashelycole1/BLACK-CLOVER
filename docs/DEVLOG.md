@@ -2,6 +2,18 @@
 
 One entry per build session. Clips live in `recordings/` (local, git-ignored); upload them with the post text below.
 
+## Session 7 (2026-12-07): The whole world moves
+- **Wind:** grass, wheat, tree crowns and imported trees sway (GPU vertex shader, near-zero CPU cost).
+- **Ambient life:** fireflies at dusk, falling leaves, chimney smoke, a flock of birds circling, flickering lanterns and windows, shimmering well water, drifting clouds.
+- **Windmill:** our own Forma windmill (tower and sails as separate models) with turning sails on the hills.
+- **Characters blink** every few seconds (closed-eyes face frame, texture swap only).
+- **Controls screen (Phase 6):** rebind any action to a key or mouse button, with a reset to defaults.
+- **Web release (Phase 7):** a GitHub Actions workflow builds, tests and publishes the game to GitHub Pages.
+- **Performance:** characters are about 30% lighter and distant villagers skip the outline pass: 51-60 fps and 126-141k triangles in combat.
+- Clip: `recordings/demo-2026-12-07-05-59-47.webm` (full Chapter 1, about 3.5 min). Still: `docs/media/living-village.jpg`
+- **Post:** "Black Clover fan game devlog #7: everything moves. Wind in the wheat, smoke from the chimneys, birds over Hage,
+  a windmill turning on the hill, and characters that blink. Open source: github.com/Ashelycole1/BLACK-CLOVER. Fan-made, non-commercial."
+
 ## Session 6 (2026-12-07): A living Hage, anime VFX, boss intro, Arena, Forma props
 - **Fixed the launch problems:** the project sits two folders deep (`clover-arena/clover-arena`), so running from the outer folders failed.
   Added `PLAY.bat` / `REMOTE.bat` (double-click: install, build, open the browser). The remote now also answers on `https://localhost:8443`,

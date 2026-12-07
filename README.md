@@ -20,6 +20,11 @@ fill your gauge and go **Black Asta**. Chapter 1, *The Boy's Vow*, is fully play
 - **Boss: Revchi Salik:** chain lash (parry it!), chain bind, a chain shield that Anti Magic shatters, and a second phase.
 - **Anime-style world and characters:** painted textures, cel shading, painted faces. Drop in **VRoid** (`.vrm`) models for
   hand-made anime characters ([guide](docs/CHARACTER_MODELS.md)).
+- **Arena mode:** endless escalating waves, Revchi returns every 5th wave, score and personal best.
+- **A living village:** Sister Lily, Yuno and the Hage orphans and farmers wander, take shelter during fights and cheer your wins.
+- **Anime VFX:** layered slash arcs, star sparks, grimoire magic circles, Revchi's real chain whip, a Black Asta flame aura, speed lines.
+- **Boss intro cinematic** with an anime title card.
+- **Props modeled in code** with [Forma](docs/FORMA_MODELS.md): the Demon-Slayer Sword, Asta's floating grimoire, chain pillars.
 - **Character Codex** (`/codex.html`): orbit every character and preview their moves.
 - **Built for weak hardware:** 60 fps on an Intel HD 520 (about 30 draw calls).
 - **Designer front end:** an animated grimoire opening, chapter select, a 3D character select, pause and settings.
@@ -28,6 +33,9 @@ fill your gauge and go **Black Asta**. Chapter 1, *The Boy's Vow*, is fully play
 - **Session recorder:** F9 video, F8 screenshots, `?demo` autopilot for trailers ([guide](docs/RECORDING.md)).
 
 ## Play
+**Windows:** double-click `PLAY.bat` (or `REMOTE.bat` to use your phone as the controller).
+
+Or from a terminal **in this folder**:
 ```
 npm install
 npm run dev        # http://localhost:5173  (Character Codex: /codex.html)

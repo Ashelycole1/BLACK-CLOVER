@@ -257,7 +257,7 @@ if (remoteUrl) {
 
 // ---- recording + demo autopilot (devlogs / YouTube / TikTok) ----
 const recorder = new Recorder(engine.canvas, sfx);
-if (DEMO) input.addSource(new DemoPilot({ player, director, projectiles, dialogue, results }));
+if (DEMO) input.addSource(new DemoPilot({ player, director, projectiles, dialogue, results, cam }));
 if (params.has('record')) {
   recorder.start(DEMO ? 'demo' : 'session');
   const secs = +params.get('record');

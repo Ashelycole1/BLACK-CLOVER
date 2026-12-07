@@ -4,6 +4,7 @@
 import { settings } from '../../core/settings.js';
 import { CHAPTERS, ROSTER } from '../../data/menu.js';
 import { REBINDABLE, loadBindings, saveBinding, resetBindings, keyLabel } from '../../data/bindings.js';
+import { starsEl } from '../stars.js';
 
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -106,7 +107,7 @@ export class Menu {
         const b = h('button', 'chapter-btn');
         b.append(h('span', 'chapter-num', String(c.n)), h('span', 'chapter-name', c.title), h('span', 'chapter-meta', c.ready ? `${c.place}` : 'Coming soon'));
         const best = +(localStorage.getItem(`clover.${c.id}.stars`) || 0);
-        if (c.ready && best) b.append(h('span', 'chapter-stars', '★'.repeat(best) + '☆'.repeat(3 - best)));
+        if (c.ready && best) b.append(starsEl(best));
         b.disabled = !c.ready;
         b.addEventListener('click', () => this.hooks.onStart(c.id));
         li.append(b); ol.append(li);

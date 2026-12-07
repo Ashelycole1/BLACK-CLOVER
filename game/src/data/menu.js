@@ -3,7 +3,7 @@
 export const CHAPTERS = [
   { id: 'ch1', n: 1, title: "The Boy's Vow", place: 'Hage, Forsaken Realm', ready: true },
   { id: 'ch2', n: 2, title: 'The Entrance Exam', place: 'Magic Knights exam grounds', ready: false },
-  { id: 'ch3', n: 3, title: 'First Mission', place: 'Sosshi village', ready: false },
+  { id: 'ch3', n: 3, title: 'First Mission', place: 'Sosshi village, with Magna and Noelle', ready: true },
   { id: 'ch4', n: 4, title: 'The Dungeon', place: 'Clover-Diamond border', ready: false },
   { id: 'ch5', n: 5, title: 'Royal Capital', place: 'Noble Realm', ready: false },
 ];

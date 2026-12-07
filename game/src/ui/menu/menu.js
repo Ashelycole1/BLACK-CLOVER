@@ -98,7 +98,6 @@ export class Menu {
   }
 
   chapters() {
-    const best = +(localStorage.getItem('clover.ch1.stars') || 0);
     this.set('chapters', (body) => {
       body.append(h('h2', 'page-title', 'Story'), h('p', 'page-lede', 'Follow Asta from the church in Hage to the Magic Knights.'));
       const ol = h('ol', 'chapter-list');
@@ -106,13 +105,14 @@ export class Menu {
         const li = h('li', `chapter${c.ready ? '' : ' is-locked'}`);
         const b = h('button', 'chapter-btn');
         b.append(h('span', 'chapter-num', String(c.n)), h('span', 'chapter-name', c.title), h('span', 'chapter-meta', c.ready ? `${c.place}` : 'Coming soon'));
+        const best = +(localStorage.getItem(`clover.${c.id}.stars`) || 0);
         if (c.ready && best) b.append(h('span', 'chapter-stars', '★'.repeat(best) + '☆'.repeat(3 - best)));
         b.disabled = !c.ready;
         b.addEventListener('click', () => this.hooks.onStart(c.id));
         li.append(b); ol.append(li);
       }
       body.append(ol);
-      this.list(body, [{ label: 'Back', action: () => this.title() }]);
+      this.list(body, [{ label: 'World map', hint: 'The road through the Clover Kingdom', action: () => this.hooks.onMap?.() }, { label: 'Back', action: () => this.title() }]);
     });
   }
 

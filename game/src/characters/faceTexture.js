@@ -9,7 +9,8 @@ const cache = new Map();
  * face = { eyes: hex, eyeSize: 0.8..1.3, eyeShape: 'round'|'sharp'|'narrow', brow: angle, browColor, mouth: 'grin'|'flat'|'smirk'|'open',
  *          lashes: bool (feminine lashes), stubble, scar, tired (dark bags) }
  */
-export function faceTexture(face, key) {
+export function faceTexture(face, key, closed = false) {
+  if (closed) key = key && `${key}:closed`;
   if (key && cache.has(key)) return cache.get(key);
   const c = document.createElement('canvas'); c.width = c.height = S;
   const g = c.getContext('2d');
@@ -21,6 +22,12 @@ export function faceTexture(face, key) {
 
   for (const side of [-1, 1]) {
     const ex = S / 2 + side * 44;
+    if (closed) { // blink frame: a soft curved lash line where the eye was
+      g.save(); g.translate(ex, ey + eh * 0.25);
+      g.beginPath(); g.ellipse(0, 0, ew * 0.95, eh * 0.35, 0, 0.1 * Math.PI, 0.9 * Math.PI);
+      g.lineWidth = face.lashes ? 5 : 4; g.lineCap = 'round'; g.strokeStyle = '#1a1214'; g.stroke(); g.restore();
+    }
+    if (!closed) {
     g.save(); g.translate(ex, ey);
     if (sharp) g.rotate(side * 0.12);
     // sclera (almond)
@@ -54,6 +61,7 @@ export function faceTexture(face, key) {
     g.beginPath(); g.ellipse(0, 0, ew * 0.95, eh * 1.0, 0, Math.PI * 0.15, Math.PI * 0.6); g.lineWidth = 1.6; g.strokeStyle = 'rgba(26,18,20,0.7)'; g.stroke();
     if (face.tired) { g.beginPath(); g.ellipse(0, eh * 1.25, ew * 0.7, 3, 0, 0, Math.PI); g.strokeStyle = 'rgba(80,50,70,0.5)'; g.lineWidth = 2; g.stroke(); }
     g.restore();
+    } // end open eyes
 
     // brow
     const ba = (face.brow ?? 0.2) * side;

@@ -219,6 +219,8 @@ on(EVENTS.WAVE, (i) => {
 });
 
 hud.root.hidden = true;
+spawner.prewarm(); // build enemy templates now, not mid-fight
+requestAnimationFrame(() => engine.renderer.compile(scene, engine.camera)); // pre-compile shaders while the menu shows
 if (DEMO) startChapter();
 else {
   music.play('menu');

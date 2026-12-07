@@ -7,10 +7,48 @@
     <style>
       html, body { margin: 0; height: 100%; background: #0b0d12; overflow: hidden; }
       canvas { display: block; }
+      #boot { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 10px;
+        background: radial-gradient(ellipse at 50% 40%, #2a0c11, #141826 70%); color: #e9dfc6; font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+        transition: opacity 400ms ease; }
+      #boot.is-done { opacity: 0; pointer-events: none; }
+      .boot-clover { width: 96px; height: 96px; animation: boot-spin 6s linear infinite; filter: drop-shadow(0 0 12px rgba(201,162,74,.45)); }
+      .boot-title { margin: 6px 0 0; font-size: 34px; font-weight: 700; }
+      .boot-bar { width: min(320px, 70vw); height: 6px; border-radius: 3px; background: rgba(233,223,198,.15); overflow: hidden; }
+      .boot-bar span { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #8d7233, #c9a24a); transition: width 300ms ease; }
+      .boot-stage { margin: 0; font-size: 16px; color: #c9a24a; font-style: italic; }
+      .boot-tip { margin: 14px 0 0; max-width: 40ch; text-align: center; font: 14px/1.5 'Segoe UI', system-ui, sans-serif; color: #b8ad94; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .boot-clover { animation: none; } }
     </style>
   </head>
   <body>
+    <!-- Loading screen: plain HTML/CSS so it paints before any JavaScript runs; main.js reports progress via window.cloverLoad() -->
+    <div id="boot" role="progressbar" aria-busy="true" aria-label="Loading Clover Arena" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 100 100" class="boot-clover" aria-hidden="true">
+        <g fill="none" stroke="#c9a24a" stroke-width="2" stroke-linecap="round">
+          <path d="M50 50 C 47 40, 36 34, 38 25 C 40 17, 49 19, 50 25 C 51 19, 60 17, 62 25 C 64 34, 53 40, 50 50 Z" transform="rotate(-90 50 50)"/>
+          <path d="M50 50 C 47 40, 36 34, 38 25 C 40 17, 49 19, 50 25 C 51 19, 60 17, 62 25 C 64 34, 53 40, 50 50 Z" transform="rotate(-18 50 50)"/>
+          <path d="M50 50 C 47 40, 36 34, 38 25 C 40 17, 49 19, 50 25 C 51 19, 60 17, 62 25 C 64 34, 53 40, 50 50 Z" transform="rotate(54 50 50)"/>
+          <path d="M50 50 C 47 40, 36 34, 38 25 C 40 17, 49 19, 50 25 C 51 19, 60 17, 62 25 C 64 34, 53 40, 50 50 Z" transform="rotate(126 50 50)"/>
+          <path d="M50 50 C 47 40, 36 34, 38 25 C 40 17, 49 19, 50 25 C 51 19, 60 17, 62 25 C 64 34, 53 40, 50 50 Z" transform="rotate(198 50 50)"/>
+        </g>
+      </svg>
+      <p class="boot-title">Clover Arena</p>
+      <div class="boot-bar"><span></span></div>
+      <p class="boot-stage">Opening the grimoire…</p>
+      <p class="boot-tip">Tip: the Anti Magic slash (right click) destroys incoming spells and charges your gauge.</p>
+    </div>
     <div id="app"></div>
+    <script>
+      // progress hook used by main.js; safe to call before the module loads
+      window.cloverLoad = function (pct, stage) {
+        var b = document.getElementById('boot'); if (!b) return;
+        b.setAttribute('aria-valuenow', String(Math.round(pct)));
+        b.querySelector('.boot-bar span').style.width = Math.max(4, pct) + '%';
+        if (stage) b.querySelector('.boot-stage').textContent = stage;
+        if (pct >= 100) { b.setAttribute('aria-busy', 'false'); b.classList.add('is-done'); setTimeout(function () { b.remove(); }, 450); }
+      };
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

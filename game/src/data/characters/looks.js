@@ -94,4 +94,20 @@ export const LOOKS = {
     build: { shoulder: 0.85, muscle: 0.8, head: 1.38 },
     outfit: { shirt: 0x8fb4c9, sleeve: 'short', pants: 0x8fb4c9, legs: 0xf0c8a8, boots: 0x6b4a2e, bootTop: 0.15 },
   },
+  // ---- Chapter 3: First Mission (Sosshi) ----
+  magna: { // research: lean, light-grey hair on top, black at the sides, blue shades, navy leather jacket over white shirt
+    name: 'Magna Swing', height: 1.74, skin: 0xe6b893, eyes: 0x6a4a2a, browAngle: 0.32,
+    hair: { style: 'yami', color: 0xb9bcc2 }, face: { eyeSize: 0.95, eyeShape: 'narrow', mouth: 'grin', brow: 0.32 },
+    build: { shoulder: 1.02, muscle: 1.0 },
+    outfit: { shirt: 0xf0ede6, jacket: 0x22304a, sleeve: 'long', pants: 0x22304a, boots: 0x15151a, bootTop: 0.3, gloves: 0x18181c,
+      belt: 0x3a2a1d, robe: { color: 0x141418, emblem: 0xd4af37, length: 0.5 } },
+    weapon: null,
+  },
+  heath: { // research: 187 cm, slender, grey hair combed back, scar across the face, light-blue knee-length shirt with a short chest cape
+    name: 'Heath Graice', height: 1.87, skin: 0xe9cdb5, eyes: 0x8a9aa6, browAngle: 0.34, scar: true,
+    hair: { style: 'heath', color: 0x9aa0a8 }, face: { eyeSize: 0.85, eyeShape: 'sharp', mouth: 'flat', brow: 0.36 },
+    build: { shoulder: 0.98, muscle: 0.9 },
+    outfit: { shirt: 0x9cc8e6, sleeve: 'elbow', pants: 0x2c3a4c, boots: 0x1a2230, bootTop: 0.34, belt: 0x2c3a4c,
+      robe: { color: 0x7fb0d4, length: 0.32, flare: 0.28, thetaStart: Math.PI * 0.65, theta: Math.PI * 0.7 } },
+  },
 };

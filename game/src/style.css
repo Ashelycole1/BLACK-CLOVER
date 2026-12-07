@@ -121,6 +121,9 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
   background: rgba(176, 20, 20, 0.85); color: #fff; font: 700 13px system-ui, sans-serif; letter-spacing: 0.08em; pointer-events: none; }
 .rec-badge[hidden] { display: none; }
 
+/* ---- arena score ---- */
+.hud-score { position: fixed; top: 16px; right: 18px; font: 700 20px 'Palatino Linotype', Georgia, serif; color: #f4ece0; text-shadow: 0 2px 4px #000; white-space: pre; }
+
 /* ---- screen-space anime FX ---- */
 .fx-flash { position: fixed; inset: 0; z-index: 9; pointer-events: none; background: #fff; opacity: 0; transition: opacity 90ms linear; mix-blend-mode: screen; }
 .fx-lines { position: fixed; left: 50%; top: 50%; width: 150vmax; height: 150vmax; z-index: 9; pointer-events: none; opacity: 0;

@@ -11,13 +11,27 @@ export class DemoPilot {
     this.tick = 0; this.stuck = 0; this.unstick = 0; this.side = 1;
   }
 
+  /** Push the move axis toward a target (camera-relative: the action layer expects stick input). */
+  steerTo(state, p, t) {
+    const cam = this.g.cam; if (!cam) return;
+    const dx = t.pos.x - p.pos.x, dz = t.pos.z - p.pos.z, d = Math.hypot(dx, dz) || 1;
+    const s = Math.sin(cam.yaw), c = Math.cos(cam.yaw); // inverse of player.captureInput's camera mapping
+    state.addAxis('move', (dx * c - dz * s) / d, (-dx * s - dz * c) / d);
+    state.setButton('sprint', true);
+  }
+
   poll(state) {
     const { player: p, director, projectiles, dialogue, results } = this.g;
     this.tick++;
     if (!results.el.hidden) return false;
     if (dialogue.active) { if (this.tick % 20 === 0) state.setButton('jump', true); return true; }
-    const tg = p.lockTarget;
+    let tg = p.lockTarget;
     if (!tg && this.tick % 10 === 0) { state.setButton('lockOn', true); return true; }
+    if (!tg) { // nothing in lock range: head for the nearest enemy anywhere in the arena
+      let bd = Infinity;
+      for (const e of director.enemies) { if (!e.alive) continue; const d = Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z); if (d < bd) { bd = d; tg = e; } }
+      if (tg) { this.steerTo(state, p, tg); return true; }
+    }
     const d = tg ? Math.hypot(tg.pos.x - p.pos.x, tg.pos.z - p.pos.z) : 99;
     const threat = projectiles.list.some((q) => q.active && q.team === 'enemy' && Math.hypot(q.x - p.pos.x, q.z - p.pos.z) < 3.4);
     const telegraphed = director.enemies.some((e) => e.alive && e.fsm.is('telegraph') && Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z) < 2.6);

@@ -21,6 +21,15 @@ export const ENEMIES = {
     phase2At: 0.5, pillarArmor: 0.6, pillarCount: 3, // takes 60% damage while any pillar stands
     style: 'chain', title: 'Chain Magic, former Purple Orca', shieldName: 'CHAIN SHIELD', phaseLine: 'Revchi: "Chains, rise!"', pillarInterval: 3.2, stagger: 0.25, knockResist: 0.7,
   },
+  sekke: { // Chapter 2 duel: Sekke Bronzazza, Bronze Magic (canon). A cocky, lighter boss that teaches the boss patterns.
+    looks: 'sekke', hp: 520, speed: 3.6, radius: 0.45, kind: 'boss', name: 'Sekke Bronzazza', attr: 'earth',
+    shield: 90,
+    lash: { telegraph: 0.8, length: 8, width: 1.2, damage: 10, recover: 0.9, knock: 5 }, // bronze spear thrust
+    bind: { telegraph: 1.0, radius: 2.0, damage: 4, root: 0.9, recover: 0.7 }, // bronze cage
+    volley: { count: 3, spread: 0.4, speed: 9, damage: 7, projRadius: 0.3, life: 3, color: 0xd09a4a, telegraph: 0.6 },
+    phase2At: 0.5, pillarArmor: 0.7, pillarCount: 2, pillarInterval: 3.6, stagger: 0.35, knockResist: 0.5,
+    style: 'chain', title: 'Bronze Magic, Magic Knights examinee', shieldName: 'BRONZE SHIELD', phaseLine: 'Sekke: "Bronze, protect your genius!"',
+  },
   heath: { // Chapter 3 boss: Heath Graice, Ice Magic, Eye of the Midnight Sun (canon). Same boss engine, ice style.
     looks: 'heath', hp: 1100, speed: 3.4, radius: 0.5, kind: 'boss', name: 'Heath Graice', attr: 'ice',
     shield: 140,

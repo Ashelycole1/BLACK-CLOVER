@@ -114,7 +114,9 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .dialogue-hint { position: absolute; right: 14px; bottom: 6px; font-size: 12px; opacity: 0.65; }
 .result-screen { position: fixed; inset: 0; display: grid; place-items: center; z-index: 30; background: rgba(14, 14, 18, 0.7); }
 .result-screen[hidden] { display: none; }
-.stars { font-size: 44px; margin: 6px 0; color: #d4af37; letter-spacing: 6px; }
+.stars { display: flex; justify-content: center; gap: 10px; margin: 10px 0; }
+.stars .star { width: 44px; height: 44px; fill: none; stroke: #b8962e; stroke-width: 1.4; }
+.stars .star.is-on { fill: #d4af37; stroke: #8d7233; }
 .codex-link { color: var(--ink); font-weight: 700; }
 
 .rec-badge { position: fixed; bottom: 14px; left: 14px; z-index: 40; padding: 3px 10px; border-radius: 6px;
@@ -161,7 +163,7 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .wm-place.is-here circle { fill: #c9a24a; stroke: #3b1218; stroke-width: 3; }
 .wm-route { fill: none; stroke: #8b1d24; stroke-width: 4; stroke-linecap: round; }
 .wm-token circle { fill: #141826; stroke: #c9a24a; stroke-width: 2; }
-.wm-token text { fill: #c9a24a; font: 16px Georgia, serif; }
+.wm-clover ellipse { fill: #c9a24a; }
 .wm-caption { margin: 10px 0; font: italic 16px 'Palatino Linotype', Georgia, serif; color: #c9a24a; }
 
 .codex-moves button[aria-pressed="true"] { background: var(--anti); color: #e8ffe8; }

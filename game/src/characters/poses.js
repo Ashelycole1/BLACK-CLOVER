@@ -59,6 +59,11 @@ export const ACTIONS = {
     [0.75, P({ spine: [0.45, 0.3, 0], upperArmR: [-1.1, 0, 0.2], foreArmR: [-0.1, 0, 0], thighR: [-0.5, 0, 0], shinR: [0.4, 0, 0] })],
     [1, REST],
   ],
+  cower: (() => { // villagers sheltering: crouched, head down, arms over the head
+    const pose = P({ thighL: [-1.25, 0, 0.15], thighR: [-1.25, 0, -0.15], shinL: [1.9, 0, 0], shinR: [1.9, 0, 0], spine: [0.75, 0, 0], chest: [0.3, 0, 0],
+      neck: [0.5, 0, 0], upperArmL: [-2.5, 0, 0.35], upperArmR: [-2.5, 0, -0.35], foreArmL: [-1.7, 0, 0], foreArmR: [-1.7, 0, 0] });
+    return [[0, pose], [1, pose]];
+  })(),
   hurt: [
     [0, P({ spine: [-0.45, 0, 0.1], chest: [-0.2, 0, 0], neck: [-0.3, 0, 0], upperArmL: [-0.4, 0, 0.6], upperArmR: [-0.4, 0, -0.6] })],
     [1, REST],

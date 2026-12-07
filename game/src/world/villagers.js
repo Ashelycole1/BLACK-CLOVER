@@ -63,11 +63,12 @@ export class Villagers {
       v.speed += (speed - v.speed) * damp(8, dt);
       const a = v.p;
       a.speed = v.speed; a.walkSpeed = 1.5; a.sprintSpeed = 4.6; a.grounded = true;
-      if (this.mood === 'danger' && speed === 0 && v.kind !== 'watch') { a.action = 'hurt'; a.actionU = 0.15; } // cowering
+      if (this.mood === 'danger' && speed === 0 && v.kind !== 'watch') { a.action = 'cower'; a.actionU = 0.5; } // crouched, arms over the head
       else if (this.mood === 'cheer') { a.action = 'cast'; a.actionU = 0.4 + Math.abs(Math.sin(this.time * 4 + v.phase)) * 0.3; }
       else a.action = null;
       // little hop while cheering
-      v.h.root.position.set(v.pos.x, this.mood === 'cheer' ? Math.max(0, Math.sin(this.time * 7 + v.phase)) * 0.25 : 0, v.pos.z);
+      const crouch = a.action === 'cower' ? -0.42 * v.h.scale : 0; // drop the hips so crouched feet stay on the ground
+      v.h.root.position.set(v.pos.x, this.mood === 'cheer' ? Math.max(0, Math.sin(this.time * 7 + v.phase)) * 0.25 : crouch, v.pos.z);
       v.h.root.rotation.y = v.yaw;
     }
   }

@@ -2,6 +2,20 @@
 
 One entry per build session. Clips live in `recordings/` (local, git-ignored); upload them with the post text below.
 
+## Session 8 (2026-12-07): Out of the village. Chapter 3, First Mission
+- **New region:** Sosshi at night. A moonlit sky, snowfall, Heath Graice's glowing ice crystals and frozen ground, slate-roofed houses, a chapel.
+- **New boss:** Heath Graice (Ice Magic, from the research): ice lance, frost fields that slow you, ice spear volleys, ice armour, ice pillars in phase 2.
+- **Allies:** Magna (Exploding Fireball) and Noelle (Sea Dragon's Waterball) fight beside Asta, as in canon.
+- **World map:** a parchment Clover Kingdom map. "Continue the journey" animates the route from Hage to Sosshi.
+- **Engine:** chapters and arenas are now data (`data/chapters.js`, `data/arenas/`), so new chapters are mostly content.
+- **Fixes:** the autopilot no longer idles when enemies are far away; snowflakes near the camera stay small; the dev server uses a strict port,
+  since stale servers on 5174/5175 were serving old code; PLAY.bat reuses a running game; research lookups no longer overwrite the design files.
+- **Deployment:** the GitHub build and tests pass. Publishing only needs Pages switched on (Settings > Pages > Source: GitHub Actions).
+- Clip: `recordings/demo-2026-12-07-06-33-26.webm` (Chapter 3 intro, waves, start of the Heath fight). Stills: `docs/media/sosshi-squad.jpg`,
+  `sosshi-battle.jpg`, `heath-boss.jpg`
+- **Post:** "Black Clover fan game devlog #8: Asta leaves Hage. First mission at Sosshi with Magna and Noelle fighting beside him, against Heath
+  Graice's ice magic under a full moon. Open source: github.com/Ashelycole1/BLACK-CLOVER. Fan-made, non-commercial."
+
 ## Session 7 (2026-12-07): The whole world moves
 - **Wind:** grass, wheat, tree crowns and imported trees sway (GPU vertex shader, near-zero CPU cost).
 - **Ambient life:** fireflies at dusk, falling leaves, chimney smoke, a flock of birds circling, flickering lanterns and windows, shimmering well water, drifting clouds.

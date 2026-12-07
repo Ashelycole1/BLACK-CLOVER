@@ -51,7 +51,7 @@ void main() {
   p.x += sin(uTime * 1.3 + aPhase * 9.0) * 1.2 + fall * 0.35; p.z += cos(uTime * 1.1 + aPhase * 7.0) * 0.8;
   vC = aColor;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_PointSize = 45.0 / -mv.z; gl_Position = projectionMatrix * mv;
+  gl_PointSize = clamp(45.0 / -mv.z, 1.0, 9.0); gl_Position = projectionMatrix * mv; // capped: flakes near the lens stay small
 }`;
 const LEAF_FS = `varying vec3 vC; void main() { vec2 c = gl_PointCoord - 0.5; if (abs(c.x) + abs(c.y) * 1.6 > 0.5) discard; gl_FragColor = vec4(vC, 1.0); }`;
 
@@ -73,9 +73,11 @@ export class Ambience {
   constructor(scene, opts) {
     this.t = 0; this.mats = opts.mats; this.sky = opts.sky;
     const time = { value: 0 }; this.time = time;
-    this.fireflies = points(scene, 90, { x: 0, z: 2, w: 50, d: 50, y0: 0.4, h: 2.6 }, FIREFLY_VS, FIREFLY_FS, { uTime: time, uColor: { value: new THREE.Color(0xd9ff8a) } });
-    this.leaves = points(scene, 46, { x: 0, z: 0, w: 56, d: 56, y0: 0, h: 1 }, LEAF_VS, LEAF_FS, { uTime: time }, (g, n) => {
-      const c = new Float32Array(n * 3), pal = [[0.85, 0.45, 0.15], [0.9, 0.7, 0.2], [0.45, 0.6, 0.2]];
+    const snow = opts.weather === 'snow';
+    this.fireflies = snow ? null : points(scene, 90, { x: 0, z: 2, w: 50, d: 50, y0: 0.4, h: 2.6 }, FIREFLY_VS, FIREFLY_FS, { uTime: time, uColor: { value: new THREE.Color(0xd9ff8a) } });
+    // falling leaves at Hage, snowfall at Sosshi (same shader, white palette, more flakes)
+    this.leaves = points(scene, snow ? 220 : 46, { x: 0, z: 0, w: 56, d: 56, y0: 0, h: 1 }, LEAF_VS, LEAF_FS, { uTime: time }, (g, n) => {
+      const c = new Float32Array(n * 3), pal = snow ? [[0.92, 0.96, 1], [0.85, 0.92, 1], [1, 1, 1]] : [[0.85, 0.45, 0.15], [0.9, 0.7, 0.2], [0.45, 0.6, 0.2]];
       for (let i = 0; i < n; i++) c.set(pal[i % 3], i * 3);
       g.setAttribute('aColor', new THREE.BufferAttribute(c, 3));
     });

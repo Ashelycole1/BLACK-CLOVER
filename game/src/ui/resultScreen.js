@@ -1,3 +1,5 @@
+import { starsEl } from './stars.js';
+
 // Victory / defeat screen with a Star Awards-style rating (stars per chapter, best kept in localStorage).
 
 export class ResultScreen {
@@ -33,9 +35,7 @@ export class ResultScreen {
     sub.textContent = win ? `${title || 'Chapter'}, clear` : 'Asta never gives up. Neither should you.';
     this.card.append(h, sub);
     if (win) {
-      const s = document.createElement('p'); s.className = 'stars';
-      s.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-      s.setAttribute('aria-label', `${stars} of 3 stars`);
+      const s = starsEl(stars, 3, 'stars');
       const m = document.createElement('p');
       m.textContent = `Time ${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')} · Damage taken ${damageTaken} · Best ${best}★`;
       this.card.append(s, m);

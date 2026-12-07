@@ -18,6 +18,7 @@ export class Animator {
     this.idx = Object.fromEntries(NAMES.map((n, i) => [n, i]));
     this.hipsBindY = h.bones.hips.position.y;
     this.phase = 0; this.time = 0; this.air = 0; this.move = 0;
+    this.blinkIn = 1.5 + Math.random() * 3; this.blinkT = 0;
   }
 
   _add(pose, w) {
@@ -103,6 +104,11 @@ export class Animator {
       body.position.set(0, (p.dead || 0) * 0.15, 0);
     }
     this.h.sync?.(dt); // VRM models: convert proxy bones to the VRM rig
+    // blink: swap to the closed-eyes face for ~0.12 s every few seconds (texture swap only, no recompile)
+    if (this.h.face && this.h.faceMaps && dt > 0) {
+      if (this.blinkT > 0) { this.blinkT -= dt; if (this.blinkT <= 0) this.h.face.material.map = this.h.faceMaps.open; }
+      else if ((this.blinkIn -= dt) <= 0) { this.h.face.material.map = this.h.faceMaps.closed; this.blinkT = 0.12; this.blinkIn = 2 + Math.random() * 4; }
+    }
   }
 }
 

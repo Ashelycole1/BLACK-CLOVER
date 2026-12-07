@@ -18,6 +18,7 @@ void main() {
 
 export const SKY_PRESETS = {
   dusk: { top: 0x4a6fb3, horizon: 0xffb47a, bottom: 0x6b5a6e, sun: 0xffd2a0, mountains: [0x8c7f9e, 0x6f6888], cloud: 0xffe0cc },
+  night: { top: 0x0b1230, horizon: 0x3c3a72, bottom: 0x12182a, sun: 0xd6e6ff, mountains: [0x262c4c, 0x1e2440], cloud: 0x7c88b4 }, // moonlit
   day: { top: 0x3f8fe0, horizon: 0xcfe9ff, bottom: 0x7c9a6a, sun: 0xfff6e0, mountains: [0x8fa8c0, 0x7891ab], cloud: 0xffffff },
 };
 

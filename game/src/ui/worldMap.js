@@ -39,7 +39,7 @@ export class WorldMap {
       return `<g class="wm-place${open ? ' is-open' : ''}${here ? ' is-here' : ''}" transform="translate(${p.x} ${p.y})">
         <circle r="${here ? 9 : 7}"/><text y="-14" text-anchor="middle">${p.name}</text></g>`;
     }).join('');
-    this.el.innerHTML = `<div class="wm-card"><h2 class="wm-title"></h2>${svg(`<path class="wm-route" d=""/>${markers}<g class="wm-token" opacity="0"><circle r="11"/><text y="5" text-anchor="middle">✤</text></g>`)}
+    this.el.innerHTML = `<div class="wm-card"><h2 class="wm-title"></h2>${svg(`<path class="wm-route" d=""/>${markers}<g class="wm-token" opacity="0"><circle r="11"/><g class="wm-clover">${[0, 72, 144, 216, 288].map((a) => `<ellipse rx="2.6" ry="4" cy="-4" transform="rotate(${a})"/>`).join('')}</g></g>`)}
       <p class="wm-caption"></p><button class="play wm-close">Close map</button></div>`;
     this.el.querySelector('.wm-title').textContent = title;
     this.el.querySelector('.wm-close').addEventListener('click', () => { this.el.hidden = true; });

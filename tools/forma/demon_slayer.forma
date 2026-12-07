@@ -1,0 +1,12 @@
+# Demon-Slayer Sword (our own design from the written description: huge, broad, battered greatsword, chipped squared tip).
+# Z-up, metres. Grip centre at the origin, blade along +Z. Exported GLB is Y-up.
+blade = extrude2d([(-0.135,0.0),(0.135,0.0),(0.135,1.18),(0.09,1.27),(0.11,1.31),(-0.06,1.31),(-0.085,1.22),(-0.135,1.14)], -0.022, 0.022)
+  | rot(90,0,0) | move(0,0,0.16)
+  | cut(box(0.04, 0.06, 0.95), at=(-0.025, 0.03, 0.68))
+  | mat("blackened_steel", color=(0.12,0.12,0.14), metallic=0.85, roughness=0.45)
+edge = box(0.02, 0.046, 1.0) | move(0.122, 0, 0.66) | mat("edge", color=(0.55,0.57,0.6), metallic=1, roughness=0.25)
+guard = box(0.4, 0.09, 0.075) | bevel(all, 0.012) | move(0,0,0.12) | mat("bronze", color=(0.35,0.28,0.18), metallic=0.7, roughness=0.5)
+grip = cyl(0.028, 0.26, segs=12) | move(0,0,-0.03) | mat("leather", color=(0.36,0.23,0.13), roughness=0.9)
+wraps = cyl(0.032, 0.012, segs=10) | array(6, (0,0,0.042)) | move(0,0,-0.135) | mat("wrap", color=(0.25,0.16,0.09), roughness=0.9)
+pommel = cyl(0.045, 0.06, segs=8) | bevel(all, 0.012) | move(0,0,-0.19) | mat("bronze", color=(0.35,0.28,0.18), metallic=0.7, roughness=0.5)
+sword = blade | add(edge) | add(guard) | add(grip) | add(wraps) | add(pommel)

@@ -52,7 +52,7 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .codex-panel { overflow-y: auto; padding: 18px 20px; background: var(--parchment); border-left: 3px solid var(--ink); }
 .codex-panel h1 { margin: 0 0 10px; font: 900 28px/1.1 Georgia, serif; }
 .codex-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.codex-list button, .codex-moves button { font: 600 14px system-ui, sans-serif; padding: 6px 10px; cursor: pointer;
+.codex-list button, .codex-moves button { font: 600 15px 'Palatino Linotype', Georgia, serif; min-height: 44px; padding: 8px 14px; cursor: pointer;
   border: 2px solid var(--ink); border-radius: 8px; background: #fffaf0; color: var(--ink); }
 .codex-list li.active button { background: var(--anti); color: #e8ffe8; }
 .codex-list button:focus-visible, .codex-moves button:focus-visible { outline: 3px solid #2a6; outline-offset: 2px; }
@@ -163,3 +163,12 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .wm-token circle { fill: #141826; stroke: #c9a24a; stroke-width: 2; }
 .wm-token text { fill: #c9a24a; font: 16px Georgia, serif; }
 .wm-caption { margin: 10px 0; font: italic 16px 'Palatino Linotype', Georgia, serif; color: #c9a24a; }
+
+.codex-moves button[aria-pressed="true"] { background: var(--anti); color: #e8ffe8; }
+.codex-status { margin: 10px 0 0; font: italic 15px 'Palatino Linotype', Georgia, serif; color: #7a5a1e; min-height: 1.5em; }
+body.codex.is-loading #viewer { cursor: progress; }
+body.codex.is-loading #viewer::after { content: 'Building model…'; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  padding: 8px 16px; border-radius: 8px; background: rgba(20, 24, 38, 0.8); color: #e9dfc6; font: italic 16px 'Palatino Linotype', Georgia, serif; }
+.codex-panel { background: linear-gradient(160deg, #f2e7cc, #e3d3a8); }
+.codex-panel h1 { color: #3b1218; }
+.codex-card h2 { color: #3b1218; }

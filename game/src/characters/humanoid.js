@@ -36,7 +36,7 @@ export function buildHumanoid(L) {
     for (let k = 0; k < 4; k++) torsoProfile.push([r0 + (r1 - r0) * k / 4, y0 + (y1 - y0) * k / 4]);
   }
   torsoProfile.push(torsoKeys[torsoKeys.length - 1]);
-  add(lathe(torsoProfile, 24, 1.22 * Math.min(bd.shoulder, 1.1), 0.78), (x, y, z) => {
+  add(lathe(torsoProfile, 16, 1.22 * Math.min(bd.shoulder, 1.1), 0.78), (x, y, z) => {
     if (y < 0.92) return o.pants;
     if (y < 0.98) return o.belt;
     if (vNeck(x, y, z)) return L.skin;
@@ -51,7 +51,7 @@ export function buildHumanoid(L) {
 
   // ---- head + face ----
   const hs = bd.head;
-  const head = new THREE.SphereGeometry(HEAD_R, 24, 18).scale(0.92 * hs, 1.05 * hs, 1.0 * hs).translate(0, HEAD_C.y, 0);
+  const head = new THREE.SphereGeometry(HEAD_R, 18, 12).scale(0.92 * hs, 1.05 * hs, 1.0 * hs).translate(0, HEAD_C.y, 0);
   add(head, L.skin, B.head);
   add(new THREE.SphereGeometry(0.085, 12, 8).scale(0.9 * hs, 0.85 * hs, 0.95 * hs).translate(0, 1.575, 0.018),
     L.stubble ? (x, y, z) => (y < 1.585 && z > -0.02 ? L.stubble : L.skin) : L.skin, B.head);
@@ -74,9 +74,9 @@ export function buildHumanoid(L) {
     const sleeveTo = o.sleeve === 'long' ? 0.89 : o.sleeve === 'elbow' ? 1.08 : o.sleeve === 'short' ? 1.25 : 9;
     const armColor = (px, y) => (y > sleeveTo ? (o.jacket || o.shirt) : L.skin);
     add(new THREE.SphereGeometry(0.066 * m, 10, 8).translate(x, 1.385, 0), armColor, chain);
-    add(limb(x, 0, 1.4, 1.1, 0.056 * m, 0.045 * m, 1.1, 10), armColor, chain, true);
+    add(limb(x, 0, 1.4, 1.1, 0.056 * m, 0.045 * m, 1.1, 8), armColor, chain, true);
     add(new THREE.SphereGeometry(0.045 * m, 8, 6).translate(x, 1.1, 0), armColor, chain);
-    add(limb(x, 0, 1.1, 0.87, 0.048 * m, 0.034 * m, 1.12, 10), armColor, chain, true);
+    add(limb(x, 0, 1.1, 0.87, 0.048 * m, 0.034 * m, 1.12, 8), armColor, chain, true);
     const hand = o.gloves || L.skin;
     add(new THREE.SphereGeometry(0.042, 10, 8).scale(0.85, 1.0, 0.6).translate(x, 0.835, 0.005), hand, chain); // palm
     add(new THREE.CapsuleGeometry(0.018, 0.045, 3, 6).scale(1, 1, 0.8).translate(x, 0.79, 0.012), hand, chain); // fingers (curled block)
@@ -90,9 +90,9 @@ export function buildHumanoid(L) {
     const x = s * 0.095, th = s > 0 ? B.thighL : B.thighR, sh = s > 0 ? B.shinL : B.shinR, ft = s > 0 ? B.footL : B.footR;
     const chain = [[th, Infinity], [sh, 0.475], [ft, 0.11]];
     const legColor = (px, y) => (y < o.bootTop ? o.boots : y < (o.sockTop || 0) ? o.socks : (o.legs ?? o.pants));
-    add(limb(x, 0, 0.93, 0.48, 0.082 * m, 0.056, 1.08, 10), legColor, chain, true);
+    add(limb(x, 0, 0.93, 0.48, 0.082 * m, 0.056, 1.08, 8), legColor, chain, true);
     add(new THREE.SphereGeometry(0.056, 8, 6).translate(x, 0.475, 0), legColor, chain);
-    add(limb(x, 0, 0.48, 0.1, 0.058, 0.04, 1.12, 10), legColor, chain, true);
+    add(limb(x, 0, 0.48, 0.1, 0.058, 0.04, 1.12, 8), legColor, chain, true);
     add(new THREE.TorusGeometry(0.05, 0.012, 5, 12).rotateX(Math.PI / 2).translate(x, o.bootTop, 0), o.boots, chain); // boot cuff
     add(new THREE.SphereGeometry(0.06, 8, 6).scale(0.85, 0.55, 1.75).translate(x, 0.05, 0.045), o.boots, chain);
   }
@@ -146,7 +146,7 @@ export function buildHumanoid(L) {
   h.setDark = (on) => { mat.color.setScalar(on ? 0.35 : 1); };
   // painted anime face on a curved patch hugging the front of the head
   const F = L.face || {};
-  const faceGeo = new THREE.SphereGeometry(HEAD_R * 1.006, 24, 14, Math.PI / 2 - 1.05, 2.1, Math.PI * 0.32, Math.PI * 0.42);
+  const faceGeo = new THREE.SphereGeometry(HEAD_R * 1.006, 18, 10, Math.PI / 2 - 1.05, 2.1, Math.PI * 0.32, Math.PI * 0.42);
   faceGeo.scale(0.92 * hs, 1.05 * hs, 1.0 * hs);
   const faceMesh = new THREE.Mesh(faceGeo, new THREE.MeshToonMaterial({
     map: faceTexture({ eyes: L.eyes, brow: L.browAngle, browColor: '#' + new THREE.Color(L.hair.color).multiplyScalar(0.7).getHexString(), stubble: !!L.stubble, scar: !!L.scar, ...F }, L.name),
@@ -155,6 +155,8 @@ export function buildHumanoid(L) {
   faceMesh.position.set(0, HEAD_C.y - BIND.head.y, 0);
   h.attach(faceMesh, 'head');
   h.face = faceMesh;
+  const faceSpec = { eyes: L.eyes, brow: L.browAngle, browColor: '#' + new THREE.Color(L.hair.color).multiplyScalar(0.7).getHexString(), stubble: !!L.stubble, scar: !!L.scar, ...F };
+  h.faceMaps = { open: faceMesh.material.map, closed: faceTexture(faceSpec, L.name, true) };
   if (L.weapon) {
     const w = buildWeapon(L.weapon.id);
     w.scale.setScalar(L.weapon.scale ?? 1);
@@ -179,7 +181,8 @@ export function spawnHumanoid(looks, key = looks.name) {
   mesh.material = mesh.material.clone(); // own material so hit flashes are per enemy
   const bones = {};
   mesh.skeleton.bones.forEach((b) => { bones[b.name] = b; });
-  const h = { root, body, mesh, outline, skeleton: mesh.skeleton, bones, looks, scale: t.scale, weapon: null };
+  const h = { root, body, mesh, outline, skeleton: mesh.skeleton, bones, looks, scale: t.scale, weapon: null, faceMaps: t.faceMaps };
+  root.traverse((o) => { if (o.isMesh && o.material?.map === t.faceMaps?.open) { h.face = o; o.material = o.material.clone(); } }); // own face material so blinks are per character
   h.attach = (obj, boneName) => { h.bones[boneName].add(obj); return obj; };
   h.flash = (amount) => { mesh.material.emissive.setScalar(amount); };
   h.tint = (hex, amount) => { mesh.material.emissive.setHex(hex).multiplyScalar(amount); };

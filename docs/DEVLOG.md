@@ -2,6 +2,24 @@
 
 One entry per build session. Clips live in `recordings/` (local, git-ignored); upload them with the post text below.
 
+## Session 6 (2026-12-07): A living Hage, anime VFX, boss intro, Arena, Forma props
+- **Fixed the launch problems:** the project sits two folders deep (`clover-arena/clover-arena`), so running from the outer folders failed.
+  Added `PLAY.bat` / `REMOTE.bat` (double-click: install, build, open the browser). The remote now also answers on `https://localhost:8443`,
+  builds the game itself, and explains the certificate warning.
+- **Boss fixes:** the REC badge no longer covers the boss bar, Revchi's body no longer sinks halfway into the ground, and lock-on frames him fully.
+- **Boss intro cinematic:** a low camera sweep plus an anime title card ("Revchi Salik, Chain Magic, former Purple Orca").
+- **Anime VFX:** layered slash arcs, star sparks, grimoire magic circles on enemy spells, a real chain whip for Revchi's lash, the Black Asta
+  flame aura, dust, speed lines and impact flashes.
+- **People:** Sister Lily, Yuno, orphans and farmers. Kids play tag around the well, everyone shelters and cowers in fights, then cheers.
+- **Arena mode:** endless escalating waves, Revchi every 5th wave, score and personal best.
+- **Forma props** (github.com/wrong-nebula/forma, used as an external tool): a real Demon-Slayer Sword, Asta's floating five-leaf grimoire,
+  and chained stone pillars.
+- **Performance:** fixed spikes down to 1 fps (shader recompiles from the effects, first-spawn template builds, VP9 recording).
+  55-60 fps when playing; 20-50 fps while the recorder encodes.
+- Clip: `recordings/demo-2026-12-07-05-36-58.webm`. Still: `docs/media/boss-intro.jpg`
+- **Post:** "Black Clover fan game devlog #6: Hage is alive. Villagers flee and cheer, Asta's grimoire floats beside him, Revchi gets a proper
+  boss intro, and there's a new endless Arena mode. Open source: github.com/Ashelycole1/BLACK-CLOVER. Fan-made, non-commercial."
+
 ## Session 5 (2026-12-06): Kenney's CC0 props move into Hage
 - **Imported CC0 assets:** 27 props from Kenney's Fantasy Town Kit 2.0: market stalls with awnings, carts, lanterns, banners,
   stylised trees, rocks, hedges, a fountain on the square, and a windmill and watermill beyond the walls. They're auto-placed and cel-shaded to match.

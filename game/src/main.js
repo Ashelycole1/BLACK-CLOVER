@@ -7,6 +7,7 @@ import { InputManager } from './core/input/inputManager.js';
 import { KeyboardMouseSource } from './core/input/keyboardMouse.js';
 import { GamepadSource } from './core/input/gamepad.js';
 import { PhoneRemoteSource } from './core/input/phoneRemote.js';
+import { loadBindings } from './data/bindings.js';
 import { on, EVENTS } from './core/events.js';
 import { buildArena } from './world/arena.js';
 import { setupLighting } from './world/lighting.js';
@@ -154,6 +155,7 @@ const menu = new Menu({
   sfx,
   onStart: () => startChapter(),
   onArena: () => startArena(),
+  onBindings: () => { kbm.bindings = loadBindings(); },
   onResume: () => { if (NO_LOCK) setPlaying(); else kbm.requestLock(); },
   onRestart: () => { location.search = restartUrl(); },
   onQuit: () => { location.search = NO_LOCK ? '?nolock' : ''; },

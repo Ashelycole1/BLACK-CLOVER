@@ -83,11 +83,17 @@ export class Menu {
       body.append(h('h1', 'game-title', 'Clover Arena'), h('p', 'game-sub', 'A Black Clover fan game'));
       this.list(body, [
         { label: 'Story', hint: 'Chapter 1 is ready to play', action: () => this.chapters() },
+        { label: 'Arena', hint: this.arenaHint(), action: () => this.hooks.onArena() },
         { label: 'Characters', hint: 'Profiles and moves', action: () => this.characters() },
         { label: 'Character Codex', hint: 'Turn every model in 3D', action: () => { location.href = './codex.html'; } },
         { label: 'Settings', action: () => this.settings(() => this.title()) },
       ]);
     });
+  }
+
+  arenaHint() {
+    try { const b = JSON.parse(localStorage.getItem('clover.arena.best')); if (b?.score) return `Best: wave ${b.wave}, ${b.score.toLocaleString()} pts`; } catch { /* none */ }
+    return 'Endless waves, beat your score';
   }
 
   chapters() {

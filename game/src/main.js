@@ -15,8 +15,8 @@ import { dressArena } from './world/assetDresser.js';
 import { Villagers } from './world/villagers.js';
 import { Ambience } from './world/ambience.js';
 import { GrimoireCompanion } from './characters/grimoireCompanion.js';
-import { PLAYER_SPAWN, HAGE_LAYOUT } from './data/arenas/hage.js';
-import { SPAWNS } from './data/waves/ch1.js';
+import { ARENAS } from './data/arenas/index.js';
+import { CHAPTER_DEFS } from './data/chapters.js';
 import { ASTA } from './data/characters/asta.js';
 import { LOOKS } from './data/characters/looks.js';
 import { createCharacter } from './characters/factory.js';
@@ -42,20 +42,27 @@ import { BossIntro } from './game/bossIntro.js';
 import { Music } from './audio/music.js';
 import { settings, DIFFICULTY } from './core/settings.js';
 import { ResultScreen } from './ui/resultScreen.js';
+import { WorldMap } from './ui/worldMap.js';
+import { CHAPTERS } from './data/menu.js';
 import { Sfx } from './audio/sfx.js';
-import { Chapter1 } from './game/chapter1.js';
+import { Chapter } from './game/chapter.js';
+import { Allies } from './game/allies.js';
 import { ArenaMode } from './game/arena.js';
 import { Recorder } from './dev/recorder.js';
 import { DemoPilot } from './dev/demoPilot.js';
 
 const params = new URLSearchParams(location.search);
+const CHAPTER_ID = CHAPTER_DEFS[params.get('chapter')] ? params.get('chapter') : 'ch1';
+const CH = CHAPTER_DEFS[CHAPTER_ID];
+const LAYOUT = ARENAS[CH.arena];
+const PLAYER_SPAWN = LAYOUT.spawn;
 const engine = new Engine(document.getElementById('app'));
 const scene = engine.scene;
 const SUN = new Vector3(-0.5, 0.3, 0.8).normalize(); // low dusk sun in the south-west
-setupLighting(scene, engine.quality, 'dusk', SUN);
-const { world, mats: arenaMats, sky, chimneys } = buildArena(scene, SUN);
-const ambience = new Ambience(scene, { mats: arenaMats, sky, chimneys, windmill: HAGE_LAYOUT.windmill }); // wind, fireflies, smoke, birds, windmill
-{ let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, HAGE_LAYOUT.landmarks); } // CC0 packs, if imported (docs/ASSETS.md)
+setupLighting(scene, engine.quality, LAYOUT.theme?.light || 'dusk', SUN);
+const { world, mats: arenaMats, sky, chimneys } = buildArena(scene, SUN, LAYOUT);
+const ambience = new Ambience(scene, { mats: arenaMats, sky, chimneys, windmill: LAYOUT.windmill, weather: LAYOUT.theme?.weather }); // wind, fireflies, smoke, birds, windmill
+{ let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, LAYOUT.landmarks || []); } // CC0 packs, if imported (docs/ASSETS.md)
 
 // ---- input ----
 const kbm = new KeyboardMouseSource(engine.canvas);
@@ -79,9 +86,10 @@ combat.add(player);
 cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
 
 const ctx = { scene, world, combat, projectiles, vfx, fx, director, player };
-const spawner = new Spawner(ctx, SPAWNS);
+const spawner = new Spawner(ctx, LAYOUT.enemySpawns);
 const lockOn = new LockOn(cam, player, director);
-const villagers = new Villagers(scene, world, player); // Sister Lily, Yuno, orphans, farmers
+const villagers = new Villagers(scene, world, player, CH.villagers); // townsfolk of this chapter's arena
+const allies = new Allies(scene, ctx, CH.allies); // squadmates who fight beside Asta (Ch 3: Magna, Noelle)
 const grimoire = new GrimoireCompanion(scene, fx); // Asta's five-leaf grimoire floats beside him
 grimoire.follow(astaModel.root);
 on(EVENTS.PLAYER_SKILL, () => grimoire.pulse());
@@ -125,9 +133,10 @@ on(COMBAT_EVENTS.HIT, (hit, target, dealt) => {
 });
 on(COMBAT_EVENTS.KILL, (t) => { if (t !== player) sfx.enemyDie(); if (t.d?.kind === 'boss') villagers.setMood('cheer'); });
 on(COMBAT_EVENTS.SPELL_CUT, (p) => { sfx.cut(); fx.spark(p.x, p.y, p.z, 0xe8ffe8, 1.8); });
-on(BOSS_EVENTS.SHIELD, (up) => { if (!up) { sfx.shieldBreak(); hud.showBanner('Shield shattered!', 1); } else hud.showTip('Revchi raised a CHAIN SHIELD. Anti Magic shatters it!', 4); });
+const currentBoss = () => director.enemies.find((e) => e.d.kind === 'boss' && e.alive);
+on(BOSS_EVENTS.SHIELD, (up) => { if (!up) { sfx.shieldBreak(); hud.showBanner('Shield shattered!', 1); } else { const b = currentBoss(); hud.showTip(`${b?.d.name || 'The boss'} raised ${b?.d.shieldName || 'a shield'}. Anti Magic shatters it!`, 4); } });
 on(BOSS_EVENTS.PARRY, () => { sfx.shieldBreak(); hud.showBanner('PARRY!', 0.9); });
-on(BOSS_EVENTS.PHASE, () => { hud.showBanner('Revchi: "Chains, rise!"', 2); hud.showTip('Phase 2: destroy the chain pillars or keep moving.', 5); });
+on(BOSS_EVENTS.PHASE, () => { const b = currentBoss(); hud.showBanner(b?.d.phaseLine || 'Phase 2!', 2); hud.showTip('Phase 2: destroy the pillars to break the armour, or keep moving.', 5); });
 
 // ---- settings -> systems ----
 const music = new Music(sfx);
@@ -145,16 +154,18 @@ settings.onChange((k, v) => {
 const DEMO = params.has('demo');
 const NO_LOCK = params.has('nolock') || DEMO;
 const GOD = params.has('god');
-const chapter = new Chapter1({ dialogue, hud, spawner, player, sfx, results });
+const chapter = new Chapter(CH, { dialogue, hud, spawner, player, sfx, results });
 const menuCam = new MenuCamera(engine.camera);
 let state = 'menu';
 let mode = params.has('arena') ? 'arena' : 'story';
-const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}${mode === 'arena' ? 'arena' : 'retry&play'}`;
+const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}${mode === 'arena' ? 'arena' : `chapter=${CHAPTER_ID}&retry&play`}`;
+const chapterUrl = (id) => `?${NO_LOCK ? 'nolock&' : ''}chapter=${id}&play`;
 const arena = new ArenaMode({ hud, spawner, player, sfx, results });
 const menu = new Menu({
   sfx,
-  onStart: () => startChapter(),
+  onStart: (id) => { if (id === CHAPTER_ID) startChapter(); else location.search = chapterUrl(id); },
   onArena: () => startArena(),
+  onMap: () => worldMap.render(CHAPTER_ID, unlocked()),
   onBindings: () => { kbm.bindings = loadBindings(); },
   onResume: () => { if (NO_LOCK) setPlaying(); else kbm.requestLock(); },
   onRestart: () => { location.search = restartUrl(); },
@@ -178,6 +189,9 @@ async function showModel(id) {
   for (const [k, m] of showModels) m.h.root.visible = k === shown;
 }
 results.onRetry = () => { location.search = restartUrl(); };
+const worldMap = new WorldMap();
+const unlocked = () => CHAPTERS.filter((c) => c.ready).map((c) => c.id);
+results.onNext = (next) => { results.el.hidden = true; worldMap.travel(CHAPTER_ID, next, unlocked()).then(() => { location.search = chapterUrl(next); }); };
 
 function setPlaying() { state = 'playing'; menu.hide(); hud.root.hidden = false; showModel('asta'); }
 function startChapter() {
@@ -219,7 +233,7 @@ on(EVENTS.WAVE, (i) => {
   hud.setBoss(boss);
   state = 'cutscene'; hud.root.hidden = true;
   sfx.chain();
-  bossIntro.play(boss, 'Chain Magic, former Purple Orca').then(() => { if (state === 'cutscene') { state = 'playing'; hud.root.hidden = false; } });
+  bossIntro.play(boss, boss.d.title || '').then(() => { if (state === 'cutscene') { state = 'playing'; hud.root.hidden = false; } });
 });
 
 hud.root.hidden = true;
@@ -284,6 +298,7 @@ const loop = new Loop({
     if (state === 'menu' || state === 'results') villagers.update(dt);
     if (state !== 'playing') return;
     villagers.update(dt);
+    allies.update(dt, director.aliveCount > 0);
     cam.update(dt, s);
     if (dialogue.active) {
       if (s.pressed('attack') || s.pressed('jump')) dialogue.advance();
@@ -321,6 +336,7 @@ const loop = new Loop({
     }
     ambience.update(state === 'paused' ? 0 : frameDt);
     villagers.render(state === 'paused' ? 0 : frameDt);
+    allies.render(state === 'paused' ? 0 : frameDt);
     grimoire.follow(state === 'menu' ? (showModels.get(shown)?.h.root || astaModel.root) : astaModel.root);
     grimoire.root.visible = !!grimoire.root.children.length && (state !== 'menu' || shown === 'asta');
     grimoire.update(state === 'paused' ? 0 : frameDt);

@@ -5,7 +5,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { StaticWorld } from './colliders.js';
 import { HAGE_LAYOUT, ARENA_HALF } from '../data/arenas/hage.js';
 import { TEX, worldUV } from './textures.js';
-import { Kit, house, church, well, tree, bush, rock, fence, lantern, crate, barrel, ruin } from './props.js';
+import { Kit, house, church, well, tree, bush, rock, fence, lantern, crate, barrel, ruin, chimneyTop } from './props.js';
+import { applyWind } from './ambience.js';
 import { buildSky } from './sky.js';
 import { buildVegetation } from './vegetation.js';
 
@@ -74,8 +75,12 @@ export function buildArena(scene, sunDir) {
   const inRect = (x, z, r, pad = 0) => Math.abs(x - r.x) < r.w / 2 + pad && Math.abs(z - r.z) < r.d / 2 + pad;
   const blocked = (x, z) => L.paths.some((p) => inRect(x, z, p, 0.3)) || L.wheat.some((f) => inRect(x, z, f, 0.5))
     || world.boxes.some((b) => x > b.minX - 0.4 && x < b.maxX + 0.4 && z > b.minZ - 0.4 && z < b.maxZ + 0.4);
-  buildVegetation(scene, { grassCount: 700, wheatFields: L.wheat, blocked, rnd });
+  const veg = buildVegetation(scene, { grassCount: 700, wheatFields: L.wheat, blocked, rnd });
+  applyWind(veg.grass.material, { amp: 0.09, freq: 2.1, mode: 'tuft' });
+  applyWind(veg.wheat.material, { amp: 0.12, freq: 1.7, mode: 'tuft', scale: 0.2 });
+  applyWind(mats.leaves, { amp: 0.12, freq: 1.3, mode: 'tree', base: 2.0, scale: 0.3 });
 
-  buildSky(scene, 'dusk', sunDir);
-  return { world, meshes };
+  const sky = buildSky(scene, 'dusk', sunDir);
+  const chimneys = L.houses.map(chimneyTop).filter(Boolean);
+  return { world, meshes, mats, sky, chimneys };
 }

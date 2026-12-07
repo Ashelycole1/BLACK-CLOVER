@@ -4,7 +4,7 @@ import * as THREE from 'three';
 export const LIGHT_PRESETS = Object.freeze({
   dusk: { sky: 0xffc59a, ground: 0x3b3550, hemi: 1.6, sun: 0xffb27a, sunI: 2.0, bg: 0xe8a07a, fog: 0xd99a7c },
   day: { sky: 0xcfe8ff, ground: 0x5d6b3c, hemi: 1.8, sun: 0xfff3dc, sunI: 2.2, bg: 0x9fd0f0, fog: 0xb7d9ee },
-  night: { sky: 0x4a5a8a, ground: 0x15131f, hemi: 1.0, sun: 0x9fb4ff, sunI: 0.8, bg: 0x1a2038, fog: 0x1f2742 },
+  night: { sky: 0x5a6aa0, ground: 0x1c1a2a, hemi: 1.25, sun: 0xaec4ff, sunI: 1.1, bg: 0x1a2038, fog: 0x232b4a }, // moonlight, readable
 });
 
 export function setupLighting(scene, quality, presetName = 'dusk', sunDir = null) {

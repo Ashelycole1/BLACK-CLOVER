@@ -65,11 +65,19 @@ export class AnimeFx {
   constructor(scene) {
     this.scene = scene;
     const make = (n, factory) => Array.from({ length: n }, () => { const o = factory(); o.visible = false; o.userData = { t: 0, life: 1 }; scene.add(o); return o; });
-    this.slashes = make(8, () => new THREE.Mesh(quad, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })));
+    // one fixed material per layer (dark core / bright edge / plain): swapping maps at runtime forces shader recompiles
+    const slashMat = (core, blending) => new THREE.MeshBasicMaterial({ map: slashTex(core), blending, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+    this.slashPools = {
+      dark: make(6, () => new THREE.Mesh(quad, slashMat('#101014', THREE.NormalBlending))),
+      edge: make(6, () => new THREE.Mesh(quad, slashMat('#e8ffe8', THREE.AdditiveBlending))),
+      plain: make(4, () => new THREE.Mesh(quad, slashMat('#fff6d8', THREE.AdditiveBlending))),
+    };
+    this.slashes = [...this.slashPools.dark, ...this.slashPools.edge, ...this.slashPools.plain];
     this.sparks = make(16, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkTex(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })));
     this.puffs = make(24, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex(), depthWrite: false, transparent: true })));
     this.flames = make(24, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex(), depthWrite: false, transparent: true })));
-    this.circles = make(8, () => new THREE.Mesh(quad, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })));
+    this.circles = make(10, () => new THREE.Mesh(quad, new THREE.MeshBasicMaterial({ map: circleTex('#b36bff'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })));
+    this.circleMaps = new Map(); // colour -> texture (same shader, only the texture uniform changes)
     // chain whip: instanced links
     const link = new THREE.TorusGeometry(0.11, 0.035, 4, 8);
     this.chain = new THREE.InstancedMesh(link, new THREE.MeshToonMaterial({ color: 0xaab3bd }), 40);
@@ -98,9 +106,8 @@ export class AnimeFx {
 
   /** Two-layer slash: dark core (normal blend) + bright edge (additive) for Anti Magic; tint for others. */
   slash(x, y, z, yaw, radius, vertical = false, anti = true, flip = false) {
-    for (const layer of anti ? [['#101014', THREE.NormalBlending, 1], ['#e8ffe8', THREE.AdditiveBlending, 1.08]] : [['#fff6d8', THREE.AdditiveBlending, 1]]) {
-      const m = this.take(this.slashes);
-      m.material.map = slashTex(layer[0]); m.material.blending = layer[1]; m.material.needsUpdate = true;
+    for (const layer of anti ? [['dark', 0, 1], ['edge', 0, 1.08]] : [['plain', 0, 1]]) {
+      const m = this.take(this.slashPools[layer[0]]);
       m.position.set(x, y, z);
       m.rotation.set(vertical ? 0 : -Math.PI / 2, yaw - Math.PI / 2, 0, 'YXZ');
       if (vertical) m.rotateZ(Math.PI / 2);
@@ -136,7 +143,7 @@ export class AnimeFx {
   /** Grimoire magic circle; ground = flat under (x,z), else facing yaw at height y. */
   magicCircle(x, y, z, radius, color = '#b36bff', duration = 0.8, ground = true, yaw = 0) {
     const c = this.take(this.circles);
-    c.material.map = circleTex(color); c.material.needsUpdate = true;
+    c.material.map = circleTex(color); // texture swap only (map stays non-null), no recompile
     c.position.set(x, ground ? 0.06 : y, z);
     c.rotation.set(ground ? -Math.PI / 2 : 0, ground ? 0 : yaw, 0, 'YXZ');
     c.userData = { t: 0, life: duration, r: radius * 2, ground }; c.visible = true;

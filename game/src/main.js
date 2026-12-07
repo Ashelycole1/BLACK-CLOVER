@@ -42,6 +42,7 @@ import { settings, DIFFICULTY } from './core/settings.js';
 import { ResultScreen } from './ui/resultScreen.js';
 import { Sfx } from './audio/sfx.js';
 import { Chapter1 } from './game/chapter1.js';
+import { ArenaMode } from './game/arena.js';
 import { Recorder } from './dev/recorder.js';
 import { DemoPilot } from './dev/demoPilot.js';
 
@@ -144,10 +145,13 @@ const GOD = params.has('god');
 const chapter = new Chapter1({ dialogue, hud, spawner, player, sfx, results });
 const menuCam = new MenuCamera(engine.camera);
 let state = 'menu';
-const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}retry&play`;
+let mode = params.has('arena') ? 'arena' : 'story';
+const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}${mode === 'arena' ? 'arena' : 'retry&play'}`;
+const arena = new ArenaMode({ hud, spawner, player, sfx, results });
 const menu = new Menu({
   sfx,
   onStart: () => startChapter(),
+  onArena: () => startArena(),
   onResume: () => { if (NO_LOCK) setPlaying(); else kbm.requestLock(); },
   onRestart: () => { location.search = restartUrl(); },
   onQuit: () => { location.search = NO_LOCK ? '?nolock' : ''; },
@@ -179,6 +183,15 @@ function startChapter() {
   if (!NO_LOCK) kbm.requestLock(); // the menu click is the user gesture pointer lock needs
   chapter.run(params.has('retry'));
 }
+function startArena() {
+  mode = 'arena';
+  setPlaying();
+  music.play('battle');
+  cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
+  if (!NO_LOCK) kbm.requestLock();
+  villagers.setMood('danger');
+  arena.run();
+}
 function pauseGame() { if (state !== 'playing') return; state = 'paused'; menu.pause(); }
 
 document.addEventListener('pointerlockchange', () => {
@@ -187,12 +200,19 @@ document.addEventListener('pointerlockchange', () => {
   else if (!locked && state === 'playing' && results.el.hidden) pauseGame();
 });
 const bossIntro = new BossIntro(engine.camera, fx);
+on(COMBAT_EVENTS.KILL, (t) => { if (t.d?.kind === 'boss' && mode === 'arena') { hud.setBoss(null); music.play('battle'); } });
 on(EVENTS.WAVE, (i) => {
   villagers.setMood('danger');
+  if (i === -2) { // arena mini-boss: no cinematic, straight to the fight
+    music.play('boss');
+    setTimeout(() => hud.setBoss(director.enemies.find((e) => e.d.kind === 'boss' && e.alive) || null), 100);
+    return;
+  }
   if (i !== -1) return;
   music.play('boss');
   const boss = director.enemies.find((e) => e.d.kind === 'boss');
   if (!boss || DEMO) return; // the demo autopilot keeps playing straight through
+  hud.setBoss(boss);
   state = 'cutscene'; hud.root.hidden = true;
   sfx.chain();
   bossIntro.play(boss, 'Chain Magic, former Purple Orca').then(() => { if (state === 'cutscene') { state = 'playing'; hud.root.hidden = false; } });
@@ -202,7 +222,8 @@ hud.root.hidden = true;
 if (DEMO) startChapter();
 else {
   music.play('menu');
-  if (params.has('play')) { menu.root.classList.add('is-open'); menu.chapters(); } else menu.opening();
+  if (params.has('arena')) { menu.root.classList.add('is-open'); menu.title(); }
+  else if (params.has('play')) { menu.root.classList.add('is-open'); menu.chapters(); } else menu.opening();
 }
 
 // ---- phone remote (Phase 5): active when served by `npm run remote` or with ?remote=wss://ip:8443/ws ----
@@ -272,7 +293,7 @@ const loop = new Loop({
     spawner.update(dt);
     projectiles.update(dt);
     vfx.update(dt);
-    chapter.update(dt);
+    if (mode === 'arena') arena.update(dt); else chapter.update(dt);
     if (player.gauge.full && !wasFull && !player.gauge.blackAsta) sfx.gaugeFull();
     wasFull = player.gauge.full;
   },

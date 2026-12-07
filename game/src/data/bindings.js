@@ -34,6 +34,32 @@ export const INPUT_TUNING = Object.freeze({
 
 const KEY = 'bindings.v1';
 
+/** Actions the player can rebind, with menu labels. */
+export const REBINDABLE = [
+  ['attack', 'Demon-Slayer combo'], ['antiMagicSlash', 'Anti Magic slash'], ['dodge', 'Dodge roll'], ['jump', 'Jump'],
+  ['sprint', 'Sprint'], ['cast1', 'Skill 1: Bull Thrust'], ['cast2', 'Skill 2: Black Slash'], ['cast3', 'Skill 3: Black Hurricane'],
+  ['cast4', 'Skill 4: Black Meteorite'], ['transform', 'Black Asta'], ['lockOn', 'Lock on'],
+];
+
+/** Readable name for a binding code. */
+export function keyLabel(code) {
+  if (!code) return 'Unbound';
+  const names = { Mouse0: 'Left click', Mouse1: 'Middle click', Mouse2: 'Right click', Space: 'Space', ShiftLeft: 'Left Shift', ShiftRight: 'Right Shift',
+    AltLeft: 'Left Alt', AltRight: 'Right Alt', WheelUp: 'Wheel up', WheelDown: 'Wheel down', Tab: 'Tab' };
+  return names[code] || code.replace(/^Key/, '').replace(/^Digit/, '');
+}
+
+/** Set an action's primary binding (keeps its other bindings) and persist. Never allows Ctrl (Ctrl+W closes the tab). */
+export function saveBinding(action, code, storage = globalThis.localStorage) {
+  if (/^Control/.test(code) || code === 'Escape' || code === 'F3') return false;
+  const b = loadBindings(storage);
+  b[action] = [code, ...(b[action] || []).filter((c) => c !== code).slice(1)];
+  try { storage.setItem(KEY, JSON.stringify(b)); } catch { /* storage unavailable */ }
+  return true;
+}
+
+export function resetBindings(storage = globalThis.localStorage) { try { storage.removeItem(KEY); } catch { /* ignore */ } }
+
 export function loadBindings(storage = globalThis.localStorage) {
   try {
     const saved = storage && JSON.parse(storage.getItem(KEY) || 'null');

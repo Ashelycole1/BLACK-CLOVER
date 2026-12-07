@@ -25,6 +25,11 @@ export class Spawner {
     return e;
   }
 
+  /** Build each enemy type's template once up front (avoids a stall when the first one spawns mid-fight). */
+  prewarm(types = ['thug', 'rogueMage', 'revchi']) {
+    for (const t of types) { const d = ENEMIES[t]; spawnHumanoid(LOOKS[d.looks], d.looks); }
+  }
+
   /** Start a wave: [['thug', 3], ['rogueMage', 1]]. */
   startWave(groups, onClear) {
     this.queue = [];

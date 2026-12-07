@@ -126,3 +126,19 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 .fx-lines { position: fixed; left: 50%; top: 50%; width: 150vmax; height: 150vmax; z-index: 9; pointer-events: none; opacity: 0;
   transform: translate(-50%, -50%); mix-blend-mode: screen; }
 @media (prefers-reduced-motion: reduce) { .fx-flash, .fx-lines { display: none; } }
+
+/* ---- boss title card (anime intro) ---- */
+.boss-card { position: fixed; left: 0; right: 0; bottom: 18%; z-index: 26; pointer-events: none; padding-left: 8vw; }
+.boss-card[hidden] { display: none; }
+.boss-band { position: absolute; left: -5%; right: 30%; top: -10px; bottom: -14px; background: linear-gradient(90deg, rgba(15, 12, 18, 0.92) 60%, rgba(15, 12, 18, 0));
+  transform: skewX(-18deg) translateX(-110%); border-top: 3px solid #b0242a; }
+.boss-name { position: relative; margin: 0; font: 900 clamp(40px, 7vw, 84px)/1 'Palatino Linotype', Georgia, serif; color: #f4ece0;
+  letter-spacing: -0.01em; text-shadow: 3px 3px 0 #b0242a; transform: translateX(-30px); opacity: 0; }
+.boss-title { position: relative; margin: 6px 0 0 4px; font: italic 600 clamp(16px, 2vw, 22px) 'Palatino Linotype', Georgia, serif; color: #c9a24a; opacity: 0; }
+.boss-card.is-in .boss-band { animation: band-in 380ms cubic-bezier(.2, .8, .2, 1) forwards; }
+.boss-card.is-in .boss-name { animation: name-in 420ms 160ms cubic-bezier(.2, .8, .2, 1) forwards; }
+.boss-card.is-in .boss-title { animation: fade-in 400ms 420ms ease forwards; }
+@keyframes band-in { to { transform: skewX(-18deg) translateX(0); } }
+@keyframes name-in { to { transform: none; opacity: 1; } }
+@keyframes fade-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .boss-card.is-in .boss-band, .boss-card.is-in .boss-name, .boss-card.is-in .boss-title { animation-duration: 1ms; animation-delay: 0s; } }

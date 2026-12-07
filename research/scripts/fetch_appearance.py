@@ -49,6 +49,10 @@ def main():
         out.append({"title": page["title"],
                     "looks": {k: ib[k] for k in LOOK_KEYS if ib.get(k)},
                     "design": design_sentences(text)})
+    if names:  # lookup mode: print only, never overwrite the full design files
+        for c in out:
+            print(c["title"], c["looks"]); [print("  -", x[:200]) for x in c["design"]]
+        return
     (fw.DATA / "appearance.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     md = ["# Character design facts", "",

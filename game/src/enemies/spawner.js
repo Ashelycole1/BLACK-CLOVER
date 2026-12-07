@@ -16,7 +16,7 @@ export class Spawner {
   create(type, x, z) {
     const data = ENEMIES[type];
     const h = spawnHumanoid(LOOKS[data.looks], data.looks);
-    const Cls = type === 'revchi' ? Revchi : Enemy;
+    const Cls = data.kind === 'boss' ? Revchi : Enemy; // all bosses share the data-driven boss engine (revchi.js)
     const e = new Cls(type, data, this.ctx, h, new Animator(h), animParams());
     e.place(x, z);
     this.ctx.scene.add(h.root);
@@ -26,7 +26,7 @@ export class Spawner {
   }
 
   /** Build each enemy type's template once up front (avoids a stall when the first one spawns mid-fight). */
-  prewarm(types = ['thug', 'rogueMage', 'revchi']) {
+  prewarm(types = ['thug', 'rogueMage']) {
     for (const t of types) { const d = ENEMIES[t]; spawnHumanoid(LOOKS[d.looks], d.looks); }
   }
 

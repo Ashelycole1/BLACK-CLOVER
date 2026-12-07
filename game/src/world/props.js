@@ -27,6 +27,13 @@ const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 /** Rotate a local offset (lx, lz) by ry and add to (x, z). */
 function at(x, z, ry, lx, lz) { const c = Math.cos(ry), s = Math.sin(ry); return [x + lx * c + lz * s, z - lx * s + lz * c]; }
 
+/** World position of a house's chimney top (for smoke). Mirrors the geometry in house(). */
+export function chimneyTop({ x, z, w = 6, d = 5, h = 3.4, ry = 0, chimney = true }) {
+  if (chimney === false) return null;
+  const rise = Math.tan(0.62) * (d / 2), [px, pz] = at(x, z, ry, w * 0.3, -d * 0.18);
+  return [px, h + rise * 0.6 + 0.5 + (rise + 1.2) / 2, pz];
+}
+
 /** Timber-framed house with stone footing, gabled tile roof, door, glowing windows, chimney. ry in 90° steps. */
 export function house(k, { x, z, w = 6, d = 5, h = 3.4, ry = 0, roof = 'roofRed', chimney = true }) {
   const L = (lx, ly, lz, geo, mat, uv) => { const [px, pz] = at(x, z, ry, lx, lz); k.put(mat, geo, px, ly, pz, ry, uv); };

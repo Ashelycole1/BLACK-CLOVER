@@ -177,6 +177,19 @@ export function barrel(k, { x, z }) {
   k.collide(x, z, 0.8, 0.8, 1.0);
 }
 
+/** Heath's ice: a cluster of tall crystals (translucent, glowing). Collides like a rock. */
+export function iceCrystal(k, { x, z, s = 1 }, rnd) {
+  const n = 3 + Math.floor(rnd() * 3);
+  for (let i = 0; i < n; i++) {
+    const h = (1.2 + rnd() * 2.2) * s, r = (0.18 + rnd() * 0.22) * s;
+    const g = new THREE.ConeGeometry(r, h, 5, 1);
+    g.translate(0, h / 2, 0);
+    g.rotateZ((rnd() - 0.5) * 0.9); g.rotateX((rnd() - 0.5) * 0.9);
+    k.put('ice', g, x + (rnd() - 0.5) * 0.8 * s, 0, z + (rnd() - 0.5) * 0.8 * s, rnd() * 3, 1);
+  }
+  k.collide(x, z, 1.2 * s, 1.2 * s, 2 * s);
+}
+
 /** Broken stone wall segment (ruined tower east of Hage). */
 export function ruin(k, { x, z, w, d, h }, rnd) {
   const g = box(w, h, d);

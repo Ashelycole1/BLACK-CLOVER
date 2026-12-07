@@ -4,6 +4,7 @@
 //  - Chain Shield: absorbs damage; Anti Magic shatters it and staggers him.
 //  - Phase 2 (50%): chain pillars rise and fire bolts; he adds chain volleys.
 import * as THREE from 'three';
+import { loadProp } from '../characters/propModels.js';
 import { Enemy, BASE } from './enemy.js';
 import { newAttackId } from '../combat/combat.js';
 import { emit, EVENTS } from '../core/events.js';
@@ -93,6 +94,10 @@ class ChainPillar {
     this.mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 3, 6), new THREE.MeshLambertMaterial({ color: 0x8c96a6, emissive: 0x222833 }));
     this.mesh.position.set(x, 1.5, z);
     this.ctx.scene.add(this.mesh);
+    loadProp('chain_pillar').then((m) => { // Forma-built chained stone pillar replaces the placeholder cylinder
+      if (!m || !this.alive) return;
+      this.model = m; m.position.set(x, 0, z); this.ctx.scene.add(m); this.mesh.visible = false;
+    });
     this.ctx.combat.add(this);
     this.ctx.vfx.ring(x, z, 2, 0x9aa3ad, 0.5);
   }
@@ -110,6 +115,7 @@ class ChainPillar {
     this.alive = false;
     this.ctx.vfx.burst(this.pos.x, 1.5, this.pos.z, 24, 0xd8dee6, 6, 0.5, 0.3, 8, 2);
     this.ctx.scene.remove(this.mesh);
+    if (this.model) this.ctx.scene.remove(this.model);
     this.mesh.geometry.dispose(); this.mesh.material.dispose();
     this.ctx.combat.remove(this);
   }

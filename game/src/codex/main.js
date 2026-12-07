@@ -13,6 +13,8 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 host.appendChild(renderer.domElement);
+renderer.domElement.setAttribute('role', 'img');
+renderer.domElement.setAttribute('aria-label', '3D character viewer. Drag to rotate, scroll to zoom. Use the left and right arrow keys to change character.');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 50);
 camera.position.set(0.6, 1.3, 3.6);
@@ -42,10 +44,16 @@ const turn = document.querySelector('.codex-turn input');
 
 function el(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
 
+let showing = 0;
+const status = el('p', 'codex-status'); status.setAttribute('aria-live', 'polite');
+document.querySelector('.codex-panel').insertBefore(status, document.querySelector('.codex-moves'));
 async function show(entry) {
+  showing = CODEX.indexOf(entry);
+  document.body.classList.add('is-loading'); status.textContent = `Building ${LOOKS[entry.id].name}…`;
   if (current) { scene.remove(current.root); current.mesh?.geometry.dispose(); }
   const looks = LOOKS[entry.id];
   current = await createCharacter(entry.id, looks);
+  document.body.classList.remove('is-loading');
   anim = new Animator(current);
   p.weaponStance = looks.weapon?.id === 'demonSlayer' ? 'sword' : 'none';
   scene.add(current.root);
@@ -58,11 +66,12 @@ async function show(entry) {
   moves.replaceChildren();
   for (const m of ['idle', 'walk', 'run', 'roll', 'hurt', ...entry.moves]) {
     const b = el('button', MOVE_LABELS[m] || m);
-    b.addEventListener('click', () => { move = m; moveT = 0; });
+    b.setAttribute('aria-pressed', String(m === 'idle'));
+    b.addEventListener('click', () => { move = m; moveT = 0; for (const x of moves.children) x.setAttribute('aria-pressed', String(x === b)); status.textContent = `Playing: ${MOVE_LABELS[m] || m}`; });
     moves.appendChild(b);
   }
-  move = 'idle';
-  for (const li of list.children) li.classList.toggle('active', li.dataset.id === entry.id);
+  move = 'idle'; status.textContent = 'Playing: Idle';
+  for (const li of list.children) { const on = li.dataset.id === entry.id; li.classList.toggle('active', on); li.firstChild.setAttribute('aria-current', on ? 'true' : 'false'); }
 }
 
 for (const entry of CODEX) {
@@ -77,6 +86,15 @@ function resize() {
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
+// arrow keys flip through characters (when focus isn't in a form control)
+window.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('input, select, textarea')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const n = CODEX.length, i = (showing + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+    show(CODEX[i]);
+  }
+});
 resize();
 await show(CODEX[0]);
 

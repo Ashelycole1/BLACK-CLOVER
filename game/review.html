@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Recording review (dev tool)</title>
+    <style>
+      body { margin: 0; padding: 16px; background: #141826; color: #e9dfc6; font: 15px/1.5 'Segoe UI', system-ui, sans-serif; }
+      video { max-width: 640px; display: block; margin: 12px 0; }
+      #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+      #grid img { width: 100%; border: 1px solid #c9a24a; }
+    </style>
+  </head>
+  <body>
+    <h1>Recording review</h1>
+    <p>Dev-only. Usage: <code>/review.html?clip=demo-2026-12-07-06-33-26.webm&amp;frames=12</code>. Grabs evenly spaced frames from
+      <code>recordings/&lt;clip&gt;</code> and saves them to <code>recordings/review/</code> for frame-by-frame critique.</p>
+    <video muted playsinline></video>
+    <p id="status" aria-live="polite">Waiting…</p>
+    <div id="grid"></div>
+    <script type="module" src="/src/dev/review.js"></script>
+  </body>
+</html>

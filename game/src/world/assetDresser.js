@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { toonGradient } from '../characters/skinning.js';
+import { applyWind } from './ambience.js';
 
 // How many of each category to place, where, and at what size (metres, longest side)
 const PLAN = {
@@ -70,6 +71,10 @@ export async function dressArena(scene, world, rnd, landmarks = []) {
       fitTo(obj, plan.size[0] + rnd() * (plan.size[1] - plan.size[0]));
       obj.position.set(spot[0], obj.position.y, spot[1]); // keep fitTo's ground offset
       obj.rotation.y = rnd() * Math.PI * 2;
+      if ((cat === 'tree' || cat === 'bush') && !src.userData.windy) { // sway imported foliage (shared materials: apply once per template)
+        src.userData.windy = true;
+        src.traverse((o) => { if (o.isMesh) applyWind(o.material, { amp: cat === 'tree' ? 0.1 : 0.05, freq: 1.3, mode: 'tree', base: cat === 'tree' ? 1.8 : 0.3, scale: 0.3 }); });
+      }
       scene.add(obj);
       if (plan.collide) world.addBox(spot[0], spot[1], plan.collide, plan.collide, 2);
       placed++;

@@ -94,6 +94,15 @@ export const LOOKS = {
     build: { shoulder: 0.85, muscle: 0.8, head: 1.38 },
     outfit: { shirt: 0x8fb4c9, sleeve: 'short', pants: 0x8fb4c9, legs: 0xf0c8a8, boots: 0x6b4a2e, bootTop: 0.15 },
   },
+  // ---- Chapter 2: The Entrance Exam ----
+  sekke: { // research: 175 cm, lean, blond hair combed back with a black hairband, green eyes; grey shirt, dark grey vest,
+           // white trousers, black high boots, magenta long-sleeved coat
+    name: 'Sekke Bronzazza', height: 1.75, skin: 0xedc9a8, eyes: 0x3f9a4a, browAngle: 0.22, headband: 0x18181c,
+    hair: { style: 'heath', color: 0xe8c860 }, face: { eyeSize: 0.95, eyeShape: 'sharp', mouth: 'smirk', brow: 0.22 },
+    build: { shoulder: 0.96, muscle: 0.9 },
+    outfit: { shirt: 0x8a8d93, jacket: 0x4a4c52, vNeck: true, sleeve: 'long', pants: 0xeeeae2, boots: 0x15151a, bootTop: 0.42, belt: 0xc9a46a,
+      robe: { color: 0xb2357a, length: 0.95, flare: 0.4, thetaStart: Math.PI * 0.2, theta: Math.PI * 1.6 } },
+  },
   // ---- Chapter 3: First Mission (Sosshi) ----
   magna: { // research: lean, light-grey hair on top, black at the sides, blue shades, navy leather jacket over white shirt
     name: 'Magna Swing', height: 1.74, skin: 0xe6b893, eyes: 0x6a4a2a, browAngle: 0.32,

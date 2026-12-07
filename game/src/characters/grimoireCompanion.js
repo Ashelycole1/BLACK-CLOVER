@@ -14,12 +14,17 @@ export class GrimoireCompanion {
     loadProp('grimoire').then((m) => {
       if (!m) return;
       m.rotation.x = -Math.PI / 2 + 0.35; // stand the book up, tilted toward the camera
-      m.scale.setScalar(1.25);
+      m.scale.setScalar(1.6);
       this.root.add(m); this.root.visible = true;
     });
   }
 
-  follow(root) { this.target = root; if (root) this.root.position.copy(root.position); }
+  /** Follow a character root; snaps into place only when the target changes (safe to call every frame). */
+  follow(root) {
+    if (root === this.target) return;
+    this.target = root;
+    if (root) this.root.position.set(root.position.x, root.position.y + 1.55, root.position.z);
+  }
 
   /** Skill used: quick spin + a small grimoire circle. */
   pulse() {
@@ -32,8 +37,7 @@ export class GrimoireCompanion {
     const r = this.target;
     if (!r || !this.root.children.length) return;
     this.t += dt;
-    const yaw = r.rotation.y, side = 0.62, back = -0.35;
-    // left-back of the shoulder in the character's frame (facing +Z)
+    const yaw = r.rotation.y, side = 0.75, back = 0.3; // front-left of the shoulder: visible from the chase camera
     _want.set(r.position.x + Math.cos(yaw) * side + Math.sin(yaw) * back, r.position.y + 1.55 + Math.sin(this.t * 2.2) * 0.07,
       r.position.z - Math.sin(yaw) * side + Math.cos(yaw) * back);
     this.root.position.lerp(_want, damp(6, dt));

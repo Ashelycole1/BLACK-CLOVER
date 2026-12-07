@@ -26,7 +26,7 @@ function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, out);
+    if (e.isDirectory()) { if (e.name !== 'forma') walk(p, out); } // forma/ = hand-placed props, not random dressing
     else if (/\.(glb|gltf)$/i.test(e.name)) out.push(p);
   }
   return out;

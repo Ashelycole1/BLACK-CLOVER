@@ -80,7 +80,7 @@ Acceptance: phone controls the player with < 100 ms perceived latency on the sam
 - [x] Ch 1 story scenes (intro, boss, outro, defeat) + title screen with fan-game disclaimer + star rating
 - [x] Character Codex page (`codex.html`): orbit each character, preview animations
 - [x] Front end: opening (clover draw + grimoire open), main menu, chapter select, character select (3D pedestal), pause, settings
-      (graphics, difficulty, volumes, sensitivity, invert, shake, damage numbers, FPS). Rebind screen still to do.
+      (graphics, difficulty, volumes, sensitivity, invert, shake, damage numbers, FPS) and a Controls rebind screen.
 - [x] Audio: synthesized SFX (16-voice cap) + procedural soundtrack (menu / battle / boss themes) + volume settings
 - [x] Adaptive quality ('Auto': render scale 0.85 -> 0.75 -> 0.65 when the 2 s average frame > 40 ms)
 - [x] CC0 asset pipeline + first pack imported (Kenney Fantasy Town Kit: 27 props, landmarks), docs/ASSETS.md
@@ -88,7 +88,8 @@ Acceptance: meets every row in `docs/PERFORMANCE.md`; a fresh playthrough takes 
 
 ---
 ## Phase 7: Package (optional)
-- [ ] `npm run build` output served by `vite preview`
+- [x] Web release: `.github/workflows/deploy-pages.yml` builds, tests and deploys to GitHub Pages (enable Pages > Source: GitHub Actions)
+- [x] `npm run build` output served by `vite preview`
 - [ ] Tauri (preferred, lighter than Electron on 8 GB RAM) or Electron wrapper for a desktop `.exe`
 - [ ] Release notes and screenshots in README
 

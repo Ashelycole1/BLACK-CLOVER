@@ -3,6 +3,7 @@
 // Native <button>s: mouse, keyboard (Tab / arrows / Enter) and screen readers work out of the box.
 import { settings } from '../../core/settings.js';
 import { CHAPTERS, ROSTER } from '../../data/menu.js';
+import { REBINDABLE, loadBindings, saveBinding, resetBindings, keyLabel } from '../../data/bindings.js';
 
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -182,7 +183,37 @@ export class Menu {
         seg('Frame counter', 'showFps', [[false, 'Off'], [true, 'On']]),
       );
       body.append(f);
-      this.list(body, [{ label: 'Done', action: back }]);
+      this.list(body, [{ label: 'Controls', hint: 'Change keys and buttons', action: () => this.controls(() => this.settings(back)) }, { label: 'Done', action: back }]);
+    });
+  }
+
+  /** Rebind screen: click an action, then press a key or mouse button. */
+  controls(back) {
+    this.set('controls', (body) => {
+      body.append(h('h2', 'page-title', 'Controls'), h('p', 'page-lede', 'Choose an action, then press the new key or mouse button. Esc cancels.'));
+      const b = loadBindings();
+      const list = h('div', 'rebind-list');
+      for (const [action, label] of REBINDABLE) {
+        const row = h('button', 'rebind');
+        row.append(h('span', 'rebind-name', label), h('span', 'rebind-key', keyLabel(b[action]?.[0])));
+        row.addEventListener('click', () => {
+          row.classList.add('is-listening'); row.lastChild.textContent = 'Press a key…';
+          const done = (code) => {
+            window.removeEventListener('keydown', onKey, true); window.removeEventListener('mousedown', onMouse, true);
+            if (code && saveBinding(action, code)) this.hooks.onBindings?.();
+            this.controls(back);
+          };
+          const onKey = (e) => { e.preventDefault(); e.stopPropagation(); done(e.code === 'Escape' ? null : e.code); };
+          const onMouse = (e) => { if (e.target.closest('.rebind') === row && e.button === 0) return; e.preventDefault(); done(`Mouse${e.button}`); };
+          setTimeout(() => { window.addEventListener('keydown', onKey, true); window.addEventListener('mousedown', onMouse, true); }, 0);
+        });
+        list.append(row);
+      }
+      body.append(list);
+      this.list(body, [
+        { label: 'Reset to defaults', action: () => { resetBindings(); this.hooks.onBindings?.(); this.controls(back); } },
+        { label: 'Done', action: back },
+      ]);
     });
   }
 

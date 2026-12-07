@@ -95,7 +95,8 @@ Acceptance: meets every row in `docs/PERFORMANCE.md`; a fresh playthrough takes 
 
 ---
 ## Backlog (only after Phase 6)
-Chapters 2-5 (Exam, Sosshi vs Heath Graice, Dungeon vs Mars, Royal Capital vs Rades), Demon-Dweller Sword,
+[x] Chapter 3 (Sosshi vs Heath Graice, allies Magna + Noelle), [x] data-driven chapters/arenas, [x] world map travel.
+Chapters 2, 4, 5 (Exam, Dungeon vs Mars, Royal Capital vs Rades), Demon-Dweller Sword,
 Arena mode + Star Awards ranking, playable Noelle/Magna/Luck, Ki Sense perfect dodge, Union Magic finishers, simple save of settings,
 gamepad polish, co-op over the remote server.
 

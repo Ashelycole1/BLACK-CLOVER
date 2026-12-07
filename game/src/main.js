@@ -308,4 +308,4 @@ const loop = new Loop({
 loop.start();
 
 // dev-only handle for debugging in the browser console (stripped from production builds)
-if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder, menu, music, engine, settings };
+if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder, menu, music, engine, settings, grimoire, fx, villagers, bossIntro };

@@ -89,3 +89,17 @@ describe('stamina', () => {
     expect(st.exhausted).toBe(false);
   });
 });
+
+import { saveBinding, resetBindings, keyLabel } from '../src/data/bindings.js';
+describe('rebinding', () => {
+  const mem = () => { const m = {}; return { getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = v; }, removeItem: (k) => { delete m[k]; } }; };
+  it('saves a new primary key and refuses Ctrl', () => {
+    const s = mem();
+    expect(saveBinding('dodge', 'KeyX', s)).toBe(true);
+    expect(loadBindings(s).dodge[0]).toBe('KeyX');
+    expect(saveBinding('dodge', 'ControlLeft', s)).toBe(false);
+    resetBindings(s);
+    expect(loadBindings(s).dodge[0]).toBe('AltLeft');
+  });
+  it('labels keys for humans', () => { expect(keyLabel('KeyQ')).toBe('Q'); expect(keyLabel('Mouse2')).toBe('Right click'); });
+});

@@ -11,6 +11,21 @@ export class ResultScreen {
     this.onRetry = onRetry;
   }
 
+  /** Arena results: score, wave reached, personal best. */
+  showArena({ score, wave, best, isBest }) {
+    this.card.replaceChildren();
+    const h = document.createElement('h1'); h.textContent = isBest ? 'New best!' : 'Arena over';
+    const sub = document.createElement('p'); sub.className = 'subtitle'; sub.textContent = `You reached wave ${wave}`;
+    const s = document.createElement('p'); s.className = 'stars'; s.textContent = score.toLocaleString();
+    const m = document.createElement('p'); m.textContent = `Best: ${best.score.toLocaleString()} points, wave ${best.wave}`;
+    const b = document.createElement('button'); b.className = 'play'; b.textContent = 'Try again';
+    b.addEventListener('click', (e) => { e.stopPropagation(); this.onRetry(); });
+    this.card.append(h, sub, s, m, b);
+    this.el.hidden = false;
+    document.exitPointerLock?.();
+    this.onShow?.(false);
+  }
+
   show({ win, stars = 0, time = 0, damageTaken = 0, best = 0 }) {
     this.card.replaceChildren();
     const h = document.createElement('h1'); h.textContent = win ? 'Victory!' : 'Defeated';

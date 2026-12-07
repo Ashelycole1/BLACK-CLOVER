@@ -70,6 +70,7 @@ export class Player {
     this.prevYaw = this.yaw;
     for (let i = 0; i < 4; i++) if (this.cooldowns[i] > 0) this.cooldowns[i] = Math.max(0, this.cooldowns[i] - dt);
     if (this.rootedT > 0) this.rootedT = Math.max(0, this.rootedT - dt);
+    if (this.slowT > 0) this.slowT = Math.max(0, this.slowT - dt);
     if (this.flashT > 0) this.flashT = Math.max(0, this.flashT - dt);
     const wasBlack = this.gauge.blackAsta;
     this.gauge.update(dt);
@@ -146,7 +147,7 @@ export class Player {
     const mv = this.d.move, bs = this.blackScale();
     if (this.rootedT > 0) { this.ctrl.steer(dt, 0, 0, 0); this.sprinting = false; return; }
     this.sprinting = this.input.down('sprint') && this.wish.mag > 0.1 && this.stamina.canSprint();
-    const speed = (this.sprinting ? mv.sprintSpeed : mv.walkSpeed) * bs.move;
+    const speed = (this.sprinting ? mv.sprintSpeed : mv.walkSpeed) * bs.move * (this.slowT > 0 ? 0.55 : 1);
     this.ctrl.steer(dt, this.wish.x, this.wish.z, speed);
     if (this.lockTarget?.alive && this.wish.mag > 0.1 && !this.sprinting) {
       this.faceToward(this.lockTarget.pos.x - this.pos.x, this.lockTarget.pos.z - this.pos.z, dt); // strafe while locked
@@ -171,6 +172,7 @@ export class Player {
       this.fsm.set('hurt');
     }
     if (h.root) this.rootedT = h.root;
+    if (h.slow) this.slowT = h.slow; // Heath's frost field
     return dmg;
   }
 

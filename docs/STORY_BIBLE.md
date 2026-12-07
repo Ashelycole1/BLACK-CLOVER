@@ -94,7 +94,7 @@ The slice ships Ch 1. Later chapters follow canon order; each is one arena plus 
 |----|--------------|----------|---------|------|
 | 1 *The Boy's Vow* | Arc 1 | Hage church and ruined tower outskirts | move, sword, dodge, Anti Magic slash | Revchi Salik (chains) |
 | 2 *The Entrance Exam* | Arc 1 | Exam grounds near the capital | lock-on, Bull Thrust, sword swap | none (captain trials, score = stars) |
-| 3 *First Mission* | Arc 1 | Sosshi village | spell-cutting, protecting villagers | Heath Graice (ice) |
+| 3 *First Mission* | Arc 1 | Sosshi village at night (built) | squad play with allies Magna and Noelle, frost fields | Heath Graice (ice, built) |
 | 4 *The Dungeon* | Arc 2 | Border dungeon | Demon-Dweller Sword slash wave | Mars |
 | 5 *Royal Capital* | Arc 3 | Royal Capital streets | crowds, corpse waves | Rades Spirito |
 

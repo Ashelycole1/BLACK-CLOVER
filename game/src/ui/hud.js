@@ -59,6 +59,12 @@ export class Hud {
     if (text !== undefined) bar.txt.textContent = text;
   }
 
+  /** Arena score readout (top right). */
+  showScore(score, wave) {
+    if (!this.score) { this.score = div('hud-score', this.root); }
+    this.score.textContent = `Wave ${wave}   ${score.toLocaleString()} pts`;
+  }
+
   showBanner(text, seconds = 2.2) { this.banner.textContent = text; this.banner.hidden = false; this.bannerT = seconds; }
   showTip(text, seconds = 7) { this.tip.textContent = text; this.tip.hidden = false; this.tipT = seconds; }
   setBoss(enemy) { this.bossEnemy = enemy; this.boss.hidden = !enemy; if (enemy) this.bossName.textContent = enemy.d.name; }

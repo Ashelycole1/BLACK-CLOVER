@@ -18,7 +18,17 @@ export const ENEMIES = {
     lash: { telegraph: 0.7, length: 9, width: 1.2, damage: 14, recover: 0.8, knock: 7 },
     bind: { telegraph: 0.9, radius: 2.2, damage: 6, root: 1.2, recover: 0.6 },
     volley: { count: 5, spread: 0.5, speed: 9, damage: 9, projRadius: 0.3, life: 3, color: 0x9aa3ad, telegraph: 0.5 },
-    phase2At: 0.5, pillarArmor: 0.6, pillarCount: 3, // takes 60% damage while any pillar stands pillarInterval: 3.2, stagger: 0.25, knockResist: 0.7,
+    phase2At: 0.5, pillarArmor: 0.6, pillarCount: 3, // takes 60% damage while any pillar stands
+    style: 'chain', title: 'Chain Magic, former Purple Orca', shieldName: 'CHAIN SHIELD', phaseLine: 'Revchi: "Chains, rise!"', pillarInterval: 3.2, stagger: 0.25, knockResist: 0.7,
+  },
+  heath: { // Chapter 3 boss: Heath Graice, Ice Magic, Eye of the Midnight Sun (canon). Same boss engine, ice style.
+    looks: 'heath', hp: 1100, speed: 3.4, radius: 0.5, kind: 'boss', name: 'Heath Graice', attr: 'ice',
+    shield: 140,
+    lash: { telegraph: 0.75, length: 11, width: 1.6, damage: 16, recover: 0.8, knock: 6 }, // ice lance: spikes erupt along a line
+    bind: { telegraph: 1.0, radius: 3.0, damage: 6, slow: 2.5, recover: 0.6 }, // frost field: slows instead of rooting
+    volley: { count: 7, spread: 0.7, speed: 11, damage: 9, projRadius: 0.3, life: 3, color: 0xa8e2ff, telegraph: 0.5 },
+    phase2At: 0.5, pillarArmor: 0.55, pillarCount: 4, pillarInterval: 2.8, stagger: 0.25, knockResist: 0.75,
+    style: 'ice', title: 'Ice Magic, Eye of the Midnight Sun', shieldName: 'ICE ARMOUR', phaseLine: 'Heath: "Freeze, insects."',
   },
 };
 

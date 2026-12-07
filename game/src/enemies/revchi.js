@@ -91,10 +91,12 @@ class ChainPillar {
     this.boss = boss; this.ctx = boss.ctx;
     this.pos = { x, y: 0, z }; this.radius = 0.6; this.team = 'enemy'; this.alive = true; this.lastAttackId = 0;
     this.hp = 30; this.t = -delay;
-    this.mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 3, 6), new THREE.MeshLambertMaterial({ color: 0x8c96a6, emissive: 0x222833 }));
+    const ice = boss.d.style === 'ice';
+    this.mesh = new THREE.Mesh(ice ? new THREE.ConeGeometry(0.7, 3.4, 5) : new THREE.CylinderGeometry(0.35, 0.5, 3, 6),
+      ice ? new THREE.MeshLambertMaterial({ color: 0xbfe6ff, emissive: 0x3a7fae, emissiveIntensity: 0.6, transparent: true, opacity: 0.9 }) : new THREE.MeshLambertMaterial({ color: 0x8c96a6, emissive: 0x222833 }));
     this.mesh.position.set(x, 1.5, z);
     this.ctx.scene.add(this.mesh);
-    loadProp('chain_pillar').then((m) => { // Forma-built chained stone pillar replaces the placeholder cylinder
+    if (!ice) loadProp('chain_pillar').then((m) => { // Forma-built chained stone pillar replaces the placeholder cylinder
       if (!m || !this.alive) return;
       this.model = m; m.position.set(x, 0, z); this.ctx.scene.add(m); this.mesh.visible = false;
     });
@@ -161,7 +163,10 @@ const BOSS = {
       if (!this.struck && t >= L.telegraph) {
         this.struck = true;
         const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
-        this.ctx.fx?.chainWhip(this.pos.x, this.pos.z, this.yaw, L.length, 0.55);
+        if (this.d.style === 'ice') { // ice lance: crystals erupt along the line
+          for (let i = 1; i <= 10; i++) { const d = (i / 10) * L.length; this.ctx.fx?.spark(this.pos.x + fx * d, 0.6, this.pos.z + fz * d, 0xbfe9ff, 1.6); }
+          this.ctx.fx?.dust(this.pos.x + fx * L.length * 0.5, this.pos.z + fz * L.length * 0.5, 6, 1.2);
+        } else this.ctx.fx?.chainWhip(this.pos.x, this.pos.z, this.yaw, L.length, 0.55);
         for (let i = 1; i <= 12; i++) this.ctx.vfx.burst(this.pos.x + fx * i * L.length / 12, 1.0, this.pos.z + fz * i * L.length / 12, 2, 0xb8c2cc, 1.5, 0.3, 0.25, 2, 0.3);
         const pl = this.player, px = pl.pos.x - this.pos.x, pz = pl.pos.z - this.pos.z;
         const along = px * fx + pz * fz, side = Math.abs(px * fz - pz * fx);
@@ -187,7 +192,7 @@ const BOSS = {
       const B = this.d.bind, p = this.player.pos;
       this.bx = p.x; this.bz = p.z; this.struck = false;
       this.ctx.vfx.telegraph(this.bx, this.bz, B.radius, B.telegraph, this);
-      this.ctx.fx?.magicCircle(this.bx, 0, this.bz, B.radius, '#9fc0d8', B.telegraph + 0.4);
+      this.ctx.fx?.magicCircle(this.bx, 0, this.bz, B.radius, this.d.style === 'ice' ? '#bfe9ff' : '#9fc0d8', B.telegraph + 0.4);
       this.anim.action = 'cast';
     },
     update(dt) {
@@ -204,7 +209,7 @@ const BOSS = {
         const p = this.player.pos;
         if (Math.hypot(p.x - this.bx, p.z - this.bz) <= B.radius) {
           this.attackId = newAttackId();
-          this.ctx.combat.sphere(p, 0.1, { attackId: this.attackId, team: 'enemy', damage: B.damage, knock: 0.01, root: B.root });
+          this.ctx.combat.sphere(p, 0.1, { attackId: this.attackId, team: 'enemy', damage: B.damage, knock: 0.01, root: B.root, slow: B.slow });
         }
         emit(EVENTS.ENEMY_ATTACK, this, 'bind');
       }

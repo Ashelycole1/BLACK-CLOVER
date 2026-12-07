@@ -70,6 +70,8 @@ export class Villagers {
       const crouch = a.action === 'cower' ? -0.42 * v.h.scale : 0; // drop the hips so crouched feet stay on the ground
       v.h.root.position.set(v.pos.x, this.mood === 'cheer' ? Math.max(0, Math.sin(this.time * 7 + v.phase)) * 0.25 : crouch, v.pos.z);
       v.h.root.rotation.y = v.yaw;
+      // LOD: the outline pass doubles a character's cost; skip it when far from Asta (camera follows him)
+      if (v.h.outline) { const pp = this.player.pos; v.h.outline.visible = Math.hypot(pp.x - v.pos.x, pp.z - v.pos.z) < 14; }
     }
   }
 

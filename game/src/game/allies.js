@@ -23,7 +23,7 @@ export class Allies {
   }
 
   nearestEnemy(a) {
-    let best = null, bd = 18;
+    let best = null, bd = 26; // whole-arena reach: allies support Asta wherever the fight is
     for (const e of this.ctx.director.enemies) {
       if (!e.alive || e.fsm.is('spawn')) continue;
       const d = Math.hypot(e.pos.x - a.pos.x, e.pos.z - a.pos.z);

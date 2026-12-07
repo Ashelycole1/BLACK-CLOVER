@@ -145,3 +145,21 @@ body.codex { margin: 0; display: grid; grid-template-columns: 1fr 340px; height:
 @keyframes name-in { to { transform: none; opacity: 1; } }
 @keyframes fade-in { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .boss-card.is-in .boss-band, .boss-card.is-in .boss-name, .boss-card.is-in .boss-title { animation-duration: 1ms; animation-delay: 0s; } }
+
+/* ---- world map (parchment) ---- */
+.world-map { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; background: rgba(20, 24, 38, 0.82); }
+.world-map[hidden] { display: none; }
+.wm-card { width: min(760px, 94vw); padding: 18px 20px; border-radius: 10px; background: #3b1218; box-shadow: inset 0 0 0 1px #c9a24a, 0 30px 60px rgba(0,0,0,.6); text-align: center; color: #e9dfc6; }
+.wm-title { margin: 0 0 10px; font: 700 26px 'Palatino Linotype', Georgia, serif; }
+.wm-svg { width: 100%; height: auto; border-radius: 6px; display: block; }
+.wm-region { font: italic 15px 'Palatino Linotype', Georgia, serif; fill: #6b5532; }
+.wm-compass text { font: 12px Georgia, serif; fill: #6b5532; }
+.wm-place circle { fill: #b8a476; stroke: #6b5532; stroke-width: 2; }
+.wm-place text { font: 600 13px 'Palatino Linotype', Georgia, serif; fill: #8d7a55; }
+.wm-place.is-open circle { fill: #3b1218; stroke: #c9a24a; }
+.wm-place.is-open text { fill: #3b1218; }
+.wm-place.is-here circle { fill: #c9a24a; stroke: #3b1218; stroke-width: 3; }
+.wm-route { fill: none; stroke: #8b1d24; stroke-width: 4; stroke-linecap: round; }
+.wm-token circle { fill: #141826; stroke: #c9a24a; stroke-width: 2; }
+.wm-token text { fill: #c9a24a; font: 16px Georgia, serif; }
+.wm-caption { margin: 10px 0; font: italic 16px 'Palatino Linotype', Georgia, serif; color: #c9a24a; }

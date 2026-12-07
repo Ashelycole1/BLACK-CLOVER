@@ -2,34 +2,62 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#3b1218" />
+    <!-- zoom stays allowed (accessibility); the pad itself uses touch-action:none so pinches never reach the page while playing -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141826" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Clover Arena remote</title>
     <link rel="stylesheet" href="controller.css" />
   </head>
-  <body>
-    <div class="rotate">Turn your phone sideways to play.</div>
+  <body class="offline">
     <header class="bar">
-      <span class="status" data-state="off">Not connected</span>
-      <button class="chip" id="gyro" aria-pressed="false">Tilt to look: off</button>
-      <button class="chip" id="hand" aria-pressed="false">Left-handed</button>
+      <p class="status" data-state="off" role="status" aria-live="polite">Not connected</p>
+      <button class="chip" id="opts-open" aria-haspopup="dialog" aria-controls="opts">Options</button>
     </header>
-    <form class="pair" id="pair">
-      <label>Pairing code <input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required /></label>
+
+    <form class="pair" id="pair" novalidate>
+      <h1>Clover Arena remote</h1>
+      <label for="code">Pairing code</label>
+      <input id="code" name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" aria-describedby="code-help code-err" required />
+      <p id="code-help" class="help">The 4 digits shown on the game screen, under the QR code.</p>
+      <p id="code-err" class="err" aria-live="assertive"></p>
       <button type="submit">Connect</button>
     </form>
-    <main class="pad">
-      <div class="stick-zone" id="stick" aria-label="Move"><div class="stick-base"><div class="stick-knob"></div></div></div>
-      <div class="buttons">
-        <button data-btn="cast1" class="b skill">1</button><button data-btn="cast2" class="b skill">2</button>
-        <button data-btn="cast3" class="b skill">3</button><button data-btn="cast4" class="b skill">4</button>
-        <button data-btn="lockOn" class="b small">Lock</button><button data-btn="transform" class="b small">Black</button>
-        <button data-btn="slash" class="b slash">Slash</button>
-        <button data-btn="attack" class="b big">Attack</button>
-        <button data-btn="dodge" class="b mid">Dodge</button><button data-btn="jump" class="b mid">Jump</button>
-        <button data-btn="pause" class="b small">Pause</button>
+
+    <main class="pad" aria-label="Controller">
+      <div class="stick-zone" id="stick" role="application" aria-label="Movement stick. Touch anywhere on this side and drag.">
+        <div class="stick-base" aria-hidden="true"><div class="stick-knob"></div></div>
+        <p class="stick-hint" aria-hidden="true">Drag here to move</p>
+      </div>
+      <div class="buttons" id="buttons">
+        <button data-btn="lockOn" class="b small" style="grid-area: lock">Lock</button>
+        <button data-btn="transform" class="b small" style="grid-area: black">Black Asta</button>
+        <button data-btn="pause" class="b small" style="grid-area: pause">Pause</button>
+        <button data-btn="cast1" class="b skill" style="grid-area: s1" aria-label="Skill 1, Bull Thrust"><span class="k">1</span><span class="n">Thrust</span></button>
+        <button data-btn="cast2" class="b skill" style="grid-area: s2" aria-label="Skill 2, Black Slash"><span class="k">2</span><span class="n">Wave</span></button>
+        <button data-btn="cast3" class="b skill" style="grid-area: s3" aria-label="Skill 3, Black Hurricane"><span class="k">3</span><span class="n">Hurricane</span></button>
+        <button data-btn="cast4" class="b skill" style="grid-area: s4" aria-label="Skill 4, Black Meteorite"><span class="k">4</span><span class="n">Meteor</span></button>
+        <button data-btn="slash" class="b slash" style="grid-area: slash" aria-label="Anti Magic slash">Slash</button>
+        <button data-btn="attack" class="b big" style="grid-area: atk">Attack</button>
+        <button data-btn="dodge" class="b mid" style="grid-area: dodge">Dodge</button>
+        <button data-btn="jump" class="b mid" style="grid-area: jump">Jump</button>
       </div>
     </main>
+
+    <div class="opts" id="opts" role="dialog" aria-modal="true" aria-labelledby="opts-title" hidden>
+      <div class="opts-sheet">
+        <h2 id="opts-title">Options</h2>
+        <button class="row" id="fs" aria-pressed="false" hidden>Full screen<span class="val">Off</span></button>
+        <button class="row" id="gyro" aria-pressed="false">Tilt to look<span class="val">Off</span></button>
+        <button class="row" id="hand" aria-pressed="false">Left-handed layout<span class="val">Off</span></button>
+        <button class="row" id="vib" aria-pressed="true" hidden>Vibration<span class="val">On</span></button>
+        <button class="row" id="size" aria-pressed="false">Bigger buttons<span class="val">Off</span></button>
+        <button class="row" id="repair">Change pairing code</button>
+        <button class="done" id="opts-close">Done</button>
+      </div>
+    </div>
     <script type="module" src="controller.js"></script>
   </body>
 </html>

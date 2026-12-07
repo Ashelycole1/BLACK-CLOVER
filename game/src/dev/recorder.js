@@ -25,10 +25,11 @@ export class Recorder {
     const stream = this.canvas.captureStream(30);
     const audio = this.sfx?.streamTrack?.();
     if (audio) stream.addTrack(audio);
-    const type = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
+    // VP8 first: VP9 software encoding starves the game on a 2-core laptop CPU
+    const type = ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp8', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
     this.chunks = [];
     this.label = label;
-    this.rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6_000_000 });
+    this.rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 4_000_000 });
     this.rec.ondataavailable = (e) => { if (e.data.size) this.chunks.push(e.data); };
     this.rec.onstop = () => this.save(new Blob(this.chunks, { type: 'video/webm' }), `${this.label}-${stamp()}.webm`);
     this.rec.start(1000);

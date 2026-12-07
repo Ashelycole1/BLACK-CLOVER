@@ -56,10 +56,14 @@ const CHAPTER_ID = CHAPTER_DEFS[params.get('chapter')] ? params.get('chapter') :
 const CH = CHAPTER_DEFS[CHAPTER_ID];
 const LAYOUT = ARENAS[CH.arena];
 const PLAYER_SPAWN = LAYOUT.spawn;
+window.cloverLoad?.(15, 'Lighting the lanterns…');
 const engine = new Engine(document.getElementById('app'));
+engine.canvas.setAttribute('role', 'img');
+engine.canvas.setAttribute('aria-label', 'Clover Arena game view. Use the keyboard or mouse; the menus are readable by screen readers.');
 const scene = engine.scene;
 const SUN = new Vector3(-0.5, 0.3, 0.8).normalize(); // low dusk sun in the south-west
 setupLighting(scene, engine.quality, LAYOUT.theme?.light || 'dusk', SUN);
+window.cloverLoad?.(35, `Building ${CH.arena === 'sosshi' ? 'Sosshi' : 'Hage'}…`);
 const { world, mats: arenaMats, sky, chimneys } = buildArena(scene, SUN, LAYOUT);
 const ambience = new Ambience(scene, { mats: arenaMats, sky, chimneys, windmill: LAYOUT.windmill, weather: LAYOUT.theme?.weather }); // wind, fireflies, smoke, birds, windmill
 { let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, LAYOUT.landmarks || []); } // CC0 packs, if imported (docs/ASSETS.md)
@@ -77,6 +81,7 @@ const director = new Director();
 const cam = new ThirdPersonCamera(engine.camera, world);
 
 // ---- Asta ----
+window.cloverLoad?.(55, 'Waking Asta…');
 const astaModel = await createCharacter('asta', LOOKS.asta); // VRoid model if public/models/asta.vrm exists
 scene.add(astaModel.root);
 const player = new Player(ASTA, { world, combat, projectiles, vfx, cam, fx }, astaModel, new Animator(astaModel), animParams());
@@ -237,8 +242,9 @@ on(EVENTS.WAVE, (i) => {
 });
 
 hud.root.hidden = true;
+window.cloverLoad?.(80, 'Summoning the villagers…');
 spawner.prewarm(); // build enemy templates now, not mid-fight
-requestAnimationFrame(() => engine.renderer.compile(scene, engine.camera)); // pre-compile shaders while the menu shows
+requestAnimationFrame(() => { engine.renderer.compile(scene, engine.camera); window.cloverLoad?.(100); }); // pre-compile shaders, then reveal
 if (DEMO) startChapter();
 else {
   music.play('menu');

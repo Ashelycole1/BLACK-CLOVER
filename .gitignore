@@ -12,3 +12,4 @@ coverage/
 game/public/models/*.vrm
 .impeccable/
 recordings/*.png
+__pycache__/

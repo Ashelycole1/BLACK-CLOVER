@@ -35,6 +35,7 @@ import { Dialogue } from './ui/dialogue.js';
 import { Menu } from './ui/menu/menu.js';
 import './ui/menu/menu.css';
 import { MenuCamera } from './game/menuCamera.js';
+import { BossIntro } from './game/bossIntro.js';
 import { Music } from './audio/music.js';
 import { settings, DIFFICULTY } from './core/settings.js';
 import { ResultScreen } from './ui/resultScreen.js';
@@ -180,7 +181,17 @@ document.addEventListener('pointerlockchange', () => {
   if (locked && state === 'paused') setPlaying();
   else if (!locked && state === 'playing' && results.el.hidden) pauseGame();
 });
-on(EVENTS.WAVE, (i) => { villagers.setMood('danger'); if (i === -1) music.play('boss'); });
+const bossIntro = new BossIntro(engine.camera, fx);
+on(EVENTS.WAVE, (i) => {
+  villagers.setMood('danger');
+  if (i !== -1) return;
+  music.play('boss');
+  const boss = director.enemies.find((e) => e.d.kind === 'boss');
+  if (!boss || DEMO) return; // the demo autopilot keeps playing straight through
+  state = 'cutscene'; hud.root.hidden = true;
+  sfx.chain();
+  bossIntro.play(boss, 'Chain Magic, former Purple Orca').then(() => { if (state === 'cutscene') { state = 'playing'; hud.root.hidden = false; } });
+});
 
 hud.root.hidden = true;
 if (DEMO) startChapter();
@@ -233,6 +244,11 @@ const loop = new Loop({
     const s = input.update();
     if (s.pressed('debug')) debug.toggle();
     if (state === 'playing' && NO_LOCK && s.pressed('pause')) { pauseGame(); return; }
+    if (state === 'cutscene') { // boss rises out of the ground during the intro; nothing else moves
+      for (const e of director.enemies) if (e.fsm.is('spawn')) e.update(dt);
+      if (s.pressed('attack') || s.pressed('jump')) bossIntro.skip();
+      return;
+    }
     if (state === 'menu' || state === 'results') villagers.update(dt);
     if (state !== 'playing') return;
     villagers.update(dt);
@@ -259,6 +275,10 @@ const loop = new Loop({
     if (state === 'menu') {
       showcase(frameDt);
       menuCam.update(frameDt);
+    } else if (state === 'cutscene') {
+      player.render(1, frameDt);
+      spawner.render(1, frameDt);
+      bossIntro.render(frameDt);
     } else {
       const live = state === 'playing';
       const a = live ? alpha : 1;
@@ -268,7 +288,7 @@ const loop = new Loop({
       cam.render(r.x, r.y, r.z, frameDt, a);
     }
     villagers.render(state === 'paused' ? 0 : frameDt);
-    fx.update(state === 'playing' ? frameDt : 0);
+    fx.update(state === 'playing' || state === 'cutscene' ? frameDt : 0);
     engine.render();
     engine.sample(frameDt);
     recorder.afterRender();

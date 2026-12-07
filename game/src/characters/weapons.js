@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { paint, toonGradient } from './skinning.js';
+import { loadProp } from './propModels.js';
+
+const FORMA = { demonSlayer: 'demon_slayer' }; // weapons with a Forma-built model (tools/forma/)
 
 function extrude(points, depth) {
   const s = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
@@ -50,5 +53,7 @@ export function buildWeapon(id) {
   const geo = BUILDERS[id]();
   const mesh = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonGradient() }));
   mesh.castShadow = true;
+  // swap in the Forma model when it has loaded (same origin + orientation: grip at 0, blade along +Y)
+  if (FORMA[id]) loadProp(FORMA[id]).then((m) => { if (m) { mesh.material.visible = false; mesh.add(m); } });
   return mesh;
 }

@@ -41,12 +41,11 @@
 /* menu entries: page lines with a gold rule; selection = gilded edge */
 .menu-list { display: flex; flex-direction: column; margin-top: 8px; border-top: 1px solid rgba(201, 162, 74, 0.28); }
 .menu-item { all: unset; box-sizing: border-box; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-  padding: 11px 6px 11px 14px; border-bottom: 1px solid rgba(201, 162, 74, 0.18); cursor: pointer; position: relative;
-  transition: padding-left 160ms ease, background-color 160ms ease; }
-.menu-item::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--gold); transform: scaleY(0); transition: transform 160ms ease; }
-.menu-item:hover, .menu-item:focus-visible { padding-left: 20px; background: rgba(201, 162, 74, 0.08); }
-.menu-item:hover::before, .menu-item:focus-visible::before { transform: scaleY(1); }
-.menu-item:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  min-height: 44px; padding: 11px 10px 11px 14px; border: 1px solid transparent; border-bottom-color: rgba(201, 162, 74, 0.18); border-radius: 4px; cursor: pointer;
+  transition: background-color 180ms cubic-bezier(.2, .8, .2, 1), border-color 180ms cubic-bezier(.2, .8, .2, 1); }
+/* selected/hovered: the whole line is gilded (full hairline + warm tint), never a one-sided bar */
+.menu-item:hover, .menu-item:focus-visible { background: rgba(201, 162, 74, 0.12); border-color: rgba(201, 162, 74, 0.7); }
+.menu-item:focus-visible { outline: 2px solid var(--vellum); outline-offset: 2px; }
 .menu-item-name { font: 600 20px/1.2 var(--serif); color: var(--vellum); }
 .menu-item-hint { font-size: 13px; color: var(--vellum-dim); text-align: right; }
 .menu-item:disabled { cursor: default; opacity: 0.45; }
@@ -60,9 +59,12 @@
 .chapter-num { grid-row: span 2; font: 700 26px/1 var(--serif); color: var(--gold); align-self: center; }
 .chapter-name { font: 600 18px/1.25 var(--serif); }
 .chapter-meta { grid-column: 2; font-size: 13px; color: var(--vellum-dim); }
-.chapter-stars { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: var(--gold); letter-spacing: 2px; }
+.chapter-stars { grid-column: 3; grid-row: 1 / span 2; align-self: center; display: flex; gap: 3px; }
+.star { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.star.is-on { fill: var(--gold); }
 .chapter.is-locked .chapter-btn { cursor: default; }
-.chapter.is-locked .chapter-num, .chapter.is-locked .chapter-name { color: var(--vellum-dim); opacity: 0.6; }
+.chapter.is-locked .chapter-num, .chapter.is-locked .chapter-name { color: #9c8a78; } /* tinted from the oxblood panel, legible (>=4.5:1) */
+.chapter.is-locked .chapter-meta { color: #a8957f; }
 
 /* characters */
 .char-squad { margin: 0 0 10px; font: italic 16px var(--serif); color: var(--gold); }
@@ -130,9 +132,13 @@
 @media (prefers-reduced-motion: reduce) {
   .opening .leaf, .opening .stem { animation-duration: 1ms; animation-delay: 0s; }
   .menu-root.is-open .grimoire { animation: none; }
-  .menu-item, .menu-item::before { transition: none; }
+  .menu-item { transition: none; }
 }
 @media (max-width: 760px) {
   .grimoire { top: auto; bottom: 12px; translate: none; max-height: 70vh; }
   .menu-side { display: none; }
 }
+
+/* browser surfaces carry the grimoire too */
+::selection { background: rgba(201, 162, 74, 0.45); color: #141826; }
+html { caret-color: #c9a24a; scrollbar-color: #8d7233 #2a0c11; }

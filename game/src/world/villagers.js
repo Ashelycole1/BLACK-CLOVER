@@ -20,7 +20,12 @@ CASTS.hage = [
 CASTS.sosshi = [ // Sosshi's villagers, terrorised by Heath's men
   ['villagerMan', -13, 8, 2.5, 'wander'], ['villagerWoman', 12, 7, 2.5, 'wander'], ['orphanGirl', -6, 13, 2, 'circle'], ['villagerMan', 8, -12, 2, 'wander'],
 ];
+CASTS.exam = [ // the captains and fellow examinees watching the duel round from the ring's edge
+  ['yami', -9, 15.5, 0, 'watch'], ['yuno', 9, 15.5, 0, 'watch'], ['noelle', 11.5, 14, 0, 'watch'],
+  ['villagerMan', -12, 13.5, 0, 'still'], ['villagerWoman', -6.5, 16.5, 0, 'still'],
+];
 const SHELTERS = {
+  exam: [[-9, 15.5], [9, 15.5], [11.5, 14], [-12, 13.5], [-6.5, 16.5]], // examinees stay put in the stands
   hage: [[-2.5, -11.2], [1.6, -11.4], [-4, -11.6], [3, -11], [-1, -12], [0.5, -11.9], [-3, -12.3]],
   sosshi: [[-2, -15.5], [2, -15.5], [-3.5, -16.2], [3.2, -16]],
 };

@@ -12,6 +12,7 @@ import { buildArena } from './world/arena.js';
 import { setupLighting } from './world/lighting.js';
 import { dressArena } from './world/assetDresser.js';
 import { Villagers } from './world/villagers.js';
+import { GrimoireCompanion } from './characters/grimoireCompanion.js';
 import { PLAYER_SPAWN, HAGE_LAYOUT } from './data/arenas/hage.js';
 import { SPAWNS } from './data/waves/ch1.js';
 import { ASTA } from './data/characters/asta.js';
@@ -77,6 +78,10 @@ const ctx = { scene, world, combat, projectiles, vfx, fx, director, player };
 const spawner = new Spawner(ctx, SPAWNS);
 const lockOn = new LockOn(cam, player, director);
 const villagers = new Villagers(scene, world, player); // Sister Lily, Yuno, orphans, farmers
+const grimoire = new GrimoireCompanion(scene, fx); // Asta's five-leaf grimoire floats beside him
+grimoire.follow(astaModel.root);
+on(EVENTS.PLAYER_SKILL, () => grimoire.pulse());
+on(EVENTS.BLACK_ASTA, (onOff) => { if (onOff) grimoire.pulse(); });
 
 // ---- UI + audio ----
 const hud = new Hud(ASTA.name, player.skills, ['1', '2', '3', '4']);
@@ -288,6 +293,9 @@ const loop = new Loop({
       cam.render(r.x, r.y, r.z, frameDt, a);
     }
     villagers.render(state === 'paused' ? 0 : frameDt);
+    grimoire.follow(state === 'menu' ? (showModels.get(shown)?.h.root || astaModel.root) : astaModel.root);
+    grimoire.root.visible = !!grimoire.root.children.length && (state !== 'menu' || shown === 'asta');
+    grimoire.update(state === 'paused' ? 0 : frameDt);
     fx.update(state === 'playing' || state === 'cutscene' ? frameDt : 0);
     engine.render();
     engine.sample(frameDt);

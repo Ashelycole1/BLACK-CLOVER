@@ -6,8 +6,9 @@ import { Animator, animParams } from '../characters/animator.js';
 import { LOOKS } from '../data/characters/looks.js';
 import { damp, lerpAngle } from '../util/math.js';
 
-// [look, home x, home z, wander radius, behaviour]
-const CAST = [
+// [look, home x, home z, wander radius, behaviour] per arena
+const CASTS = {};
+CASTS.hage = [
   ['lily', -1.5, -10.6, 1.5, 'still'], // Sister Lily at the church door
   ['yuno', -4.6, -17.4, 0, 'watch'], // Yuno by the bell tower, watching Asta
   ['orphanBoy', 7, 6, 2.6, 'circle'], // kids playing tag around the well
@@ -16,12 +17,19 @@ const CAST = [
   ['villagerWoman', -11, 3.5, 3, 'wander'],
   ['villagerMan', -9, 18, 3, 'wander'],
 ];
-const SHELTER = [[-2.5, -11.2], [1.6, -11.4], [-4, -11.6], [3, -11], [-1, -12], [0.5, -11.9], [-3, -12.3]];
+CASTS.sosshi = [ // Sosshi's villagers, terrorised by Heath's men
+  ['villagerMan', -13, 8, 2.5, 'wander'], ['villagerWoman', 12, 7, 2.5, 'wander'], ['orphanGirl', -6, 13, 2, 'circle'], ['villagerMan', 8, -12, 2, 'wander'],
+];
+const SHELTERS = {
+  hage: [[-2.5, -11.2], [1.6, -11.4], [-4, -11.6], [3, -11], [-1, -12], [0.5, -11.9], [-3, -12.3]],
+  sosshi: [[-2, -15.5], [2, -15.5], [-3.5, -16.2], [3.2, -16]],
+};
 
 export class Villagers {
-  constructor(scene, world, player) {
+  constructor(scene, world, player, arena = 'hage') {
     this.world = world; this.player = player; this.mood = 'peace'; this.time = 0;
-    this.list = CAST.map(([look, x, z, r, kind], i) => {
+    const SHELTER = SHELTERS[arena] || SHELTERS.hage;
+    this.list = (CASTS[arena] || []).map(([look, x, z, r, kind], i) => {
       const h = spawnHumanoid(LOOKS[look], look);
       scene.add(h.root);
       const p = animParams();

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hush_rake"
+clip = &"attack_rake"
+duration = 1.55
+hit_start = 0.76
+hit_end = 0.92
+damage = 12.0
+knockback = 4.0
+reach = Vector3(0, 1, 1.35)
+radius = 1.15
+stamina_cost = 0.0
+resonance_gain = 0.0
+cancel_from = 1.5
+lunge_speed = 5.5
+lunge_start = 0.68
+lunge_end = 0.86

@@ -187,6 +187,8 @@ def bake_control(path, occluder, R=1024):
     up = lambda a, b: np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((R, R), Image.BICUBIC).filter(ImageFilter.GaussianBlur(b))).astype(float) / 255
     out = np.stack([path_, cob, up(ao, 2.5), up(sun, 1.6)], -1)
     Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGBA").save(path, optimize=True)
+    # ground height for the water shader: -2..1 m mapped to 0..1
+    Image.fromarray((np.clip((HY + 2) / 3, 0, 1) * 255).astype(np.uint8)).save(path.replace("ground_control", "shore_map"), optimize=True)
     print("[bake]", path)
 
 

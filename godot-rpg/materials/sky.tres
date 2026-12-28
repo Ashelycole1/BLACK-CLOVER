@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="1_oyeps"]
+[ext_resource type="Texture2D" path="res://assets/shared/textures/noise_rgb.png" id="2_h6ael"]
+
+[resource]
+shader = ExtResource("1_oyeps")
+shader_parameter/noise = ExtResource("2_h6ael")
+shader_parameter/clear = null
+shader_parameter/top = null
+shader_parameter/mid = null
+shader_parameter/low = null
+shader_parameter/mist_top = null
+shader_parameter/mist_low = null
+shader_parameter/sun_dir = null

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "There you are, Maren. Listen. No, don't answer. Listen."
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+speaker = "Maren Tove"
+text = "...I don't hear anything."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "Aye. No gulls, no water, no chimes. The great bell went dumb at first light, and the colour went out of the valley after it."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "Three pins hold her true. Somebody drew them in the night. One lies at the end of the jetty, one behind the tower, and one out by my slag yard. I heard each of them fall."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+speaker = "Maren Tove"
+text = "And the ones who drew them?"
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "Hushlings. Reed-folk with nothing under the mask. They've gathered at the standing stones across the bridge. They can't abide a clean note, so give them several."
+
+[resource]
+script = ExtResource("1")
+id = &"bram_start"
+lines = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

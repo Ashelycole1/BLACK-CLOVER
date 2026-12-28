@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://characters/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/combat/hush_rake.tres" id="3"]
+[ext_resource type="Resource" path="res://data/combat/hush_slam.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+kind = &"hushling"
+display_name = "Hushling"
+health = 62.0
+walk_speed = 1.0
+run_speed = 3.7
+sight = 10.5
+leash = 15.0
+attacks = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])

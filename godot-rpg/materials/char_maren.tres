@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon_character.gdshader" id="1_stxga"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/shared/textures/detail_array.png" id="2_5b2kf"]
+[ext_resource type="Texture2D" path="res://assets/characters/textures/maren_face.png" id="3_47xil"]
+[ext_resource type="Texture2D" path="res://assets/shared/textures/noise_rgb.png" id="4_k2cuu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_stxga")
+shader_parameter/detail = ExtResource("2_5b2kf")
+shader_parameter/face = ExtResource("3_47xil")
+shader_parameter/noise = ExtResource("4_k2cuu")
+shader_parameter/shade_tint = null
+shader_parameter/sky_tint = null
+shader_parameter/rim_color = null
+shader_parameter/rim_strength = null
+shader_parameter/hush_resist = 0.22
+shader_parameter/glow_energy = null

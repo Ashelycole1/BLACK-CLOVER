@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="1_6tan1"]
+[ext_resource type="Texture2D" path="res://assets/shared/textures/noise_rgb.png" id="2_7nphg"]
+[ext_resource type="Texture2D" path="res://assets/environment/tarnhollow/shore_map.png" id="3_3ylq7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6tan1")
+shader_parameter/noise = ExtResource("2_7nphg")
+shader_parameter/shore_map = ExtResource("3_3ylq7")
+shader_parameter/half_size = null
+shader_parameter/deep = null
+shader_parameter/shallow = null
+shader_parameter/sky_reflect = null
+shader_parameter/daylight = null

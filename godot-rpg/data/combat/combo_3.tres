@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"combo_3"
+clip = &"attack3"
+duration = 0.98
+hit_start = 0.47
+hit_end = 0.6
+damage = 30.0
+knockback = 6.0
+heavy = true
+reach = Vector3(0, .6, 1.45)
+radius = 1.55
+stamina_cost = 15.0
+resonance_gain = 18.0
+cancel_from = 0.74
+lunge_speed = 5.0
+lunge_start = 0.2
+lunge_end = 0.46

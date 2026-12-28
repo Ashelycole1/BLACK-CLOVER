@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon_env.gdshader" id="1_n7lef"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/shared/textures/detail_array.png" id="2_nwgr0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n7lef")
+shader_parameter/detail = ExtResource("2_nwgr0")
+shader_parameter/shade_tint = null
+shader_parameter/sky_tint = null
+shader_parameter/glow_energy = null

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "Good, all three. Now the stones, over the bridge. When a Hushling rears up tall, don't stand where the light gathers."
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "Hit true and your hammer will start to hum. Let it hum. Then knock it, and see what they make of that."
+
+[resource]
+script = ExtResource("1")
+id = &"bram_hushlings"
+lines = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1")])

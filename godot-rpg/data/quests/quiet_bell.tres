@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://core/quest/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s_accept"]
+script = ExtResource("2")
+id = &"accept"
+kind = 0
+target = &"bram"
+count = 1
+description = "Hear what Bram has to say"
+
+[sub_resource type="Resource" id="s_pins"]
+script = ExtResource("2")
+id = &"pins"
+kind = 1
+target = &"bell_pin"
+count = 3
+description = "Find the bell pins"
+
+[sub_resource type="Resource" id="s_hushlings"]
+script = ExtResource("2")
+id = &"hushlings"
+kind = 2
+target = &"hushling"
+count = 3
+description = "Drive the Hushlings from the standing stones"
+
+[sub_resource type="Resource" id="s_ring"]
+script = ExtResource("2")
+id = &"ring"
+kind = 3
+target = &"great_bell"
+count = 1
+description = "Strike the great bell in the tower"
+
+[sub_resource type="Resource" id="s_return"]
+script = ExtResource("2")
+id = &"return"
+kind = 0
+target = &"bram"
+count = 1
+description = "Return to Bram"
+
+[resource]
+script = ExtResource("1")
+id = &"quiet_bell"
+title = "The Quiet Bell"
+summary = "The great bell of Tarnhollow has lost its voice, and a grey hush has settled over the lake."
+steps = Array[ExtResource("2")]([SubResource("s_accept"), SubResource("s_pins"), SubResource("s_hushlings"), SubResource("s_ring"), SubResource("s_return")])

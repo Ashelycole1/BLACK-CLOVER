@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "Hah! Did you see it? Straight across the water, like someone drawing back a curtain."
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+speaker = "Maren Tove"
+text = "The far shore rang back."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "It did. And that wasn't an echo. There's a bell over there that's been quiet since before I had a beard."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+speaker = "Bram Oster"
+text = "You'll want a proper night's sleep and a better pair of boots. The road east is open, founder."
+
+[resource]
+script = ExtResource("1")
+id = &"bram_return"
+lines = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

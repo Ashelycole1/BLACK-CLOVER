@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/buildings/house_small.glb" id="1_mwohn"]
+[ext_resource type="Shape3D" path="res://world/kit/shapes/house_small.res" id="2_1ji3s"]
+
+[node name="HouseSmall" type="StaticBody3D" unique_id=1553105033]
+
+[node name="Mesh" parent="." unique_id=750954638 instance=ExtResource("1_mwohn")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1872414551]
+shape = ExtResource("2_1ji3s")

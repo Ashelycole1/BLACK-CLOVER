@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/buildings/bell_tower.glb" id="1_m7g88"]
+[ext_resource type="Script" path="res://world/props/great_bell.gd" id="2_x045q"]
+[ext_resource type="PackedScene" path="res://assets/environment/buildings/great_bell.glb" id="3_84uaw"]
+[ext_resource type="Script" path="res://world/props/interactable.gd" id="4_4qr3t"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_345t2"]
+points = PackedVector3Array(6.1, -0.35, 0, 4.15, 0.46, 0, 5.8014445, -0.35, 1.8850037, 3.9468846, 0.46, 1.2824205, 4.9350038, -0.35, 3.58549, 3.3574207, 0.46, 2.439309, 3.58549, -0.35, 4.9350038, 2.439309, 0.46, 3.3574207, 1.8850037, -0.35, 5.8014445, 1.2824205, 0.46, 3.9468846, 3.7351726e-16, -0.35, 6.1, 2.5411423e-16, 0.46, 4.15, -1.8850037, -0.35, 5.8014445, -1.2824205, 0.46, 3.9468846, -3.58549, -0.35, 4.9350038, -2.439309, 0.46, 3.3574207, -4.9350038, -0.35, 3.58549, -3.3574207, 0.46, 2.439309, -5.8014445, -0.35, 1.8850037, -3.9468846, 0.46, 1.2824205, -6.1, -0.35, 7.470345e-16, -4.15, 0.46, 5.0822845e-16, -5.8014445, -0.35, -1.8850037, -3.9468846, 0.46, -1.2824205, -4.9350038, -0.35, -3.58549, -3.3574207, 0.46, -2.439309, -3.58549, -0.35, -4.9350038, -2.439309, 0.46, -3.3574207, -1.8850037, -0.35, -5.8014445, -1.2824205, 0.46, -3.9468846, -1.1205519e-15, -0.35, -6.1, -7.623427e-16, 0.46, -4.15, 1.8850037, -0.35, -5.8014445, 1.2824205, 0.46, -3.9468846, 3.58549, -0.35, -4.9350038, 2.439309, 0.46, -3.3574207, 4.9350038, -0.35, -3.58549, 3.3574207, 0.46, -2.439309, 5.8014445, -0.35, -1.8850037, 3.9468846, 0.46, -1.2824205)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qmmcf"]
+size = Vector3(0.7, 5, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsrgk"]
+size = Vector3(0.7, 5, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_38mrl"]
+size = Vector3(0.7, 5, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_505dr"]
+size = Vector3(0.7, 5, 0.7)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_allg8"]
+radius = 2.2
+
+[node name="BellTower" type="StaticBody3D" unique_id=479161448]
+
+[node name="Mesh" parent="." unique_id=499031038 instance=ExtResource("1_m7g88")]
+
+[node name="Plinth" type="CollisionShape3D" parent="." unique_id=205344106]
+shape = SubResource("ConvexPolygonShape3D_345t2")
+
+[node name="Leg1" type="CollisionShape3D" parent="." unique_id=1101029092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.5, -2.7)
+shape = SubResource("BoxShape3D_qmmcf")
+
+[node name="Leg2" type="CollisionShape3D" parent="." unique_id=1398550825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.5, -2.7)
+shape = SubResource("BoxShape3D_lsrgk")
+
+[node name="Leg3" type="CollisionShape3D" parent="." unique_id=1129346392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.5, 2.7)
+shape = SubResource("BoxShape3D_38mrl")
+
+[node name="Leg4" type="CollisionShape3D" parent="." unique_id=1909840524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.5, 2.7)
+shape = SubResource("BoxShape3D_505dr")
+
+[node name="GreatBell" type="Node3D" parent="." unique_id=1063604041]
+script = ExtResource("2_x045q")
+
+[node name="Pivot" type="Node3D" parent="GreatBell" unique_id=916414450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 0)
+
+[node name="Bell" parent="GreatBell/Pivot" unique_id=1935536632 instance=ExtResource("3_84uaw")]
+
+[node name="Interactable" type="Area3D" parent="GreatBell" unique_id=679505605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_4qr3t")
+prompt = "Ring the great bell"
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="GreatBell/Interactable" unique_id=194626797]
+shape = SubResource("SphereShape3D_allg8")

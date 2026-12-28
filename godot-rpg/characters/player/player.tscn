@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/player/player.gd" id="1_w53g3"]
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="2_e0pgg"]
+[ext_resource type="Resource" path="res://data/combat/combo_1.tres" id="3_sbttr"]
+[ext_resource type="Resource" path="res://data/combat/combo_2.tres" id="4_6pj1p"]
+[ext_resource type="Resource" path="res://data/combat/combo_3.tres" id="5_3a7m8"]
+[ext_resource type="Resource" path="res://data/combat/skill_toll.tres" id="6_y3et5"]
+[ext_resource type="Resource" path="res://data/combat/dodge.tres" id="7_0mbv2"]
+[ext_resource type="PackedScene" path="res://characters/player/maren_model.tscn" id="8_8v65i"]
+[ext_resource type="Script" path="res://core/combat/melee_attack.gd" id="9_jepfe"]
+[ext_resource type="Script" path="res://core/combat/health.gd" id="10_iopkm"]
+[ext_resource type="Script" path="res://core/combat/gauge.gd" id="11_pagxt"]
+[ext_resource type="Script" path="res://core/state_machine.gd" id="12_2qgir"]
+[ext_resource type="Script" path="res://characters/player/states/move_state.gd" id="13_o3aog"]
+[ext_resource type="Script" path="res://characters/player/states/air_state.gd" id="14_5rrwf"]
+[ext_resource type="Script" path="res://characters/player/states/dodge_state.gd" id="15_gro5v"]
+[ext_resource type="Script" path="res://characters/player/states/attack_state.gd" id="16_dwr0q"]
+[ext_resource type="Script" path="res://characters/player/states/skill_state.gd" id="17_cosaq"]
+[ext_resource type="Script" path="res://characters/player/states/hit_state.gd" id="18_bakn2"]
+[ext_resource type="Script" path="res://characters/player/states/dead_state.gd" id="19_2xk8k"]
+[ext_resource type="Script" path="res://characters/player/states/busy_state.gd" id="20_qi0sd"]
+[ext_resource type="Script" path="res://core/combat/hurtbox.gd" id="21_jysfx"]
+[ext_resource type="Script" path="res://characters/player/interactor.gd" id="22_8tbpq"]
+[ext_resource type="Script" path="res://characters/player/lock_on.gd" id="23_i1mdy"]
+[ext_resource type="Material" path="res://materials/trail.tres" id="24_4hjhg"]
+[ext_resource type="Script" path="res://characters/player/swing_trail.gd" id="25_xvmlt"]
+[ext_resource type="Script" path="res://core/world/blob_shadow.gd" id="26_6d2wq"]
+[ext_resource type="Material" path="res://materials/blob_shadow.tres" id="27_kr20l"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bdpt7"]
+radius = 0.32
+height = 1.62
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_di0ei"]
+radius = 0.36
+height = 1.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_apqh1"]
+radius = 1.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f0ap2"]
+material = ExtResource("27_kr20l")
+size = Vector2(1, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=2083203875]
+collision_layer = 2
+collision_mask = 37
+floor_max_angle = 0.87266463
+floor_snap_length = 0.35
+script = ExtResource("1_w53g3")
+combo = Array[ExtResource("2_e0pgg")]([ExtResource("3_sbttr"), ExtResource("4_6pj1p"), ExtResource("5_3a7m8")])
+skill = ExtResource("6_y3et5")
+dodge = ExtResource("7_0mbv2")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=951811174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
+shape = SubResource("CapsuleShape3D_bdpt7")
+
+[node name="Model" parent="." unique_id=698044960 instance=ExtResource("8_8v65i")]
+
+[node name="Melee" type="Node3D" parent="Model" unique_id=62735541]
+script = ExtResource("9_jepfe")
+
+[node name="Health" type="Node" parent="." unique_id=1475499212]
+script = ExtResource("10_iopkm")
+
+[node name="Stamina" type="Node" parent="." unique_id=769424146]
+script = ExtResource("11_pagxt")
+regen_per_second = 34.0
+
+[node name="Resonance" type="Node" parent="." unique_id=907320768]
+script = ExtResource("11_pagxt")
+start_full = false
+
+[node name="StateMachine" type="Node" parent="." unique_id=643229156 node_paths=PackedStringArray("initial")]
+script = ExtResource("12_2qgir")
+initial = NodePath("Move")
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=95997341]
+script = ExtResource("13_o3aog")
+
+[node name="Air" type="Node" parent="StateMachine" unique_id=949582891]
+script = ExtResource("14_5rrwf")
+
+[node name="Dodge" type="Node" parent="StateMachine" unique_id=2120206127]
+script = ExtResource("15_gro5v")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1200784273]
+script = ExtResource("16_dwr0q")
+
+[node name="Skill" type="Node" parent="StateMachine" unique_id=155733983]
+script = ExtResource("17_cosaq")
+
+[node name="Hit" type="Node" parent="StateMachine" unique_id=525380631]
+script = ExtResource("18_bakn2")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=1486770027]
+script = ExtResource("19_2xk8k")
+
+[node name="Busy" type="Node" parent="StateMachine" unique_id=1663367026]
+script = ExtResource("20_qi0sd")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=496836602 node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("21_jysfx")
+team = 0
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=1613133185]
+shape = SubResource("CapsuleShape3D_di0ei")
+
+[node name="Interactor" type="Area3D" parent="." unique_id=1494826321]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("22_8tbpq")
+
+[node name="Shape" type="CollisionShape3D" parent="Interactor" unique_id=589219217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_apqh1")
+
+[node name="LockOn" type="Node" parent="." unique_id=1646289110]
+script = ExtResource("23_i1mdy")
+
+[node name="SwingTrail" type="MeshInstance3D" parent="." unique_id=1926563096 node_paths=PackedStringArray("weapon")]
+material_override = ExtResource("24_4hjhg")
+cast_shadow = 0
+script = ExtResource("25_xvmlt")
+weapon = NodePath("../Model/RightHand/Hammer")
+
+[node name="Shadow" type="RayCast3D" parent="." unique_id=621976643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, -8, 0)
+script = ExtResource("26_6d2wq")
+size = 1.25
+
+[node name="Quad" type="MeshInstance3D" parent="Shadow" unique_id=971342225]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_f0ap2")

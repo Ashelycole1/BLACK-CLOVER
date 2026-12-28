@@ -91,12 +91,12 @@ def height(x, z):
     ca, sa = math.cos(math.radians(-BRIDGE[2])), math.sin(math.radians(-BRIDGE[2]))
     for sgn in (-1, 1):
         ex, ez = BRIDGE[0] + sgn * ca * 5.3, BRIDGE[1] + sgn * sa * 5.3
-        k = 1 - sm((np.hypot(x - ex, z - ez) - 1.5) / 2.2)
+        k = 1 - sm((np.hypot(x - ex, z - ez) - 2.0) / 4.2)
         h = h * (1 - k) + 1.66 * k
     return h
 
 
-def terrain_part(n=88):
+def terrain_part(n=104):
     """Grid mesh; vertex colour carries grass tint variation, control map does the rest."""
     t = np.linspace(-1, 1, n + 1)
     g = np.sign(t) * (np.abs(t) ** 1.12) * HALF
@@ -115,7 +115,7 @@ def terrain_part(n=88):
     UV = np.stack([(X.ravel() + HALF) / (2 * HALF), 1 - (Z.ravel() + HALF) / (2 * HALF)], 1)
     e = .05
     N = norm(np.stack([-(height(X + e, Z) - height(X - e, Z)).ravel() / (2 * e), (height(X, Z + e) - height(X, Z - e)).ravel() / (2 * e), np.ones(X.size)], 1))
-    c1, c2, c3 = P.GRASS, P.hx("A9B35C"), P.hx("6E9152")
+    c1, c2, c3 = P.GRASS, P.hx("AEB46E"), P.hx("6F8F61")
     v = _vn(X, Z, 11, 7).ravel() + .5
     w = _vn(X, Z, 4, 8).ravel() + .5
     p = Part(V, F, UV, c1, 0, N=N)

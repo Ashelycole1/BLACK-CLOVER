@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme.tres" id="1_bor1v"]
+[ext_resource type="Script" path="res://ui/title_screen.gd" id="2_qer0c"]
+
+[sub_resource type="Gradient" id="Gradient_dk6f0"]
+colors = PackedColorArray(0.08627451, 0.15686275, 0.17254902, 0.86, 0.08627451, 0.15686275, 0.17254902, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1ku3"]
+gradient = SubResource("Gradient_dk6f0")
+width = 128
+height = 4
+
+[node name="TitleScreen" type="Control" unique_id=430079571]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_bor1v")
+script = ExtResource("2_qer0c")
+
+[node name="Colour" type="ColorRect" parent="." unique_id=1054652148]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.16, 0.26, 0.28, 1)
+
+[node name="Shade" type="TextureRect" parent="." unique_id=953691190]
+layout_mode = 0
+anchor_right = 0.62
+anchor_bottom = 1.0
+texture = SubResource("GradientTexture2D_l1ku3")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="." unique_id=652910921]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 150.0
+offset_right = 800.0
+offset_bottom = 250.0
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 74
+text = "The Quiet Bell"
+
+[node name="Tagline" type="Label" parent="." unique_id=1761255332]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 246.0
+offset_right = 800.0
+offset_bottom = 282.0
+theme_override_font_sizes/font_size = 24
+text = "A tale of Tarnhollow"
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1257605802]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 340.0
+offset_right = 380.0
+offset_bottom = 640.0
+theme_override_constants/separation = 12
+
+[node name="Continue" type="Button" parent="Menu" unique_id=415945885]
+custom_minimum_size = Vector2(230, 46)
+layout_mode = 2
+text = "Continue"
+alignment = 0
+
+[node name="New" type="Button" parent="Menu" unique_id=1860596951]
+custom_minimum_size = Vector2(230, 46)
+layout_mode = 2
+text = "New journey"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Menu" unique_id=1801723891]
+custom_minimum_size = Vector2(230, 46)
+layout_mode = 2
+text = "Quit"
+alignment = 0
+
+[node name="Note" type="Label" parent="Menu" unique_id=1084459125]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3

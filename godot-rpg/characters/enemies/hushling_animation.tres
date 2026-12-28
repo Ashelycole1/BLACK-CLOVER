@@ -1,0 +1,75 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_o4pwf"]
+xfade_time = 0.09
+allow_transition_to_self = true
+input_0/name = "move"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "attack_rake"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "attack_slam"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "hit"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "death"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yfn3p"]
+animation = &"attack_rake"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gwb3q"]
+animation = &"attack_slam"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1oihj"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dhybd"]
+animation = &"hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3c5dm"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dj1sa"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ost8p"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_2lml1"]
+min_space = 0.0
+max_space = 3.7
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_3c5dm")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_dj1sa")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"walk"
+blend_point_2/node = SubResource("AnimationNodeAnimation_ost8p")
+blend_point_2/pos = 3.7
+blend_point_2/name = &"run"
+
+[resource]
+nodes/move/node = SubResource("AnimationNodeBlendSpace1D_2lml1")
+nodes/move/position = Vector2(0, 0)
+nodes/action/node = SubResource("AnimationNodeTransition_o4pwf")
+nodes/action/position = Vector2(420, 0)
+nodes/attack_rake/node = SubResource("AnimationNodeAnimation_yfn3p")
+nodes/attack_rake/position = Vector2(0, 160)
+nodes/attack_slam/node = SubResource("AnimationNodeAnimation_gwb3q")
+nodes/attack_slam/position = Vector2(0, 290)
+nodes/hit/node = SubResource("AnimationNodeAnimation_dhybd")
+nodes/hit/position = Vector2(0, 420)
+nodes/death/node = SubResource("AnimationNodeAnimation_1oihj")
+nodes/death/position = Vector2(0, 550)
+node_connections = [&"output", 0, &"action", &"action", 0, &"move", &"action", 1, &"attack_rake", &"action", 2, &"attack_slam", &"action", 3, &"hit", &"action", 4, &"death"]

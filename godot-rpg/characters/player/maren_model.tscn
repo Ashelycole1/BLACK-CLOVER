@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/shared/character_model.gd" id="1_o40mf"]
+[ext_resource type="PackedScene" path="res://assets/characters/maren.glb" id="2_l6rs0"]
+[ext_resource type="AnimationNodeBlendTree" path="res://characters/player/maren_animation.tres" id="3_p7pn8"]
+[ext_resource type="PackedScene" path="res://assets/characters/bell_hammer.glb" id="4_3e1fh"]
+
+[node name="MarenModel" type="Node3D" unique_id=698044960 node_paths=PackedStringArray("tree", "meshes")]
+script = ExtResource("1_o40mf")
+tree = NodePath("AnimationTree")
+meshes = [NodePath("Body/Maren/Skeleton3D/maren_body"), NodePath("RightHand/Hammer/bell_hammer")]
+
+[node name="Body" parent="." unique_id=1999305073 instance=ExtResource("2_l6rs0")]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=83664202]
+active = false
+root_node = NodePath("../Body")
+tree_root = ExtResource("3_p7pn8")
+anim_player = NodePath("../Body/AnimationPlayer")
+parameters/move/blend_position = 0.0
+parameters/move/observer = null
+parameters/action/current_state = ""
+parameters/action/transition_request = ""
+parameters/action/current_index = -1
+parameters/action/observer = null
+
+[node name="RightHand" type="BoneAttachment3D" parent="." unique_id=1940006852]
+bone_name = "RightHandSocket"
+bone_idx = 28
+use_external_skeleton = true
+external_skeleton = NodePath("../Body/Maren/Skeleton3D")
+
+[node name="Hammer" parent="RightHand" unique_id=1194565866 instance=ExtResource("4_3e1fh")]

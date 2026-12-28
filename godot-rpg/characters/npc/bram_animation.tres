@@ -1,0 +1,42 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_rvkk6"]
+xfade_time = 0.09
+allow_transition_to_self = true
+input_0/name = "move"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "talk"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hso66"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xb6ve"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_m54sv"]
+min_space = 0.0
+max_space = 1.4
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_hso66")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_xb6ve")
+blend_point_1/pos = 1.4
+blend_point_1/name = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jpea3"]
+animation = &"talk"
+
+[resource]
+nodes/move/node = SubResource("AnimationNodeBlendSpace1D_m54sv")
+nodes/move/position = Vector2(0, 0)
+nodes/action/node = SubResource("AnimationNodeTransition_rvkk6")
+nodes/action/position = Vector2(420, 0)
+nodes/talk/node = SubResource("AnimationNodeAnimation_jpea3")
+nodes/talk/position = Vector2(0, 160)
+node_connections = [&"output", 0, &"action", &"action", 0, &"move", &"action", 1, &"talk"]

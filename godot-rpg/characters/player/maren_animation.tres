@@ -1,0 +1,138 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_60ly7"]
+xfade_time = 0.09
+allow_transition_to_self = true
+input_0/name = "move"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "jump"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "fall"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "land"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "dodge"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+input_5/name = "attack1"
+input_5/auto_advance = false
+input_5/break_loop_at_end = false
+input_5/reset = true
+input_6/name = "attack2"
+input_6/auto_advance = false
+input_6/break_loop_at_end = false
+input_6/reset = true
+input_7/name = "attack3"
+input_7/auto_advance = false
+input_7/break_loop_at_end = false
+input_7/reset = true
+input_8/name = "skill"
+input_8/auto_advance = false
+input_8/break_loop_at_end = false
+input_8/reset = true
+input_9/name = "hit"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
+input_10/name = "death"
+input_10/auto_advance = false
+input_10/break_loop_at_end = false
+input_10/reset = true
+input_11/name = "pickup"
+input_11/auto_advance = false
+input_11/break_loop_at_end = false
+input_11/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_igjb3"]
+animation = &"attack1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjiy0"]
+animation = &"attack2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q6554"]
+animation = &"attack3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tryhf"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ekbg7"]
+animation = &"dodge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pdgfm"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ouvgr"]
+animation = &"hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8g7a0"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4e7p5"]
+animation = &"land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vqb8j"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p5gfq"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_so1lw"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lmiwr"]
+min_space = 0.0
+max_space = 5.0
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_vqb8j")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_p5gfq")
+blend_point_1/pos = 1.7
+blend_point_1/name = &"walk"
+blend_point_2/node = SubResource("AnimationNodeAnimation_so1lw")
+blend_point_2/pos = 5.0
+blend_point_2/name = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fa3kh"]
+animation = &"pickup"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6x6j2"]
+animation = &"skill"
+
+[resource]
+nodes/move/node = SubResource("AnimationNodeBlendSpace1D_lmiwr")
+nodes/move/position = Vector2(0, 0)
+nodes/action/node = SubResource("AnimationNodeTransition_60ly7")
+nodes/action/position = Vector2(420, 0)
+nodes/jump/node = SubResource("AnimationNodeAnimation_8g7a0")
+nodes/jump/position = Vector2(0, 160)
+nodes/fall/node = SubResource("AnimationNodeAnimation_pdgfm")
+nodes/fall/position = Vector2(0, 290)
+nodes/land/node = SubResource("AnimationNodeAnimation_4e7p5")
+nodes/land/position = Vector2(0, 420)
+nodes/dodge/node = SubResource("AnimationNodeAnimation_ekbg7")
+nodes/dodge/position = Vector2(0, 550)
+nodes/attack1/node = SubResource("AnimationNodeAnimation_igjb3")
+nodes/attack1/position = Vector2(0, 680)
+nodes/attack2/node = SubResource("AnimationNodeAnimation_fjiy0")
+nodes/attack2/position = Vector2(0, 810)
+nodes/attack3/node = SubResource("AnimationNodeAnimation_q6554")
+nodes/attack3/position = Vector2(0, 940)
+nodes/skill/node = SubResource("AnimationNodeAnimation_6x6j2")
+nodes/skill/position = Vector2(0, 1070)
+nodes/hit/node = SubResource("AnimationNodeAnimation_ouvgr")
+nodes/hit/position = Vector2(0, 1200)
+nodes/death/node = SubResource("AnimationNodeAnimation_tryhf")
+nodes/death/position = Vector2(0, 1330)
+nodes/pickup/node = SubResource("AnimationNodeAnimation_fa3kh")
+nodes/pickup/position = Vector2(0, 1460)
+node_connections = [&"output", 0, &"action", &"action", 0, &"move", &"action", 1, &"jump", &"action", 2, &"fall", &"action", 3, &"land", &"action", 4, &"dodge", &"action", 5, &"attack1", &"action", 6, &"attack2", &"action", 7, &"attack3", &"action", 8, &"skill", &"action", 9, &"hit", &"action", 10, &"death", &"action", 11, &"pickup"]

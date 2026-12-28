@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/loading_veil.gd" id="1_u7wpd"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_vpm76"]
+
+[node name="LoadingVeil" type="CanvasLayer" unique_id=184904255]
+layer = 20
+script = ExtResource("1_u7wpd")
+
+[node name="Cover" type="ColorRect" parent="." unique_id=841338575]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.09, 0.14, 0.16, 1)
+
+[node name="Card" type="VBoxContainer" parent="." unique_id=1071619267]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -190.0
+offset_bottom = -70.0
+mouse_filter = 2
+theme = ExtResource("2_vpm76")
+
+[node name="Place" type="Label" parent="Card" unique_id=85775709]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_outline_color = Color(0.08627451, 0.15686275, 0.17254902, 0.9)
+theme_override_constants/outline_size = 10
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Card" unique_id=485581799]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0.08627451, 0.15686275, 0.17254902, 0.9)
+theme_override_constants/outline_size = 7
+horizontal_alignment = 1

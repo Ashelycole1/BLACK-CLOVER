@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/enemies/enemy.gd" id="1_k5d0r"]
+[ext_resource type="Resource" path="res://data/enemies/hushling.tres" id="2_f6tul"]
+[ext_resource type="PackedScene" path="res://characters/enemies/hushling_model.tscn" id="3_c3h8v"]
+[ext_resource type="Script" path="res://core/combat/melee_attack.gd" id="4_eknkh"]
+[ext_resource type="Script" path="res://core/combat/health.gd" id="5_xcvm2"]
+[ext_resource type="Script" path="res://core/state_machine.gd" id="6_o44ir"]
+[ext_resource type="Script" path="res://characters/enemies/states/idle_state.gd" id="7_m7joj"]
+[ext_resource type="Script" path="res://characters/enemies/states/chase_state.gd" id="8_krcdo"]
+[ext_resource type="Script" path="res://characters/enemies/states/attack_state.gd" id="9_0hxcu"]
+[ext_resource type="Script" path="res://characters/enemies/states/stagger_state.gd" id="10_etrgq"]
+[ext_resource type="Script" path="res://characters/enemies/states/dead_state.gd" id="11_qywx0"]
+[ext_resource type="Script" path="res://core/combat/hurtbox.gd" id="12_fu055"]
+[ext_resource type="Script" path="res://core/world/blob_shadow.gd" id="13_u4nrd"]
+[ext_resource type="Material" path="res://materials/blob_shadow.tres" id="14_gfvaw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k0rm4"]
+radius = 0.42
+height = 1.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t3k4j"]
+radius = 0.55
+height = 2.1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nirq0"]
+material = ExtResource("14_gfvaw")
+size = Vector2(1, 1)
+
+[node name="Hushling" type="CharacterBody3D" unique_id=464815699]
+collision_layer = 4
+collision_mask = 35
+floor_max_angle = 0.87266463
+floor_snap_length = 0.35
+script = ExtResource("1_k5d0r")
+data = ExtResource("2_f6tul")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=640331193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_k0rm4")
+
+[node name="Model" parent="." unique_id=1365670584 instance=ExtResource("3_c3h8v")]
+
+[node name="Melee" type="Node3D" parent="Model" unique_id=203182646]
+script = ExtResource("4_eknkh")
+team = 1
+
+[node name="Health" type="Node" parent="." unique_id=924578848]
+script = ExtResource("5_xcvm2")
+
+[node name="StateMachine" type="Node" parent="." unique_id=445616234 node_paths=PackedStringArray("initial")]
+script = ExtResource("6_o44ir")
+initial = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=906070565]
+script = ExtResource("7_m7joj")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=51681098]
+script = ExtResource("8_krcdo")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1794113640]
+script = ExtResource("9_0hxcu")
+
+[node name="Stagger" type="Node" parent="StateMachine" unique_id=1973065589]
+script = ExtResource("10_etrgq")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=383950342]
+script = ExtResource("11_qywx0")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=321376561 node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("12_fu055")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=441215036]
+shape = SubResource("CapsuleShape3D_t3k4j")
+
+[node name="Shadow" type="RayCast3D" parent="." unique_id=66864190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, -8, 0)
+script = ExtResource("13_u4nrd")
+size = 1.7
+
+[node name="Quad" type="MeshInstance3D" parent="Shadow" unique_id=1100594033]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nirq0")

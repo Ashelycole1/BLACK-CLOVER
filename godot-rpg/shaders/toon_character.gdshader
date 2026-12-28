@@ -11,11 +11,11 @@ uniform vec3 rim_color : source_color = vec3(1.0, 0.86, 0.66);
 uniform float rim_strength = 0.35;
 uniform float hush_resist = 1.0;     // the hero keeps most of her colour
 uniform float glow_energy = 1.6;
-instance uniform float blink = 0.0;
-instance uniform float flash = 0.0;
-instance uniform float dissolve = 0.0;
-instance uniform float charge = 0.0;  // resonance glow on weapon inlays, telegraph glow on enemies
-instance uniform vec4 charge_color : source_color = vec4(1.0, 0.62, 0.18, 1.0);
+instance uniform float blink : instance_index(1) = 0.0;
+instance uniform float flash : instance_index(2) = 0.0;
+instance uniform float dissolve : instance_index(0) = 0.0;
+instance uniform float charge : instance_index(3) = 0.0;  // resonance glow on weapon inlays, telegraph glow on enemies
+instance uniform vec4 charge_color : source_color, instance_index(4) = vec4(1.0, 0.62, 0.18, 1.0);
 varying vec3 wpos;
 varying float sky;
 varying float layer_v;

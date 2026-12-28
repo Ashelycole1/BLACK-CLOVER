@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/ring.tres" id="1_igutp"]
+[ext_resource type="Script" path="res://world/props/resonance_ring.gd" id="2_w2je5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k73h4"]
+material = ExtResource("1_igutp")
+
+[node name="ResonanceRing" type="MeshInstance3D" unique_id=974245559]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_k73h4")
+script = ExtResource("2_w2je5")

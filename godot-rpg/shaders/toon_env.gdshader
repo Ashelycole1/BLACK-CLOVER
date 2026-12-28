@@ -5,7 +5,7 @@ render_mode cull_back, ambient_light_disabled, specular_disabled;
 uniform sampler2DArray detail : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 shade_tint : source_color = vec3(0.50, 0.56, 0.72);
 uniform vec3 sky_tint : source_color = vec3(0.72, 0.80, 0.86);
-uniform float glow_energy = 1.5;
+uniform float glow_energy = 1.05;
 varying vec3 wpos;
 varying float sky;
 

@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/dialogue_box.gd" id="1_bode0"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_rcpb6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iei5c"]
+content_margin_left = 34.0
+content_margin_top = 34.0
+content_margin_right = 34.0
+content_margin_bottom = 34.0
+bg_color = Color(0.9529412, 0.90588236, 0.79607844, 0.97)
+border_width_left = 6
+border_color = Color(0.7529412, 0.5411765, 0.25882354, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 2
+shadow_color = Color(0.08627451, 0.15686275, 0.17254902, 0.45)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smhbu"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12156863, 0.4862745, 0.50980395, 1)
+border_width_left = 4
+border_color = Color(1, 0.69803923, 0.24313726, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 2
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=1225891432]
+layer = 6
+script = ExtResource("1_bode0")
+
+[node name="Panel" type="Control" parent="." unique_id=741338248]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -212.0
+offset_right = 440.0
+offset_bottom = -34.0
+theme = ExtResource("2_rcpb6")
+
+[node name="Paper" type="PanelContainer" parent="Panel" unique_id=698058724]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iei5c")
+
+[node name="Body" type="Label" parent="Panel/Paper" unique_id=260799877]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.08627451, 0.15686275, 0.17254902, 1)
+autowrap_mode = 3
+
+[node name="Name" type="PanelContainer" parent="Panel" unique_id=306815914]
+layout_mode = 0
+offset_left = 26.0
+offset_top = -24.0
+offset_right = 60.0
+offset_bottom = 18.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_smhbu")
+
+[node name="Label" type="Label" parent="Panel/Name" unique_id=221145973]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.9529412, 0.90588236, 0.79607844, 1)
+
+[node name="More" type="Label" parent="Panel" unique_id=1497923760]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -36.0
+offset_right = -34.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.12156863, 0.4862745, 0.50980395, 1)
+text = "Continue"
+horizontal_alignment = 2

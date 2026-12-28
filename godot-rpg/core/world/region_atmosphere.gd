@@ -6,13 +6,13 @@ extends Node
 @export var sun: DirectionalLight3D
 @export var water: MeshInstance3D
 @export_group("Awake")
-@export var sun_color: Color = Color(1.0, 0.86, 0.66)
-@export var sun_energy: float = 1.75
+@export var sun_color: Color = Color(1.0, 0.94, 0.84)
+@export var sun_energy: float = 1.28
 @export var fog_color: Color = Color(0.93, 0.84, 0.70)
 @export var fog_density: float = 0.0042
 @export_group("Hushed")
 @export var hush_sun_color: Color = Color(0.80, 0.87, 0.92)
-@export var hush_sun_energy: float = 0.80
+@export var hush_sun_energy: float = 0.62
 @export var hush_fog_color: Color = Color(0.61, 0.67, 0.69)
 @export var hush_fog_density: float = 0.017
 

@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_7ihmi"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_en2x2"]
+[ext_resource type="Script" path="res://ui/markers.gd" id="3_1v5rv"]
+[ext_resource type="Script" path="res://ui/vitals.gd" id="4_q43x7"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1363328139]
+layer = 5
+script = ExtResource("1_7ihmi")
+
+[node name="Markers" type="Control" parent="." unique_id=1161905806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_en2x2")
+script = ExtResource("3_1v5rv")
+
+[node name="Vitals" type="Control" parent="." unique_id=1195046872]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 430.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme = ExtResource("2_en2x2")
+script = ExtResource("4_q43x7")
+
+[node name="QuestBox" type="PanelContainer" parent="." unique_id=527520733]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -356.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme = ExtResource("2_en2x2")
+
+[node name="Rows" type="VBoxContainer" parent="QuestBox" unique_id=104810829]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="QuestBox/Rows" unique_id=1679415000]
+layout_mode = 2
+theme_type_variation = &"Heading"
+
+[node name="Step" type="Label" parent="QuestBox/Rows" unique_id=235961091]
+custom_minimum_size = Vector2(296, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Prompt" type="PanelContainer" parent="." unique_id=1127338409]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -168.0
+offset_right = 10.0
+offset_bottom = -124.0
+grow_horizontal = 2
+theme = ExtResource("2_en2x2")
+
+[node name="Label" type="Label" parent="Prompt" unique_id=2098314844]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="Toast" type="Label" parent="." unique_id=923026329]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 150.0
+offset_bottom = 190.0
+theme = ExtResource("2_en2x2")
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_outline_color = Color(0.08627451, 0.15686275, 0.17254902, 0.9)
+theme_override_constants/outline_size = 7
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="." unique_id=1815801928]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_bottom = -20.0
+theme = ExtResource("2_en2x2")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.08627451, 0.15686275, 0.17254902, 0.9)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1

@@ -3,7 +3,7 @@ render_mode unshaded, cull_front, shadows_disabled;
 // Inverted hull, kept thin: width is steady on screen up close and fades out with distance.
 uniform float width_px = 1.5;
 uniform vec3 ink : source_color = vec3(0.13, 0.09, 0.12);
-instance uniform float dissolve = 0.0;
+instance uniform float dissolve : instance_index(0) = 0.0;
 
 void vertex() {
 	vec4 clip = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));

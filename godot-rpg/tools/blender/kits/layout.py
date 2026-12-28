@@ -76,7 +76,7 @@ def scatter():
     def put(kind, x, z, s, y=None):
         S[kind].append([round(float(v), 3) for v in (x, y_at(x, z) if y is None else y, z, R.uniform(0, 360), s)])
     tries = 0
-    while len(S["grass_tuft"]) < 1500 and tries < 40000:
+    while len(S["grass_tuft"]) < 2600 and tries < 40000:
         tries += 1
         x, z = R.uniform(-27, 50), R.uniform(-38, 44)
         if T._vn(np.array(x), np.array(z), 5, 21) < -.06 or blocked(x, z):
@@ -90,11 +90,12 @@ def scatter():
         if T._vn(np.array(x), np.array(z), 7, 33) > .12 and not blocked(x, z) and .8 < y_at(x, z) < 4:
             put("flower_tuft", x, z, R.uniform(.9, 1.3))
     tries = 0
+    solid = [i for i in items() if i["kind"] in ("barrel", "crate", "rowboat", "lamp_post", "jetty")]
     while len(S["reeds"]) < 85 and tries < 60000:
         tries += 1
         x, z = R.uniform(-31, 48), R.uniform(-34, 42)
         y = y_at(x, z)
-        if -.75 < y < .18 and not (abs(z - 7) < 2.4 and x < -20) and abs(x - T.BRIDGE[0]) + abs(z - T.BRIDGE[1]) > 4.5:
+        if -.75 < y < .18 and not (abs(z - 7) < 2.4 and x < -20) and abs(x - T.BRIDGE[0]) + abs(z - T.BRIDGE[1]) > 4.5 and all(math.hypot(x - i["x"], z - i["z"]) > 2.4 for i in solid):
             put("reeds", x, z, R.uniform(.75, 1.15), max(y, -.5))
     for kind, n in (("rock_a", 34), ("rock_b", 30)):
         while len(S[kind]) < n:

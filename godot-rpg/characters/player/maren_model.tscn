@@ -5,14 +5,14 @@
 [ext_resource type="AnimationNodeBlendTree" path="res://characters/player/maren_animation.tres" id="3_p7pn8"]
 [ext_resource type="PackedScene" path="res://assets/characters/bell_hammer.glb" id="4_3e1fh"]
 
-[node name="MarenModel" type="Node3D" unique_id=698044960 node_paths=PackedStringArray("tree", "meshes")]
+[node name="MarenModel" type="Node3D" unique_id=63000345 node_paths=PackedStringArray("tree", "meshes")]
 script = ExtResource("1_o40mf")
 tree = NodePath("AnimationTree")
 meshes = [NodePath("Body/Maren/Skeleton3D/maren_body"), NodePath("RightHand/Hammer/bell_hammer")]
 
-[node name="Body" parent="." unique_id=1999305073 instance=ExtResource("2_l6rs0")]
+[node name="Body" parent="." unique_id=1003453664 instance=ExtResource("2_l6rs0")]
 
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=83664202]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=610847996]
 active = false
 root_node = NodePath("../Body")
 tree_root = ExtResource("3_p7pn8")
@@ -24,7 +24,7 @@ parameters/action/transition_request = ""
 parameters/action/current_index = -1
 parameters/action/observer = null
 
-[node name="RightHand" type="BoneAttachment3D" parent="." unique_id=1940006852]
+[node name="RightHand" type="BoneAttachment3D" parent="." unique_id=1579886561]
 bone_name = "RightHandSocket"
 bone_idx = 28
 use_external_skeleton = true

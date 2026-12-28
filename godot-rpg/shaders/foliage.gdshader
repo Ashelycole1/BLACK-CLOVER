@@ -29,7 +29,8 @@ void fragment() {
 	vec3 c = to_linear(COLOR.rgb);
 	if (layer > 11.5) {
 		vec4 t = texture(strand, UV);
-		if (t.a < 0.42) discard;
+		// smaller mip levels thin the leaves out, so ask for less coverage far away
+		if (t.a < mix(0.42, 0.16, smoothstep(8.0, 34.0, length(VERTEX)))) discard;
 		c *= to_linear(t.rgb * 1.12);
 	} else {
 		c *= to_linear(texture(detail, vec3(UV, layer)).rgb * 1.25);

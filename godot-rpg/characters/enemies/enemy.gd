@@ -29,6 +29,7 @@ func _ready() -> void:
 	add_to_group(&"enemy")
 	add_to_group(&"objective")
 	Events.player_respawned.connect(reset)
+	model.set_param(&"charge_color", Color(0.55, 0.80, 1.0))
 	machine.setup(self)
 
 

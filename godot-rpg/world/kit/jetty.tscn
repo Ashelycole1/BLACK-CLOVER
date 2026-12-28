@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://assets/environment/props/jetty.glb" id="1_3p6wk"]
 [ext_resource type="Shape3D" path="res://world/kit/shapes/jetty.res" id="2_4e33f"]
 
-[node name="Jetty" type="StaticBody3D" unique_id=979043799]
+[node name="Jetty" type="StaticBody3D" unique_id=1111642859]
 
 [node name="Mesh" parent="." unique_id=1914006521 instance=ExtResource("1_3p6wk")]
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=2111850076]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1047812447]
 shape = ExtResource("2_4e33f")

@@ -23,38 +23,38 @@ size = Vector3(0.7, 5, 0.7)
 [sub_resource type="SphereShape3D" id="SphereShape3D_allg8"]
 radius = 2.2
 
-[node name="BellTower" type="StaticBody3D" unique_id=479161448]
+[node name="BellTower" type="StaticBody3D" unique_id=546751169]
 
 [node name="Mesh" parent="." unique_id=499031038 instance=ExtResource("1_m7g88")]
 
-[node name="Plinth" type="CollisionShape3D" parent="." unique_id=205344106]
+[node name="Plinth" type="CollisionShape3D" parent="." unique_id=131798392]
 shape = SubResource("ConvexPolygonShape3D_345t2")
 
-[node name="Leg1" type="CollisionShape3D" parent="." unique_id=1101029092]
+[node name="Leg1" type="CollisionShape3D" parent="." unique_id=896214600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.5, -2.7)
 shape = SubResource("BoxShape3D_qmmcf")
 
-[node name="Leg2" type="CollisionShape3D" parent="." unique_id=1398550825]
+[node name="Leg2" type="CollisionShape3D" parent="." unique_id=1547560572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.5, -2.7)
 shape = SubResource("BoxShape3D_lsrgk")
 
-[node name="Leg3" type="CollisionShape3D" parent="." unique_id=1129346392]
+[node name="Leg3" type="CollisionShape3D" parent="." unique_id=696604186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.5, 2.7)
 shape = SubResource("BoxShape3D_38mrl")
 
-[node name="Leg4" type="CollisionShape3D" parent="." unique_id=1909840524]
+[node name="Leg4" type="CollisionShape3D" parent="." unique_id=384200688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.5, 2.7)
 shape = SubResource("BoxShape3D_505dr")
 
-[node name="GreatBell" type="Node3D" parent="." unique_id=1063604041]
+[node name="GreatBell" type="Node3D" parent="." unique_id=2024246747]
 script = ExtResource("2_x045q")
 
-[node name="Pivot" type="Node3D" parent="GreatBell" unique_id=916414450]
+[node name="Pivot" type="Node3D" parent="GreatBell" unique_id=14841237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 0)
 
 [node name="Bell" parent="GreatBell/Pivot" unique_id=1935536632 instance=ExtResource("3_84uaw")]
 
-[node name="Interactable" type="Area3D" parent="GreatBell" unique_id=679505605]
+[node name="Interactable" type="Area3D" parent="GreatBell" unique_id=1893361663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 collision_layer = 16
 collision_mask = 0
@@ -63,5 +63,5 @@ script = ExtResource("4_4qr3t")
 prompt = "Ring the great bell"
 enabled = false
 
-[node name="Shape" type="CollisionShape3D" parent="GreatBell/Interactable" unique_id=194626797]
+[node name="Shape" type="CollisionShape3D" parent="GreatBell/Interactable" unique_id=484948228]
 shape = SubResource("SphereShape3D_allg8")

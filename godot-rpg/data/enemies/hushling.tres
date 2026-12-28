@@ -9,7 +9,7 @@
 script = ExtResource("1")
 kind = &"hushling"
 display_name = "Hushling"
-health = 62.0
+health = 84.0
 walk_speed = 1.0
 run_speed = 3.7
 sight = 10.5

@@ -14,4 +14,5 @@ shader_parameter/sky_tint = null
 shader_parameter/rim_color = Color(0.66, 0.8, 0.95, 1)
 shader_parameter/rim_strength = 0.5
 shader_parameter/hush_resist = 0.9
+shader_parameter/exposure = 1.5
 shader_parameter/glow_energy = null

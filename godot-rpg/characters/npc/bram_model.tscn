@@ -4,14 +4,14 @@
 [ext_resource type="PackedScene" path="res://assets/characters/bram.glb" id="2_swmpt"]
 [ext_resource type="AnimationNodeBlendTree" path="res://characters/npc/bram_animation.tres" id="3_bme2d"]
 
-[node name="BramModel" type="Node3D" unique_id=356486635 node_paths=PackedStringArray("tree", "meshes")]
+[node name="BramModel" type="Node3D" unique_id=1174922441 node_paths=PackedStringArray("tree", "meshes")]
 script = ExtResource("1_0842r")
 tree = NodePath("AnimationTree")
 meshes = [NodePath("Body/Bram/Skeleton3D/bram_body")]
 
 [node name="Body" parent="." unique_id=1754693100 instance=ExtResource("2_swmpt")]
 
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2100620835]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1066874823]
 active = false
 root_node = NodePath("../Body")
 tree_root = ExtResource("3_bme2d")

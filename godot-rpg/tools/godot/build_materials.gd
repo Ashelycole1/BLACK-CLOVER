@@ -6,6 +6,7 @@ const T := "res://assets/shared/textures/"
 
 func _init() -> void:
 	_make("kit", "toon_env", {"detail": T + "detail_array.png"})
+	_make("kit_fade", "toon_env_fade", {"detail": T + "detail_array.png"})
 	_make("vista", "toon_env", {"detail": T + "detail_array.png"})
 	_make("foliage", "foliage", {"detail": T + "detail_array.png", "strand": T + "willow_strand.png"})
 	_make("terrain", "terrain", {"detail": T + "detail_array.png", "noise": T + "noise_rgb.png", "control": "res://assets/environment/tarnhollow/ground_control.png"})
@@ -25,6 +26,7 @@ func _init() -> void:
 		if who == "hushling":
 			p["rim_color"] = Color(0.66, 0.80, 0.95)
 			p["rim_strength"] = 0.5
+			p["exposure"] = 1.5
 		_make("char_" + who, "toon_character", p)
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1.6, 1.6)

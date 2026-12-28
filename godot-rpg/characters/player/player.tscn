@@ -43,7 +43,7 @@ radius = 1.5
 material = ExtResource("27_kr20l")
 size = Vector2(1, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=2083203875]
+[node name="Player" type="CharacterBody3D" unique_id=2022331098]
 collision_layer = 2
 collision_mask = 37
 floor_max_angle = 0.87266463
@@ -53,55 +53,55 @@ combo = Array[ExtResource("2_e0pgg")]([ExtResource("3_sbttr"), ExtResource("4_6p
 skill = ExtResource("6_y3et5")
 dodge = ExtResource("7_0mbv2")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=951811174]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=312680734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
 shape = SubResource("CapsuleShape3D_bdpt7")
 
-[node name="Model" parent="." unique_id=698044960 instance=ExtResource("8_8v65i")]
+[node name="Model" parent="." unique_id=63000345 instance=ExtResource("8_8v65i")]
 
-[node name="Melee" type="Node3D" parent="Model" unique_id=62735541]
+[node name="Melee" type="Node3D" parent="Model" unique_id=1972313598]
 script = ExtResource("9_jepfe")
 
-[node name="Health" type="Node" parent="." unique_id=1475499212]
+[node name="Health" type="Node" parent="." unique_id=402913675]
 script = ExtResource("10_iopkm")
 
-[node name="Stamina" type="Node" parent="." unique_id=769424146]
+[node name="Stamina" type="Node" parent="." unique_id=1279568499]
 script = ExtResource("11_pagxt")
 regen_per_second = 34.0
 
-[node name="Resonance" type="Node" parent="." unique_id=907320768]
+[node name="Resonance" type="Node" parent="." unique_id=1945898730]
 script = ExtResource("11_pagxt")
 start_full = false
 
-[node name="StateMachine" type="Node" parent="." unique_id=643229156 node_paths=PackedStringArray("initial")]
+[node name="StateMachine" type="Node" parent="." unique_id=1681127510 node_paths=PackedStringArray("initial")]
 script = ExtResource("12_2qgir")
 initial = NodePath("Move")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=95997341]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1773327501]
 script = ExtResource("13_o3aog")
 
-[node name="Air" type="Node" parent="StateMachine" unique_id=949582891]
+[node name="Air" type="Node" parent="StateMachine" unique_id=612317282]
 script = ExtResource("14_5rrwf")
 
-[node name="Dodge" type="Node" parent="StateMachine" unique_id=2120206127]
+[node name="Dodge" type="Node" parent="StateMachine" unique_id=1599919562]
 script = ExtResource("15_gro5v")
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=1200784273]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=12033469]
 script = ExtResource("16_dwr0q")
 
-[node name="Skill" type="Node" parent="StateMachine" unique_id=155733983]
+[node name="Skill" type="Node" parent="StateMachine" unique_id=2032966242]
 script = ExtResource("17_cosaq")
 
-[node name="Hit" type="Node" parent="StateMachine" unique_id=525380631]
+[node name="Hit" type="Node" parent="StateMachine" unique_id=2017785125]
 script = ExtResource("18_bakn2")
 
-[node name="Dead" type="Node" parent="StateMachine" unique_id=1486770027]
+[node name="Dead" type="Node" parent="StateMachine" unique_id=1192784858]
 script = ExtResource("19_2xk8k")
 
-[node name="Busy" type="Node" parent="StateMachine" unique_id=1663367026]
+[node name="Busy" type="Node" parent="StateMachine" unique_id=1209647673]
 script = ExtResource("20_qi0sd")
 
-[node name="Hurtbox" type="Area3D" parent="." unique_id=496836602 node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1925052113 node_paths=PackedStringArray("health")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 collision_layer = 8
 collision_mask = 0
@@ -110,33 +110,33 @@ script = ExtResource("21_jysfx")
 team = 0
 health = NodePath("../Health")
 
-[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=1613133185]
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=2018744306]
 shape = SubResource("CapsuleShape3D_di0ei")
 
-[node name="Interactor" type="Area3D" parent="." unique_id=1494826321]
+[node name="Interactor" type="Area3D" parent="." unique_id=1020257750]
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("22_8tbpq")
 
-[node name="Shape" type="CollisionShape3D" parent="Interactor" unique_id=589219217]
+[node name="Shape" type="CollisionShape3D" parent="Interactor" unique_id=1281550395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("SphereShape3D_apqh1")
 
-[node name="LockOn" type="Node" parent="." unique_id=1646289110]
+[node name="LockOn" type="Node" parent="." unique_id=2047443142]
 script = ExtResource("23_i1mdy")
 
-[node name="SwingTrail" type="MeshInstance3D" parent="." unique_id=1926563096 node_paths=PackedStringArray("weapon")]
+[node name="SwingTrail" type="MeshInstance3D" parent="." unique_id=279786207 node_paths=PackedStringArray("weapon")]
 material_override = ExtResource("24_4hjhg")
 cast_shadow = 0
 script = ExtResource("25_xvmlt")
 weapon = NodePath("../Model/RightHand/Hammer")
 
-[node name="Shadow" type="RayCast3D" parent="." unique_id=621976643]
+[node name="Shadow" type="RayCast3D" parent="." unique_id=810944865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 target_position = Vector3(0, -8, 0)
 script = ExtResource("26_6d2wq")
 size = 1.25
 
-[node name="Quad" type="MeshInstance3D" parent="Shadow" unique_id=971342225]
+[node name="Quad" type="MeshInstance3D" parent="Shadow" unique_id=1132955819]
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_f0ap2")

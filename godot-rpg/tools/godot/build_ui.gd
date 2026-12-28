@@ -60,6 +60,10 @@ func _theme() -> void:
 	for c: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
 		theme.set_color(c, "Button", UiKit.PAPER)
 		theme.set_color(c, "CheckButton", UiKit.PAPER)
+	for s: String in ["normal", "pressed", "hover", "hover_pressed"]:
+		theme.set_stylebox(s, "CheckButton", _flat(Color(UiKit.TEAL, 0.5 if s.begins_with("hover") else 0.0), Vector2(8, 5)))
+	theme.set_stylebox("focus", "CheckButton", focus)
+	theme.set_color("font_hover_pressed_color", "CheckButton", UiKit.PAPER)
 	var track := _flat(Color(UiKit.PAPER, 0.25), Vector2(0, 3))
 	var fill := _flat(UiKit.VERDIGRIS, Vector2(0, 3))
 	theme.set_stylebox("slider", "HSlider", track)

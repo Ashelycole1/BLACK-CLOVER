@@ -47,7 +47,8 @@ func _draw() -> void:
 
 func _bar(r: Rect2, value: float, lag: float, tint: Color) -> void:
 	var slant := r.size.y * 0.5
-	var shape := func(w: float, grow: float) -> PackedVector2Array:
+	var shape := func(length: float, grow: float) -> PackedVector2Array:
+		var w := maxf(length, slant + 1.0)   # shorter than its own slant, the shape would cross itself
 		return PackedVector2Array([r.position + Vector2(-grow, -grow), r.position + Vector2(w + grow, -grow), r.position + Vector2(w + grow - slant, r.size.y + grow), r.position + Vector2(-grow, r.size.y + grow)])
 	draw_colored_polygon(shape.call(r.size.x, 3.0), Color(UiKit.INK, 0.78))
 	if lag > 0.01:

@@ -39,8 +39,8 @@ SOOT = hx("3A3432")
 # Maren
 SKIN = hx("F6CDB0")
 SKIN_SHADE = hx("E3A98B")
-HAIR = hx("C9562C")
-HAIR_DARK = hx("933A22")
+HAIR = hx("D27A45")
+HAIR_DARK = hx("A8562F")
 TEAL = hx("1F7C82")
 TEAL_DARK = hx("145459")
 CREAM = hx("F3E7CB")
@@ -58,8 +58,8 @@ TROUSER_B = hx("4A3F3A")
 
 # Hushling
 BONE = hx("EDE7D8")
-REED_ASH = hx("8D8770")
-REED_DARK = hx("55524A")
+REED_ASH = hx("B0A06F")
+REED_DARK = hx("85784F")
 VOID = hx("241F2B")
 WRAP = hx("5B5563")
 

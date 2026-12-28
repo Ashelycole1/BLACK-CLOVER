@@ -73,6 +73,7 @@ lights_and_shadows/directional_shadow/size=1024
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
 anti_aliasing/quality/msaa_3d=1
 environment/defaults/default_clear_color=Color(0.55, 0.62, 0.64, 1)
+mesh_lod/lod_change/threshold_pixels=2.0
 limits/opengl/max_renderable_lights=16
 limits/opengl/max_lights_per_object=4
 

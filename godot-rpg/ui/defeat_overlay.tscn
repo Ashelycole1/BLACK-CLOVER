@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://ui/defeat_overlay.gd" id="1_vs74b"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_q4yev"]
 
-[node name="DefeatOverlay" type="CanvasLayer" unique_id=1017300079]
+[node name="DefeatOverlay" type="CanvasLayer" unique_id=722182506]
 layer = 8
 script = ExtResource("1_vs74b")
 
-[node name="Center" type="VBoxContainer" parent="." unique_id=1082465403]
+[node name="Center" type="VBoxContainer" parent="." unique_id=885120995]
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -16,7 +16,7 @@ offset_top = -80.0
 offset_bottom = 60.0
 theme = ExtResource("2_q4yev")
 
-[node name="Heading" type="Label" parent="Center" unique_id=2071595653]
+[node name="Heading" type="Label" parent="Center" unique_id=1260448396]
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 44
@@ -25,7 +25,7 @@ theme_override_constants/outline_size = 10
 text = "The hush closes in"
 horizontal_alignment = 1
 
-[node name="Body" type="Label" parent="Center" unique_id=1921241207]
+[node name="Body" type="Label" parent="Center" unique_id=1787068260]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_outline_color = Color(0.08627451, 0.15686275, 0.17254902, 0.9)

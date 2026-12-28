@@ -45,7 +45,7 @@ func _on_used(player: Player) -> void:
 	var at := pivot.global_position + Vector3.DOWN * 2.5
 	Sfx.play(&"toll_great", at, 6.0)
 	Events.camera_shake.emit(0.75)
-	ResonanceRing.spawn(self, global_position, 16.0, 1.8, 3.0)
+	ResonanceRing.spawn(self, global_position + Vector3.UP * 0.4, 16.0, 1.8, 3.0)
 	Game.set_flag(&"bell_rung")
 	Mood.toll(global_position)
 	Events.bell_rung.emit(global_position)

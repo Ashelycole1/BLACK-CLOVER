@@ -6,7 +6,7 @@
 [sub_resource type="PlaneMesh" id="PlaneMesh_k73h4"]
 material = ExtResource("1_igutp")
 
-[node name="ResonanceRing" type="MeshInstance3D" unique_id=974245559]
+[node name="ResonanceRing" type="MeshInstance3D" unique_id=868578946]
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_k73h4")
 script = ExtResource("2_w2je5")

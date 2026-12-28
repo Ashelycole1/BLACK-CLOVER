@@ -10,6 +10,7 @@ uniform vec3 sky_tint : source_color = vec3(0.84, 0.87, 0.90);
 uniform vec3 rim_color : source_color = vec3(1.0, 0.86, 0.66);
 uniform float rim_strength = 0.35;
 uniform float hush_resist = 1.0;     // the hero keeps most of her colour
+uniform float exposure = 1.0;           // lifts very dark costumes out of the mist
 uniform float glow_energy = 1.6;
 instance uniform float blink : instance_index(1) = 0.0;
 instance uniform float flash : instance_index(2) = 0.0;
@@ -28,7 +29,7 @@ void vertex() {
 
 void fragment() {
 	float layer = floor(layer_v + 0.5);
-	vec3 c = to_linear(COLOR.rgb);
+	vec3 c = to_linear(COLOR.rgb) * exposure;
 	vec3 glow = vec3(0.0);
 	if (layer > 14.5) {
 		glow = c * (glow_energy * (0.55 + charge * 1.6));
@@ -53,12 +54,17 @@ void fragment() {
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.5);
 	glow += h * amb * ao * 0.60 + rim * rim_strength * rim_color * (sky * 0.5 + 0.5) * ao * (h + 0.12);
 	glow += charge_color.rgb * charge * rim * 1.4;
-	glow = mix(glow, vec3(1.0, 0.93, 0.8), flash * 0.8);
-	ALBEDO = h * ao * (1.0 - flash);
+	glow = mix(glow, vec3(1.0, 0.93, 0.8), flash * 0.45);
+	ALBEDO = h * ao * (1.0 - flash * 0.45);
 	EMISSION = glow;
 }
 
 void light() {
 	float n = dot(NORMAL, LIGHT);
-	DIFFUSE_LIGHT += (LIGHT_IS_DIRECTIONAL ? ramp(n + 0.05) : smoothstep(-0.1, 0.5, n)) * ATTENUATION * LIGHT_COLOR / PI;
+	if (LIGHT_IS_DIRECTIONAL && layer_v > 13.5 && layer_v < 14.5) {
+		// faces keep one soft gradient: hard steps would cut across the nose
+		DIFFUSE_LIGHT += mix(0.45, 1.0, smoothstep(-0.7, 0.6, n)) * ATTENUATION * LIGHT_COLOR / PI;
+	} else {
+		DIFFUSE_LIGHT += (LIGHT_IS_DIRECTIONAL ? ramp(n + 0.05) : smoothstep(-0.1, 0.5, n)) * ATTENUATION * LIGHT_COLOR / PI;
+	}
 }

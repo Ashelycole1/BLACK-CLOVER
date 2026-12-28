@@ -5,11 +5,11 @@
 [ext_resource type="Script" path="res://ui/markers.gd" id="3_1v5rv"]
 [ext_resource type="Script" path="res://ui/vitals.gd" id="4_q43x7"]
 
-[node name="HUD" type="CanvasLayer" unique_id=1363328139]
+[node name="HUD" type="CanvasLayer" unique_id=1932211250]
 layer = 5
 script = ExtResource("1_7ihmi")
 
-[node name="Markers" type="Control" parent="." unique_id=1161905806]
+[node name="Markers" type="Control" parent="." unique_id=411322708]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +18,7 @@ mouse_filter = 2
 theme = ExtResource("2_en2x2")
 script = ExtResource("3_1v5rv")
 
-[node name="Vitals" type="Control" parent="." unique_id=1195046872]
+[node name="Vitals" type="Control" parent="." unique_id=1694760789]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 22.0
@@ -29,7 +29,7 @@ mouse_filter = 2
 theme = ExtResource("2_en2x2")
 script = ExtResource("4_q43x7")
 
-[node name="QuestBox" type="PanelContainer" parent="." unique_id=527520733]
+[node name="QuestBox" type="PanelContainer" parent="." unique_id=1307802677]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -40,20 +40,20 @@ offset_bottom = 100.0
 grow_horizontal = 0
 theme = ExtResource("2_en2x2")
 
-[node name="Rows" type="VBoxContainer" parent="QuestBox" unique_id=104810829]
+[node name="Rows" type="VBoxContainer" parent="QuestBox" unique_id=2004185612]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="QuestBox/Rows" unique_id=1679415000]
+[node name="Title" type="Label" parent="QuestBox/Rows" unique_id=1456518455]
 layout_mode = 2
 theme_type_variation = &"Heading"
 
-[node name="Step" type="Label" parent="QuestBox/Rows" unique_id=235961091]
+[node name="Step" type="Label" parent="QuestBox/Rows" unique_id=1493745677]
 custom_minimum_size = Vector2(296, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
 
-[node name="Prompt" type="PanelContainer" parent="." unique_id=1127338409]
+[node name="Prompt" type="PanelContainer" parent="." unique_id=1374346295]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -66,11 +66,11 @@ offset_bottom = -124.0
 grow_horizontal = 2
 theme = ExtResource("2_en2x2")
 
-[node name="Label" type="Label" parent="Prompt" unique_id=2098314844]
+[node name="Label" type="Label" parent="Prompt" unique_id=154269730]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="Toast" type="Label" parent="." unique_id=923026329]
+[node name="Toast" type="Label" parent="." unique_id=227381719]
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 150.0
@@ -82,7 +82,7 @@ theme_override_colors/font_outline_color = Color(0.08627451, 0.15686275, 0.17254
 theme_override_constants/outline_size = 7
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="." unique_id=1815801928]
+[node name="Hint" type="Label" parent="." unique_id=729587415]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0

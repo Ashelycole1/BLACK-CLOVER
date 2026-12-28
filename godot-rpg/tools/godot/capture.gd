@@ -14,6 +14,8 @@ const SHOTS := {
 	"lake": [-23.0, 7.0, 270, 60, -0.10, false, ""],
 	"hero_front": [-2.0, 3.0, 40, 30, -0.06, false, "close"],
 	"hero_side": [-2.0, 3.0, 40, 120, -0.06, false, "close"],
+	"face": [-2.0, 3.0, 40, 25, -0.02, false, "portrait"],
+	"title": [-2.0, 3.0, 25, 25, -0.02, false, "title"],
 	"bram": [8.0, -0.9, 150, -10, -0.05, false, "close"],
 }
 
@@ -63,7 +65,18 @@ func _shoot(shot: String) -> void:
 	cam.snap()
 	cam.yaw = deg_to_rad(s[3])
 	cam.pitch = s[4]
-	cam.arm.spring_length = 2.1 if s[6] == "close" else cam.distance
+	cam.arm.spring_length = {"close": 2.1, "portrait": 0.85, "title": 3.2}.get(s[6], cam.distance)
+	var still: Camera3D = null
+	if s[6] == "title":   # composed picture with Maren on the right, menu space on the left
+		still = Camera3D.new()
+		still.fov = 50
+		root.add_child(still)
+		var h := p.global_position
+		var back := Vector3(sin(deg_to_rad(18.0)), 0, cos(deg_to_rad(18.0)))
+		var left := back.cross(Vector3.UP)
+		still.global_position = h + back * 3.3 + Vector3.UP * 1.05
+		still.look_at(h + left * 1.05 + Vector3.UP * 1.55)
+		still.current = true
 	for i in 45:
 		await get_tree().process_frame
 	RenderingServer.render_loop_enabled = true
@@ -73,6 +86,9 @@ func _shoot(shot: String) -> void:
 	RenderingServer.render_loop_enabled = false
 	var img := get_viewport().get_texture().get_image()
 	img.save_png("%s/%s.png" % [out, shot])
+	if still:
+		still.queue_free()
+		cam.camera.current = true
 	var vp := get_viewport().get_viewport_rid()
 	print("[shot] %s draw=%d tris=%d objects=%d" % [shot,
 		RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),

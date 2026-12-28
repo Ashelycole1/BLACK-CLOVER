@@ -10,6 +10,8 @@ const FOLDERS := {"buildings": ["house_round", "house_double", "house_long", "ho
 const SOLID := {"lamp_post": ["cyl", 0.16, 3.0], "chime_pole": ["cyl", 0.16, 3.4], "barrel": ["cyl", 0.42, 1.0], "crate": ["box", 0.9, 0.9, 0.9], "mould_stack": ["cyl", 0.85, 1.3],
 	"standing_stone_a": ["box", 1.3, 4.0, 0.8], "standing_stone_b": ["box", 1.2, 3.0, 0.8], "standing_stone_c": ["box", 1.6, 1.4, 1.0], "signpost": ["cyl", 0.14, 2.2],
 	"fence": ["box", 2.4, 1.1, 0.2], "willow_a": ["cyl", 0.5, 4.0], "willow_b": ["cyl", 0.5, 4.0], "rowboat": ["box", 1.3, 0.8, 3.2]}
+## Slim or tall props that fade when the camera is right beside them.
+const FADES := ["standing_stone_a", "standing_stone_b", "standing_stone_c", "lamp_post", "chime_pole", "signpost"]
 const CELL := {"grass_tuft": 26.0, "reeds": 44.0, "bush": 60.0}
 const RANGE := {"grass_tuft": 46.0, "flower_tuft": 50.0}
 
@@ -120,6 +122,8 @@ func _multimesh(kind: String, xf: Array[Transform3D], label: String, parent: Nod
 	var node := L.add(parent, MultiMeshInstance3D.new(), label) as MultiMeshInstance3D
 	node.multimesh = load(path)
 	node.position = mid
+	if kind in FADES:
+		node.material_override = load("res://materials/kit_fade.tres")
 	if kind in FOLDERS.foliage and not kind.begins_with("willow"):
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if RANGE.has(kind):

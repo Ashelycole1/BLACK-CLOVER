@@ -11,28 +11,28 @@
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="9_5bmd5"]
 [ext_resource type="PackedScene" path="res://ui/loading_veil.tscn" id="10_v4r2a"]
 
-[node name="GameRoot" type="Node3D" unique_id=589434703]
+[node name="GameRoot" type="Node3D" unique_id=1369254927]
 script = ExtResource("1_ktco2")
 
-[node name="World" type="Node3D" parent="." unique_id=286073546]
+[node name="World" type="Node3D" parent="." unique_id=600537571]
 
-[node name="RegionLoader" type="Node" parent="." unique_id=461789835 node_paths=PackedStringArray("holder")]
+[node name="RegionLoader" type="Node" parent="." unique_id=1804045103 node_paths=PackedStringArray("holder")]
 script = ExtResource("2_g1vqy")
 holder = NodePath("../World")
 
-[node name="Player" parent="." unique_id=2083203875 instance=ExtResource("3_dtkg8")]
+[node name="Player" parent="." unique_id=2022331098 instance=ExtResource("3_dtkg8")]
 
-[node name="PlayerCamera" parent="." unique_id=1687923851 instance=ExtResource("4_jpxkm")]
+[node name="PlayerCamera" parent="." unique_id=215026227 instance=ExtResource("4_jpxkm")]
 
-[node name="HitEffects" type="Node3D" parent="." unique_id=191482139]
+[node name="HitEffects" type="Node3D" parent="." unique_id=1478531885]
 script = ExtResource("5_b2wls")
 
-[node name="HUD" parent="." unique_id=1363328139 instance=ExtResource("6_ba4es")]
+[node name="HUD" parent="." unique_id=1932211250 instance=ExtResource("6_ba4es")]
 
-[node name="DialogueBox" parent="." unique_id=1225891432 instance=ExtResource("7_nimdn")]
+[node name="DialogueBox" parent="." unique_id=1706089397 instance=ExtResource("7_nimdn")]
 
-[node name="DefeatOverlay" parent="." unique_id=1017300079 instance=ExtResource("8_vjhw2")]
+[node name="DefeatOverlay" parent="." unique_id=722182506 instance=ExtResource("8_vjhw2")]
 
-[node name="PauseMenu" parent="." unique_id=1875937712 instance=ExtResource("9_5bmd5")]
+[node name="PauseMenu" parent="." unique_id=1901486192 instance=ExtResource("9_5bmd5")]
 
-[node name="LoadingVeil" parent="." unique_id=184904255 instance=ExtResource("10_v4r2a")]
+[node name="LoadingVeil" parent="." unique_id=486452787 instance=ExtResource("10_v4r2a")]

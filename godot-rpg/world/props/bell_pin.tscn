@@ -7,22 +7,22 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_p6ejk"]
 radius = 1.0
 
-[node name="BellPin" type="Node3D" unique_id=843972856]
+[node name="BellPin" type="Node3D" unique_id=2031993686]
 script = ExtResource("1_1wmqd")
 
-[node name="Visual" type="Node3D" parent="." unique_id=82504218]
+[node name="Visual" type="Node3D" parent="." unique_id=1025140800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 
 [node name="Mesh" parent="Visual" unique_id=53261793 instance=ExtResource("2_3mwap")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
-[node name="Interactable" type="Area3D" parent="." unique_id=754957091]
+[node name="Interactable" type="Area3D" parent="." unique_id=685783542]
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("3_qohs1")
 prompt = "Take the bell pin"
 
-[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=852414635]
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=330424829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_p6ejk")

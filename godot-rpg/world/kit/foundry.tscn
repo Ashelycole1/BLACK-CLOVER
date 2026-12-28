@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://assets/environment/buildings/foundry.glb" id="1_tdy2l"]
 [ext_resource type="Shape3D" path="res://world/kit/shapes/foundry.res" id="2_my642"]
 
-[node name="Foundry" type="StaticBody3D" unique_id=1253375919]
+[node name="Foundry" type="StaticBody3D" unique_id=26869330]
 
 [node name="Mesh" parent="." unique_id=1771438155 instance=ExtResource("1_tdy2l")]
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=648540212]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1742789189]
 shape = ExtResource("2_my642")

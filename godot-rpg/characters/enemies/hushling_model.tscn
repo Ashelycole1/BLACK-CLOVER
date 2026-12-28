@@ -4,15 +4,15 @@
 [ext_resource type="PackedScene" path="res://assets/characters/hushling.glb" id="2_chrmf"]
 [ext_resource type="AnimationNodeBlendTree" path="res://characters/enemies/hushling_animation.tres" id="3_rvpsc"]
 
-[node name="HushlingModel" type="Node3D" unique_id=1365670584 node_paths=PackedStringArray("tree", "meshes")]
+[node name="HushlingModel" type="Node3D" unique_id=1145162331 node_paths=PackedStringArray("tree", "meshes")]
 script = ExtResource("1_dpqca")
 tree = NodePath("AnimationTree")
 meshes = [NodePath("Body/Hushling/Skeleton3D/hushling_body")]
 blinks = false
 
-[node name="Body" parent="." unique_id=441998348 instance=ExtResource("2_chrmf")]
+[node name="Body" parent="." unique_id=1963204533 instance=ExtResource("2_chrmf")]
 
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1969490249]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=181723000]
 active = false
 root_node = NodePath("../Body")
 tree_root = ExtResource("3_rvpsc")

@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://assets/environment/buildings/house_tower.glb" id="1_xqbwe"]
 [ext_resource type="Shape3D" path="res://world/kit/shapes/house_tower.res" id="2_c8glu"]
 
-[node name="HouseTower" type="StaticBody3D" unique_id=287063432]
+[node name="HouseTower" type="StaticBody3D" unique_id=1156326561]
 
 [node name="Mesh" parent="." unique_id=1931862037 instance=ExtResource("1_xqbwe")]
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1869335050]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1458839385]
 shape = ExtResource("2_c8glu")

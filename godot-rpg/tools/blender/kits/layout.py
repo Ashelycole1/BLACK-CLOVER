@@ -110,6 +110,8 @@ def scatter():
         y = y_at(x, z)
         if blocked(x, z, .3) or y < 1.0 or (math.hypot(x - T.STONES[0], z - T.STONES[1]) < 10) or not (y > 3.2 or R.random() < .25):
             continue
+        if any(math.hypot(x - i["x"], z - i["z"]) < 3.0 for i in items() if i["kind"] in ("barrel", "crate", "mould_stack", "lamp_post", "signpost")):
+            continue
         put("bush", x, z, R.uniform(.9, 1.9))
     return S
 

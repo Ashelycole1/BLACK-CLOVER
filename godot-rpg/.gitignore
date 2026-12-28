@@ -1,0 +1,9 @@
+.godot/
+.import_cache/
+export/
+*.exe
+*.pck
+*.blend1
+*.tmp
+__pycache__/
+.blender_out/

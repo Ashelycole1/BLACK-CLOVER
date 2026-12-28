@@ -1,12 +1,13 @@
 // Character Codex: orbit each 3D character, preview animations, read the profile.
 import '../style.css';
+import '../ui/interface.css';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createCharacter } from '../characters/factory.js';
 import { Animator, animParams } from '../characters/animator.js';
 import { LOOKS } from '../data/characters/looks.js';
 import { CODEX } from '../data/characters/codex.js';
-import { setupLighting } from '../world/lighting.js';
+import { buildLobby } from '../world/lobby.js';
 
 const host = document.getElementById('viewer');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -15,20 +16,13 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 host.appendChild(renderer.domElement);
 renderer.domElement.setAttribute('role', 'img');
 renderer.domElement.setAttribute('aria-label', '3D character viewer. Drag to rotate, scroll to zoom. Use the left and right arrow keys to change character.');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 50);
-camera.position.set(0.6, 1.3, 3.6);
+renderer.shadowMap.enabled = true;
+const hall = buildLobby(), scene = hall.scene, camera = new THREE.PerspectiveCamera(36, 1, 0.05, 320), Y = hall.floorY;
+camera.position.set(0.7, Y + 1.35, 4.1);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.95, 0);
+controls.target.set(0, Y + 0.98, 0);
 controls.enableDamping = true;
-controls.minDistance = 1.2; controls.maxDistance = 7;
-setupLighting(scene, { shadows: false, drawDistance: 60 }, 'day');
-scene.fog = null;
-scene.background = new THREE.Color(0x2a2633);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(2.2, 40), new THREE.MeshLambertMaterial({ color: 0x4a4458 }));
-floor.rotation.x = -Math.PI / 2;
-scene.add(floor);
-
+controls.minDistance = 1.2; controls.maxDistance = 6.5; controls.maxPolarAngle = 1.62; controls.minPolarAngle = 0.7; controls.enablePan = false;
 const MOVE_LABELS = { idle: 'Idle', walk: 'Walk', run: 'Run', roll: 'Dodge roll', hurt: 'Hurt',
   attack1: 'Slash 1', attack2: 'Slash 2', attack3: 'Overhead smash', slash: 'Anti Magic slash', thrust: 'Bull Thrust',
   hurricane: 'Black Hurricane', meteorite: 'Black Meteorite', cast: 'Cast spell', enemySwing: 'Heavy swing' };
@@ -55,8 +49,8 @@ async function show(entry) {
   current = await createCharacter(entry.id, looks);
   document.body.classList.remove('is-loading');
   anim = new Animator(current);
-  p.weaponStance = looks.weapon?.id === 'demonSlayer' ? 'sword' : 'none';
-  scene.add(current.root);
+  p.weaponStance = looks.weapon?.stance ?? 'none';
+  current.root.position.y = Y; scene.add(current.root);
   card.replaceChildren(
     el('h2', looks.name),
     el('p', `${entry.group} · ${entry.magic}`, 'codex-meta'),
@@ -83,7 +77,7 @@ for (const entry of CODEX) {
 
 function resize() {
   const w = host.clientWidth, h = host.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h; const side = w > 760 ? Math.min(400, w * 0.34) : 0; camera.setViewOffset(w, h, side * 0.12, side ? 0 : h * 0.2, w, h); // keep the fighter clear of the panels
 }
 window.addEventListener('resize', resize);
 // arrow keys flip through characters (when focus isn't in a form control)
@@ -116,6 +110,6 @@ renderer.setAnimationLoop((now) => {
   if (!anim) return;
   anim.update(dt, p);
   if (turn.checked) current.root.rotation.y += dt * 0.5;
-  controls.update();
+  controls.update(); hall.update(dt, camera);
   renderer.render(scene, camera);
 });

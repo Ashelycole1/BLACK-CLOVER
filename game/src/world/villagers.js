@@ -5,6 +5,7 @@ import { spawnHumanoid } from '../characters/humanoid.js';
 import { Animator, animParams } from '../characters/animator.js';
 import { LOOKS } from '../data/characters/looks.js';
 import { damp, lerpAngle } from '../util/math.js';
+import { bodyDetail } from '../characters/farBody.js';
 
 // [look, home x, home z, wander radius, behaviour] per arena
 const CASTS = {};
@@ -83,10 +84,12 @@ export class Villagers {
       const crouch = a.action === 'cower' ? -0.42 * v.h.scale : 0; // drop the hips so crouched feet stay on the ground
       v.h.root.position.set(v.pos.x, this.mood === 'cheer' ? Math.max(0, Math.sin(this.time * 7 + v.phase)) * 0.25 : crouch, v.pos.z);
       v.h.root.rotation.y = v.yaw;
-      // LOD: the outline pass doubles a character's cost; skip it when far from Asta (camera follows him)
-      if (v.h.outline) { const pp = this.player.pos; v.h.outline.visible = Math.hypot(pp.x - v.pos.x, pp.z - v.pos.z) < 14; }
     }
   }
 
-  render(frameDt) { for (const v of this.list) v.anim.update(frameDt, v.p); }
+  /** People further than 34 m are not drawn or animated. */
+  render(frameDt) {
+    const p = this.player.pos;
+    for (const v of this.list) { const d = Math.hypot(v.pos.x - p.x, v.pos.z - p.z), on = v.h.root.visible = d < 34; if (on) { bodyDetail(v.h, d); v.anim.update(frameDt, v.p); } }
+  }
 }

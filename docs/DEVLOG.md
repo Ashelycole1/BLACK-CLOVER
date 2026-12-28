@@ -2,6 +2,15 @@
 
 One entry per build session. Clips live in `recordings/` (local, git-ignored); upload them with the post text below.
 
+## Open world pass (2026-12-28)
+- **One connected map (600 x 600 m):** the village, a walled capital (entrance exam) and a frozen settlement (first mission), joined by roads,
+  a river, forest, 4 camps, 3 shrines (fast travel), 3 ruins and 12 lost pages. Menu: Open world, or `?explore`.
+- **Missions** load only their own region; `?chapter=ch2&go` starts one directly.
+- **Rivenward**, our own greatsword design, replaces the old sword in the hero's hands. The older Forma model file is kept.
+- **Effects** rebuilt as pooled shaders; elemental spells each have their own body and tail.
+- **Screens:** mission briefing, results facts, travel map, compass. **Music:** exploring theme added, boss theme levelled.
+- **Cost:** far bodies, character culling and distance-hidden forest keep views near the 150k triangle budget.
+
 ## Session 8 (2026-12-07): Out of the village. Chapter 3, First Mission
 - **New region:** Sosshi at night. A moonlit sky, snowfall, Heath Graice's glowing ice crystals and frozen ground, slate-roofed houses, a chapel.
 - **New boss:** Heath Graice (Ice Magic, from the research): ice lance, frost fields that slow you, ice spear volleys, ice armour, ice pillars in phase 2.

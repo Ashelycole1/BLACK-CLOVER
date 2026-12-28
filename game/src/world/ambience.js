@@ -71,7 +71,7 @@ function points(scene, count, area, vs, fs, uniforms, extra) {
 export class Ambience {
   /** opts: { mats (arena materials), sky (group), chimneys [[x,y,z]...], windmill {x,z,ry,scale} } */
   constructor(scene, opts) {
-    this.t = 0; this.mats = opts.mats; this.sky = opts.sky;
+    this.t = 0; this.mats = opts.mats; this.sky = opts.sky; this.isles = opts.isles;
     const time = { value: 0 }; this.time = time;
     const snow = opts.weather === 'snow';
     this.fireflies = snow ? null : points(scene, 90, { x: 0, z: 2, w: 50, d: 50, y0: 0.4, h: 2.6 }, FIREFLY_VS, FIREFLY_FS, { uTime: time, uColor: { value: new THREE.Color(0xd9ff8a) } });
@@ -112,12 +112,16 @@ export class Ambience {
     }
   }
 
+  /** Free roam: keep the drifting particles around the player (moved in big, rare steps). */
+  follow(x, z) { for (const p of [this.fireflies, this.leaves]) if (p && Math.hypot(p.position.x - x, p.position.z - z) > 14) p.position.set(x, 0, z); }
+
   update(dt) {
     this.t += dt; windTime.value = this.t; this.time.value = this.t;
     // lanterns + windows flicker, well water shimmers
     if (this.mats?.glass) this.mats.glass.emissiveIntensity = 0.75 + Math.sin(this.t * 7.3) * 0.05 + Math.sin(this.t * 13.1) * 0.04;
     if (this.mats?.water) this.mats.water.emissive.setRGB(0.06 + Math.sin(this.t * 2) * 0.03, 0.16 + Math.sin(this.t * 2.6) * 0.04, 0.23);
     if (this.sky?.children[2]) this.sky.children[2].rotation.y += dt * 0.004; // clouds drift
+    if (this.isles) this.isles.position.y = Math.sin(this.t * 0.25) * 1.2; // floating isles breathe
     if (this.sails) this.sails.rotation.z += dt * 0.55;
     for (const s of this.smoke) {
       const u = (s.userData.t = (s.userData.t + dt * 0.18) % 1);

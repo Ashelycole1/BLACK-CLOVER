@@ -174,3 +174,51 @@ body.codex.is-loading #viewer::after { content: 'Building model…'; position: a
 .codex-panel { background: linear-gradient(160deg, #f2e7cc, #e3d3a8); }
 .codex-panel h1 { color: #3b1218; }
 .codex-card h2 { color: #3b1218; }
+
+/* ---- Living spellbook HUD: ink panels, gilt edges (ART_DIRECTION.md) ---- */
+:root { --gilt: #d9a441; --gilt-hi: #ffe2a0; --page: rgba(22, 17, 32, 0.78); }
+.hud { width: 300px; padding: 10px 16px 10px 18px; background: linear-gradient(100deg, var(--page) 65%, rgba(22, 17, 32, 0));
+  border-left: 3px solid var(--gilt); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }
+.hud-name { font: 700 20px/1.1 'Palatino Linotype', Palatino, Georgia, serif; color: var(--gilt-hi); }
+.bar { border: 1px solid rgba(217, 164, 65, 0.75); border-radius: 2px; background: rgba(8, 6, 14, 0.75); transform: skewX(-14deg); }
+.bar b { transform: skewX(14deg); text-shadow: 0 1px 2px #000; }
+.bar.hp span { background: linear-gradient(#ff9a62, #d8402c); }
+.bar.stamina { height: 9px; width: 86%; }
+.bar.stamina span { background: linear-gradient(#e6f08a, #9dbb3a); }
+.hud-slots { bottom: 26px; gap: 20px; }
+.slot { width: 56px; height: 56px; border: 0; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+.slot::before { content: ''; position: absolute; inset: 4px; transform: rotate(45deg); background: linear-gradient(135deg, #3a2c52, #14101f 70%);
+  border: 2px solid var(--gilt); box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #14101f, inset 0 0 0 3px rgba(255, 226, 160, 0.35); }
+.slot-name { position: relative; width: 28px; height: 28px; display: grid; place-items: center; }
+.slot-name svg { width: 28px; height: 28px; fill: none; stroke: var(--gilt-hi); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.slot-sweep { inset: 6px; transform: rotate(45deg); }
+.slot-key { top: -9px; left: 50%; transform: translateX(-50%); padding: 0 6px; background: #14101f; border: 1px solid var(--gilt); color: var(--gilt-hi); font-size: 13px; opacity: 1; z-index: 1; }
+.slot-cost { bottom: -10px; right: auto; left: 50%; transform: translateX(-50%); font-size: 13px; text-shadow: 0 0 3px #000, 0 1px 2px #000; z-index: 1; }
+.slot.poor { filter: grayscale(0.85) brightness(0.7); }
+.hud-banner { border: 0; border-radius: 0; padding: 10px 70px; color: var(--gilt-hi); font: 700 26px 'Palatino Linotype', Palatino, Georgia, serif;
+  background: linear-gradient(90deg, rgba(22, 17, 32, 0), var(--page) 22% 78%, rgba(22, 17, 32, 0));
+  border-image: linear-gradient(90deg, transparent, var(--gilt), transparent) 1; border-top: 1px solid; border-bottom: 1px solid; text-shadow: 0 2px 6px #000; }
+.hud-tip { border: 0; border-left: 3px solid var(--gilt); border-radius: 0; bottom: 110px; background: var(--page); color: #f3e8cf; }
+.hud-tip::before { background: var(--gilt); box-shadow: 8px -6px 0 -4px var(--gilt); }
+.hud-boss-name { color: var(--gilt-hi); font-family: 'Palatino Linotype', Palatino, Georgia, serif; }
+@media (max-width: 760px) { .hud { width: 210px; } .hud-tip { max-width: 230px; bottom: 100px; } .hud-banner { padding: 8px 34px; font-size: 20px; } }
+
+/* ---- Codex: the lobby hall fills the screen, panels float over it ---- */
+body.codex { display: block; background: #0d0a14; color: #f3e8cf; }
+.codex #viewer { position: fixed; inset: 0; } .codex #viewer::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(12, 9, 20, 0.8), transparent 30%, transparent 64%, rgba(12, 9, 20, 0.75)); }
+.codex-roster { position: fixed; left: clamp(16px, 3.5vw, 52px); top: 50%; translate: 0 -50%; width: 230px; }
+.codex-roster h1 { margin: 0 0 18px; font: 700 40px/0.95 'Palatino Linotype', Palatino, Georgia, serif; color: #fff1d2; text-shadow: 0 2px 0 #6b4416, 0 8px 24px #000; }
+.codex .codex-list { display: grid; gap: 2px; margin-bottom: 20px; }
+.codex .codex-list button { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; padding: 9px 14px; cursor: pointer; font: 600 20px 'Palatino Linotype', Palatino, Georgia, serif; color: #f3e8cf; text-shadow: 0 2px 8px #000; }
+.codex .codex-list button:hover { background: rgba(217, 164, 65, 0.22); } .codex .codex-list li.active button { background: linear-gradient(90deg, #d9a441, rgba(217, 164, 65, 0.1)); color: #1a1020; text-shadow: none; }
+.codex .codex-list button:focus-visible, .codex .codex-moves button:focus-visible { outline: 2px solid #fff1d2; outline-offset: 2px; }
+.codex .codex-panel { position: fixed; right: clamp(16px, 3vw, 44px); top: 50%; translate: 0 -50%; width: 320px; max-height: calc(100vh - 48px); box-sizing: border-box; padding: 20px 22px; border: 0; border-top: 2px solid #d9a441; background: linear-gradient(180deg, rgba(24, 17, 38, 0.88), rgba(14, 10, 22, 0.8)); scrollbar-width: thin; scrollbar-color: #8d7233 transparent; }
+.codex .codex-card h2 { margin-top: 0; font: 700 30px/1.1 'Palatino Linotype', Palatino, Georgia, serif; color: #fff1d2; } .codex .codex-meta { color: #ffd894; opacity: 1; }
+.codex .codex-moves button { min-height: 38px; padding: 6px 12px; border: 1px solid rgba(217, 164, 65, 0.5); border-radius: 0; background: rgba(217, 164, 65, 0.08); color: #f3e8cf; }
+.codex .codex-moves button:hover { background: rgba(217, 164, 65, 0.25); } .codex .codex-moves button[aria-pressed="true"] { background: #d9a441; color: #1a1020; }
+.codex .codex-back { color: #ffd894; }
+@media (max-width: 760px) {
+  .codex-roster { top: 12px; left: 12px; right: 12px; width: auto; translate: none; } .codex-roster h1 { font-size: 24px; margin-bottom: 6px; }
+  .codex .codex-list { display: flex; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 6px; } .codex .codex-list button { white-space: nowrap; font-size: 16px; }
+  .codex .codex-panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 42vh; translate: none; }
+}

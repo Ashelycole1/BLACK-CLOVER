@@ -5,7 +5,7 @@ import { SOSSHI_LAYOUT } from './sosshi.js';
 import { EXAM_LAYOUT } from './exam.js';
 
 export const ARENAS = {
-  hage: { ...HAGE_LAYOUT, half: 30, theme: { sky: 'dusk', light: 'dusk', weather: 'leaves' }, spawn: PLAYER_SPAWN, enemySpawns: SPAWNS },
+  hage: { ...HAGE_LAYOUT, half: 46, theme: { sky: 'dusk', light: 'dusk', weather: 'leaves' }, spawn: PLAYER_SPAWN, enemySpawns: SPAWNS },
   sosshi: SOSSHI_LAYOUT,
   exam: EXAM_LAYOUT,
 };

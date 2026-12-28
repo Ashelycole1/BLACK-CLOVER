@@ -44,7 +44,7 @@ export class Enemy {
   }
 
   pointAhead(dist) {
-    _pt.x = this.pos.x + Math.sin(this.yaw) * dist; _pt.y = 1.0; _pt.z = this.pos.z + Math.cos(this.yaw) * dist;
+    _pt.x = this.pos.x + Math.sin(this.yaw) * dist; _pt.y = this.pos.y + 1.0; _pt.z = this.pos.z + Math.cos(this.yaw) * dist;
     return _pt;
   }
 
@@ -83,7 +83,8 @@ export class Enemy {
     this.fsm.update(dt);
     this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
     if (!this.alive) { this.vel.x *= 0.9; this.vel.z *= 0.9; }
-    this.ctx.world.resolveCircle(this.pos, this.radius, 0, 1.8, 0.3);
+    this.ctx.world.resolveCircle(this.pos, this.radius, this.pos.y, 1.8, 0.3);
+    this.pos.y = this.ctx.world.floor?.(this.pos.x, this.pos.z) ?? 0;
   }
 
   /** Melee strike at `reach` in front: hits the player if inside `radius`. */
@@ -115,7 +116,7 @@ export class Enemy {
 // ---- shared states (this = Enemy) ----
 export const BASE = {
   spawn: {
-    enter() { this.ctx.fx?.magicCircle(this.pos.x, 0, this.pos.z, 1.3, '#b36bff', 0.9); this.ctx.vfx.ring(this.pos.x, this.pos.z, 1.6, 0x9b59d0, 0.6); this.ctx.vfx.burst(this.pos.x, 0.3, this.pos.z, 14, 0x9b59d0, 3, 0.6, 0.3, -1, 2); },
+    enter() { this.ctx.fx?.magicCircle(this.pos.x, 0, this.pos.z, 1.5, '#b36bff', 0.9); this.ctx.fx?.spell.gust(this.pos.x, this.pos.y, this.pos.z, 1.1, 2.6, 0.8, 0xb98cff); this.ctx.vfx.ring(this.pos.x, this.pos.z, 1.6, 0x9b59d0, 0.6); this.ctx.vfx.burst(this.pos.x, 0.3, this.pos.z, 14, 0x9b59d0, 3, 0.6, 0.3, -1, 2); },
     update() { if (this.fsm.time >= 0.6) return this.d.kind === 'caster' ? 'kite' : 'chase'; },
   },
   stagger: {

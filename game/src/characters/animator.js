@@ -18,7 +18,7 @@ export class Animator {
     this.idx = Object.fromEntries(NAMES.map((n, i) => [n, i]));
     this.hipsBindY = h.bones.hips.position.y;
     this.phase = 0; this.time = 0; this.air = 0; this.move = 0;
-    this.blinkIn = 1.5 + Math.random() * 3; this.blinkT = 0;
+    this.blinkIn = 1.5 + Math.random() * 3; this.blinkT = 0; this.blinkSeed = Math.random() * 6.28;
   }
 
   _add(pose, w) {
@@ -71,6 +71,13 @@ export class Animator {
     const br = Math.sin(this.time * 2.1) * 0.025 * (1 - mw);
     this._set('chest', br, 0, 0); this._set('neck', -br, 0, 0);
 
+    // standing: weight shifts from leg to leg, elbows soft, the gaze wanders
+    const iw = (1 - this.move) * ground * (acting ? 0 : 1), sw = Math.sin(this.time * 0.55 + this.blinkSeed);
+    this._set('hips', 0, 0, sw * 0.035 * iw); this._set('thighL', -0.04 * iw, 0.1 * iw, (0.05 - sw * 0.035) * iw); this._set('thighR', 0.03 * iw, -0.16 * iw, (-0.06 - sw * 0.035) * iw);
+    this._set('shinL', 0.07 * iw, 0, 0); this._set('shinR', 0.03 * iw, 0, 0); this._set('spine', 0, 0, -sw * 0.05 * iw); this._set('chest', -0.03 * iw, 0, 0);
+    this._set('head', 0.02 * iw, (Math.sin(this.time * 0.37 + this.blinkSeed * 2) + Math.sin(this.time * 0.83)) * 0.09 * iw, sw * 0.02 * iw);
+    this._set('upperArmL', 0.04 * iw, 0, 0.12 * iw); this._set('upperArmR', 0.04 * iw, 0, -0.12 * iw); this._set('foreArmL', -0.24 * iw, 0, 0); this._set('foreArmR', -0.24 * iw, 0, 0);
+
     // weapon stance (blend shoulder-rest idle -> trailing run)
     if (p.weaponStance === 'sword' && !acting) {
       this._add(STANCES.swordIdle, (1 - this.move) * ground);
@@ -104,10 +111,10 @@ export class Animator {
       body.position.set(0, (p.dead || 0) * 0.15, 0);
     }
     this.h.sync?.(dt); // VRM models: convert proxy bones to the VRM rig
-    // blink: swap to the closed-eyes face for ~0.12 s every few seconds (texture swap only, no recompile)
-    if (this.h.face && this.h.faceMaps && dt > 0) {
-      if (this.blinkT > 0) { this.blinkT -= dt; if (this.blinkT <= 0) this.h.face.material.map = this.h.faceMaps.open; }
-      else if ((this.blinkIn -= dt) <= 0) { this.h.face.material.map = this.h.faceMaps.closed; this.blinkT = 0.12; this.blinkIn = 2 + Math.random() * 4; }
+    // blink: the lids close for ~0.1 s every few seconds
+    if (this.h.blink && dt > 0) {
+      if (this.blinkT > 0) { this.blinkT -= dt; if (this.blinkT <= 0) this.h.blink(false); }
+      else if ((this.blinkIn -= dt) <= 0) { this.h.blink(true); this.blinkT = 0.11; this.blinkIn = 2 + Math.random() * 4; }
     }
   }
 }

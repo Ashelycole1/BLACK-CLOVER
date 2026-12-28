@@ -4,7 +4,8 @@
 export class StaticWorld {
   constructor(halfSize = 30) {
     this.boxes = [];
-    this.halfSize = halfSize;
+    this.halfSize = halfSize; this.cx = 0; this.cz = 0; // walkable square and its centre
+    this.terrain = null; // (x, z) => ground height, set by world/ground.js
   }
 
   addBox(cx, cz, w, d, h, baseY = 0) {
@@ -13,9 +14,11 @@ export class StaticWorld {
     return b;
   }
 
+  floor(x, z) { return this.terrain ? this.terrain(x, z) : 0; }
+
   /** Highest walkable surface under a circle (x,z,r) whose top is at most feetY + stepUp. */
   groundHeight(x, z, r, feetY, stepUp) {
-    let g = 0;
+    let g = this.floor(x, z);
     for (const b of this.boxes) {
       if (b.maxY > feetY + stepUp || b.maxY <= g) continue;
       if (circleOverlapsRect(x, z, r * 0.6, b)) g = b.maxY;
@@ -48,9 +51,9 @@ export class StaticWorld {
         else if (m === back) pos.z = b.minZ - r; else pos.z = b.maxZ + r;
       }
     }
-    const lim = this.halfSize - r;
-    if (pos.x < -lim) { pos.x = -lim; hit = true; } else if (pos.x > lim) { pos.x = lim; hit = true; }
-    if (pos.z < -lim) { pos.z = -lim; hit = true; } else if (pos.z > lim) { pos.z = lim; hit = true; }
+    const lim = this.halfSize - r, x0 = this.cx - lim, x1 = this.cx + lim, z0 = this.cz - lim, z1 = this.cz + lim;
+    if (pos.x < x0) { pos.x = x0; hit = true; } else if (pos.x > x1) { pos.x = x1; hit = true; }
+    if (pos.z < z0) { pos.z = z0; hit = true; } else if (pos.z > z1) { pos.z = z1; hit = true; }
     return hit;
   }
 
@@ -64,7 +67,7 @@ export class StaticWorld {
       const t = rayBox(o, dir, b, best);
       if (t >= 0 && t < best) best = t;
     }
-    if (dir.y < 0) { const tg = -o.y / dir.y; if (tg >= 0 && tg < best) best = tg; } // ground
+    if (dir.y < 0 && !this.terrain) { const tg = -o.y / dir.y; if (tg >= 0 && tg < best) best = tg; } // ground
     return best;
   }
 }

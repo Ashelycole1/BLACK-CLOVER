@@ -16,6 +16,8 @@ export const DEFAULT_BINDINGS = Object.freeze({
   pagePrev: ['WheelUp'],
   lockOn: ['Mouse1', 'KeyT'],
   transform: ['KeyV'], // Black Asta (gauge full)
+  interact: ['KeyG', 'Enter'], // free roam: beacons and shrines
+  map: ['KeyM'],
   pause: ['Escape', 'KeyP'],
   debug: ['F3'],
 });
@@ -38,7 +40,7 @@ const KEY = 'bindings.v1';
 export const REBINDABLE = [
   ['attack', 'Demon-Slayer combo'], ['antiMagicSlash', 'Anti Magic slash'], ['dodge', 'Dodge roll'], ['jump', 'Jump'],
   ['sprint', 'Sprint'], ['cast1', 'Skill 1: Bull Thrust'], ['cast2', 'Skill 2: Black Slash'], ['cast3', 'Skill 3: Black Hurricane'],
-  ['cast4', 'Skill 4: Black Meteorite'], ['transform', 'Black Asta'], ['lockOn', 'Lock on'],
+  ['cast4', 'Skill 4: Black Meteorite'], ['transform', 'Black Asta'], ['lockOn', 'Lock on'], ['interact', 'Interact'], ['map', 'World map'],
 ];
 
 /** Readable name for a binding code. */

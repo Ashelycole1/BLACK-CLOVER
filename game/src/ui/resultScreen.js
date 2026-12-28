@@ -37,7 +37,7 @@ export class ResultScreen {
     if (win) {
       const s = starsEl(stars, 3, 'stars');
       const m = document.createElement('p');
-      m.textContent = `Time ${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')} · Damage taken ${damageTaken} · Best ${best}★`;
+      m.className = 'result-facts'; for (const [k, v] of [['Time', `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`], ['Damage taken', damageTaken], ['Best', `${best} of 3 stars`]]) { const c = document.createElement('span'), n = document.createElement('b'); n.textContent = v; c.append(n, k); m.append(c); }
       this.card.append(s, m);
     }
     const b = document.createElement('button'); b.className = 'play'; b.textContent = win ? 'Play again' : 'Retry';
@@ -47,8 +47,9 @@ export class ResultScreen {
       n.addEventListener('click', (e) => { e.stopPropagation(); this.onNext(next); });
       this.card.append(n, document.createElement('br'));
     }
+    const roam = document.createElement('button'); roam.className = 'play is-quiet'; roam.textContent = 'Explore the world'; roam.addEventListener('click', (e) => { e.stopPropagation(); this.onExplore?.(); });
     const codex = document.createElement('a'); codex.href = './codex.html'; codex.textContent = 'Character Codex'; codex.className = 'codex-link';
-    this.card.append(b, document.createElement('br'), codex);
+    this.card.append(b, roam, document.createElement('br'), codex);
     this.el.hidden = false;
     document.exitPointerLock?.();
     this.onShow?.(win);

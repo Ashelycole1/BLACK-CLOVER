@@ -45,12 +45,12 @@ export const MOVE_STATES = {
         const hits = this.combat.arc(o, this.yaw, range, c.arc, hit(this, c.damage, c.knock, c.heavy));
         const cuts = this.projectiles.cutInArc(o, this.yaw, range, c.arc); // the blade itself eats magic
         feedback(this, hits, cuts, c.heavy);
-        const col = this.gauge.blackAsta ? BLACK : ANTI;
         this.fx?.slash(o.x, o.y + (c.trail === 'vertical' ? 0.3 : 0.1), o.z, this.yaw, range * 0.9, c.trail === 'vertical', true, c.trail === 'flatRev');
         if (c.heavy) {
           this.vfx.ring(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 2.2, ANTI, 0.3);
           this.fx?.dust(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 6, 1.1);
-          if (hits) this.fx?.flash(0.22);
+          this.fx?.spell.crack(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 1.7); this.fx?.spell.debris(this.pos.x + Math.sin(this.yaw) * 1.6, this.pos.z + Math.cos(this.yaw) * 1.6, 9, 3.6);
+          if (hits) { this.fx?.flash(0.22); this.cam?.kick?.(-5, 0.22); }
         }
       }
       this.anim.actionU = Math.min(1, t / total);
@@ -101,6 +101,7 @@ export const MOVE_STATES = {
       this.anim.action = k.anim;
       if (k.id === 'blackMeteorite') {
         this.ctrl.vel.y = k.leapVelocity; this.ctrl.grounded = false;
+        this.fx?.spell.gust(this.pos.x, this.pos.y, this.pos.z, 1.5, 4.6, 0.75); this.vfx?.ring(this.pos.x, this.pos.z, 2.6, 0xcfeaf2, 0.4); this.fx?.dust(this.pos.x, this.pos.z, 8, 1.2); this.cam?.kick?.(7, 0.5);
       }
       emit(EVENTS.PLAYER_SKILL, k.id);
     },
@@ -112,7 +113,7 @@ export const MOVE_STATES = {
       switch (k.id) {
         case 'bullThrust': {
           if (t >= k.dashStart && t <= k.dashEnd) {
-            if (t - dt < k.dashStart) { this.fx?.speedLines(0.45); this.fx?.dust(this.pos.x, this.pos.z, 6); }
+            if (t - dt < k.dashStart) { this.fx?.speedLines(0.45); this.fx?.dust(this.pos.x, this.pos.z, 9, 1.3); this.fx?.spell.rush(this.pos, this.yaw, k.dashEnd - k.dashStart + 0.12, this.fx.hot); this.fx?.spell.crack(this.pos.x, this.pos.z, 1.3); this.cam?.kick?.(12, 0.45); }
             const v = k.distance / (k.dashEnd - k.dashStart);
             this.ctrl.setHorizontal(fx * v, fz * v);
             const o = origin(this, 0.7, 1.0);
@@ -130,8 +131,8 @@ export const MOVE_STATES = {
             this.projectiles.fire({ wave: true, team: 'player', x: o.x, y: o.y, z: o.z, vx: fx * k.speed, vz: fz * k.speed,
               life: (k.range * b.range) / k.speed, radius: k.radius * b.range, damage: Math.round(k.damage * b.damage),
               knock: k.knock, pierce: true, spell: false, color: BLACK });
-            this.fx?.slash(o.x, o.y + 0.1, o.z, this.yaw, 2.2, true, true);
-            this.cam?.shake(0.06, 0.1);
+            this.fx?.slash(o.x, o.y + 0.1, o.z, this.yaw, 2.2, true, true); this.fx?.spell.gust(this.pos.x, this.pos.y, this.pos.z, 1.1, 1.8, 0.4, 0xe6ff9a);
+            this.cam?.shake(0.08, 0.12); this.cam?.kick?.(5, 0.25);
           }
           break;
         }
@@ -146,7 +147,8 @@ export const MOVE_STATES = {
               this.attackId = newAttackId();
               feedback(this, this.combat.sphere(o, r, hit(this, k.damage, k.knock)), 0, false);
               this.vfx.ring(o.x, o.z, r, ANTI, 0.3, 0.9);
-              this.fx?.slash(o.x, 1.0, o.z, this.yaw + i * Math.PI, r * 0.8, false, true, i % 2 === 1);
+              this.fx?.slash(o.x, o.y, o.z, this.yaw + i * Math.PI, r * 0.8, false, true, i % 2 === 1);
+              this.fx?.spell.gust(o.x, this.pos.y, o.z, r * 0.62, 2.8, 0.45, this.fx.hot);
               this.vfx.burst(o.x, o.y, o.z, 18, ANTI, 6, 0.35, 0.3, 0, 0.2);
             }
           }
@@ -154,16 +156,15 @@ export const MOVE_STATES = {
         }
         case 'blackMeteorite': {
           if (t < k.slamAt) this.ctrl.steer(dt, fx, fz, k.forward);
-          else if (!(this.skillFlags & 1)) { this.skillFlags |= 1; this.ctrl.vel.y = -24; this.ctrl.setHorizontal(0, 0); }
+          else if (!(this.skillFlags & 1)) { this.fx?.spell.rush(this.pos, this.yaw, 0.3, this.fx.hot); this.cam?.kick?.(9, 0.35); this.skillFlags |= 1; this.ctrl.vel.y = -24; this.ctrl.setHorizontal(0, 0); }
           if ((this.skillFlags & 1) && !(this.skillFlags & 2) && this.ctrl.grounded) {
             this.skillFlags |= 2;
             const o = origin(this, 0.6, 0.5), r = k.radius * b.range;
             feedback(this, this.combat.sphere(o, r, hit(this, k.damage, k.knock, true)), this.projectiles.cutInSphere(o, r), true);
-            this.vfx.ring(o.x, o.z, r * 1.2, ANTI, 0.45);
-            this.vfx.ring(o.x, o.z, r * 0.7, 0x333333, 0.35);
-            this.vfx.burst(o.x, 0.2, o.z, 40, ANTI, 8, 0.6, 0.35, 10, 3);
+            this.fx?.slam(o.x, o.z, r);
+            this.vfx.burst(o.x, this.pos.y + 0.2, o.z, 40, ANTI, 8, 0.6, 0.35, 10, 3);
             this.cam?.shake(0.3, 0.15);
-            this.fx?.flash(0.35); this.fx?.dust(o.x, o.z, 12, 1.6); this.fx?.speedLines(0.35);
+            this.fx?.flash(0.35); this.cam?.kick?.(-8, 0.35);
           }
           break;
         }

@@ -49,3 +49,14 @@ export function createBones(shoulderScale = 1) {
   }
   return { root: list[0], list, byName };
 }
+
+/** Bones placed on a body's own joints (metres, bind pose, all unrotated). Returns { root, list, byName }. */
+export function createBonesAt(joints) {
+  const list = [], byName = {};
+  for (const [name, parent] of BONES) {
+    const b = new THREE.Bone(); b.name = name; b.position.copy(joints[name]);
+    if (parent) { b.position.sub(joints[parent]); byName[parent].add(b); }
+    list.push(b); byName[name] = b;
+  }
+  return { root: list[0], list, byName };
+}

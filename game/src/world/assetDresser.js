@@ -3,14 +3,12 @@
 // Materials are converted to toon shading so mixed packs match the game's cel look.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { toonGradient } from '../characters/skinning.js';
 import { applyWind } from './ambience.js';
 
 // How many of each category to place, where, and at what size (metres, longest side)
+// (trees and bushes come from foliage.js so every plant shares one painted style)
 const PLAN = {
-  tree: { count: 14, zone: 'edge', size: [4.5, 7], collide: 0.6 },
   rock: { count: 10, zone: 'edge', size: [0.8, 2], collide: 0.8 },
-  bush: { count: 14, zone: 'meadow', size: [0.8, 1.6] },
   flower: { count: 26, zone: 'meadow', size: [0.3, 0.7] },
   barrel: { count: 4, zone: 'village', size: [0.9, 1.1], collide: 0.7 },
   crate: { count: 4, zone: 'village', size: [0.9, 1.2], collide: 0.8 },
@@ -20,7 +18,7 @@ const PLAN = {
   banner: { count: 3, zone: 'village', size: [2.4, 3], collide: 0.4 },
 };
 
-export async function dressArena(scene, world, rnd, landmarks = []) {
+export async function dressArena(scene, world, rnd, landmarks = [], L = {}) {
   let manifest;
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}assets/manifest.json`);
@@ -37,11 +35,11 @@ export async function dressArena(scene, world, rnd, landmarks = []) {
   for (const m of manifest.models) (byCat[m.category] ||= []).push(m);
 
   const occupied = (x, z, r) => world.boxes.some((b) => x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r)
-    || (Math.abs(x) < 3 && Math.abs(z) < 26) || (Math.abs(z - 2) < 3 && Math.abs(x) < 23); // keep paths clear
+    || (L.paths || []).some((p) => Math.abs(x - p.x) < p.w / 2 + r && Math.abs(z - p.z) < p.d / 2 + r); // keep paths clear
   const pick = (zone) => {
     for (let i = 0; i < 40; i++) {
       let x, z;
-      if (zone === 'edge') { const a = rnd() * Math.PI * 2, r = 22 + rnd() * 6; x = Math.sin(a) * r; z = Math.cos(a) * r; } else {
+      if (zone === 'edge') { const a = rnd() * Math.PI * 2, r = (L.half ?? 30) - 8 + rnd() * 6; x = Math.sin(a) * r; z = Math.cos(a) * r; } else {
         const span = zone === 'village' ? 18 : 26; x = (rnd() - 0.5) * span * 2; z = (rnd() - 0.5) * span * 2;
       }
       if (Math.abs(x) < 28.5 && Math.abs(z) < 28.5 && !occupied(x, z, 1.2)) return [x, z];
@@ -62,7 +60,7 @@ export async function dressArena(scene, world, rnd, landmarks = []) {
     if (L.collide) world.addBox(L.x, L.z, L.collide, L.collide, 2);
     placed++;
   }
-  for (const [cat, plan] of Object.entries(PLAN)) {
+  if (L.dress !== false) for (const [cat, plan] of Object.entries(PLAN)) {
     const options = byCat[cat]; if (!options?.length) continue;
     for (let i = 0; i < plan.count; i++) {
       const spot = pick(plan.zone); if (!spot) continue;
@@ -96,7 +94,7 @@ function toonify(root) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = o.receiveShadow = true;
-    const conv = (m) => new THREE.MeshToonMaterial({ color: m.color || 0xffffff, map: m.map || null, gradientMap: toonGradient(),
+    const conv = (m) => new THREE.MeshLambertMaterial({ color: m.color || 0xffffff, map: m.map || null,
       transparent: m.transparent, alphaTest: m.alphaTest || (m.map && m.transparent ? 0.4 : 0), side: m.side, vertexColors: !!o.geometry.attributes.color });
     o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
   });

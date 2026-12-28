@@ -1,6 +1,7 @@
 // DOM HUD v1: HP, stamina, Anti Magic gauge, 4 skill slots (cooldown sweep + cost), boss bar, wave banner,
 // tip bubble (Nero), lock-on reticle with enemy HP. Writes the DOM only when values change.
 import * as THREE from 'three';
+import { icon as moveIcon } from './icons.js';
 
 const _v = new THREE.Vector3();
 
@@ -25,7 +26,9 @@ export class Hud {
     this.slotEls = skills.map((k, i) => {
       const s = div('slot', this.slots);
       div('slot-key', s, keys[i]);
-      div('slot-name', s, k.short);
+      const icon = div('slot-name', s);
+      icon.innerHTML = moveIcon(k.anim); if (!icon.firstChild) icon.textContent = k.short;
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', k.name);
       div('slot-cost', s, String(k.cost));
       const sweep = div('slot-sweep', s);
       s.title = `${k.name} (${k.cost} gauge)`;

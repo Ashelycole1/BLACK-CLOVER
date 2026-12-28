@@ -4,7 +4,7 @@
 
 export const BUTTONS = Object.freeze([
   'jump', 'dodge', 'sprint', 'attack', 'cast1', 'cast2', 'cast3', 'cast4',
-  'pageNext', 'pagePrev', 'lockOn', 'antiMagicSlash', 'transform', 'pause', 'debug',
+  'pageNext', 'pagePrev', 'lockOn', 'antiMagicSlash', 'transform', 'interact', 'map', 'pause', 'debug',
 ]);
 export const AXES = Object.freeze(['move', 'look']);
 

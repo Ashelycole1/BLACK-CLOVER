@@ -7,7 +7,7 @@ import { settings } from '../settings.js';
 // standard mapping button indices
 const MAP = {
   jump: [0], dodge: [1], attack: [2], cast1: [3], cast2: [5], cast3: [4], cast4: [7],
-  antiMagicSlash: [6], transform: [8], sprint: [10], lockOn: [11], pause: [9], pageNext: [15], pagePrev: [14],
+  antiMagicSlash: [6], transform: [8], sprint: [10], lockOn: [11], pause: [9], pageNext: [15], pagePrev: [14], interact: [13], map: [12],
 };
 const tmp = { x: 0, y: 0 };
 

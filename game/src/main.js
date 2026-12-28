@@ -9,9 +9,13 @@ import { GamepadSource } from './core/input/gamepad.js';
 import { PhoneRemoteSource } from './core/input/phoneRemote.js';
 import { loadBindings } from './data/bindings.js';
 import { on, EVENTS } from './core/events.js';
-import { buildArena } from './world/arena.js';
+import { OpenWorld } from './world/openWorld.js';
+import { material } from './world/arena.js';
+import { Explore } from './game/explore.js';
+import { BladeTrail } from './fx/bladeTrail.js';
+import { bodyDetail } from './characters/farBody.js';
+import { heatVein } from './characters/weapons.js';
 import { setupLighting } from './world/lighting.js';
-import { dressArena } from './world/assetDresser.js';
 import { Villagers } from './world/villagers.js';
 import { Ambience } from './world/ambience.js';
 import { GrimoireCompanion } from './characters/grimoireCompanion.js';
@@ -28,6 +32,7 @@ import { Combat, COMBAT_EVENTS } from './combat/combat.js';
 import { Projectiles } from './magic/projectiles.js';
 import { Vfx } from './fx/vfx.js';
 import { AnimeFx } from './fx/animeFx.js';
+import { BlobShadows } from './fx/blobShadows.js';
 import { Director } from './enemies/director.js';
 import { Spawner } from './enemies/spawner.js';
 import { BOSS_EVENTS } from './enemies/revchi.js';
@@ -36,14 +41,15 @@ import { Hud } from './ui/hud.js';
 import { DamageNumbers } from './ui/damageNumbers.js';
 import { Dialogue } from './ui/dialogue.js';
 import { Menu } from './ui/menu/menu.js';
+import './ui/interface.css';
 import './ui/menu/menu.css';
-import { MenuCamera } from './game/menuCamera.js';
+import { LobbyStage } from './game/lobbyStage.js';
 import { BossIntro } from './game/bossIntro.js';
 import { Music } from './audio/music.js';
 import { settings, DIFFICULTY } from './core/settings.js';
 import { ResultScreen } from './ui/resultScreen.js';
 import { WorldMap } from './ui/worldMap.js';
-import { CHAPTERS } from './data/menu.js';
+import { CHAPTERS, ROSTER } from './data/menu.js';
 import { Sfx } from './audio/sfx.js';
 import { Chapter } from './game/chapter.js';
 import { Allies } from './game/allies.js';
@@ -62,11 +68,11 @@ engine.canvas.setAttribute('role', 'img');
 engine.canvas.setAttribute('aria-label', 'Clover Arena game view. Use the keyboard or mouse; the menus are readable by screen readers.');
 const scene = engine.scene;
 const SUN = new Vector3(-0.5, 0.3, 0.8).normalize(); // low dusk sun in the south-west
-setupLighting(scene, engine.quality, LAYOUT.theme?.light || 'dusk', SUN);
-window.cloverLoad?.(35, `Building ${CH.arena === 'sosshi' ? 'Sosshi' : 'Hage'}…`);
-const { world, mats: arenaMats, sky, chimneys } = buildArena(scene, SUN, LAYOUT);
-const ambience = new Ambience(scene, { mats: arenaMats, sky, chimneys, windmill: LAYOUT.windmill, weather: LAYOUT.theme?.weather }); // wind, fireflies, smoke, birds, windmill
-{ let seed = 99; dressArena(scene, world, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, LAYOUT.landmarks || []); } // CC0 packs, if imported (docs/ASSETS.md)
+const lights = setupLighting(scene, engine.quality, LAYOUT.theme?.light || 'dusk', SUN);
+window.cloverLoad?.(35, `Building ${LAYOUT.name}…`);
+const open = new OpenWorld(scene, SUN, CH.arena), { world } = open;
+const ambience = new Ambience(scene, { mats: { glass: material('glass'), water: material('water') }, sky: open.sky, isles: open.isles, chimneys: open.regions[open.home].chimneys, windmill: LAYOUT.windmill, weather: LAYOUT.theme?.weather }); // wind, fireflies, smoke, birds, windmill
+open.dress().then(() => engine.bakeShadows()); // CC0 packs, if imported (docs/ASSETS.md)
 
 // ---- input ----
 const kbm = new KeyboardMouseSource(engine.canvas);
@@ -74,8 +80,10 @@ const input = new InputManager([kbm, new GamepadSource()]);
 
 // ---- systems ----
 const combat = new Combat();
-const vfx = new Vfx(scene, engine.quality.particleCap);
-const fx = new AnimeFx(scene);
+const floor = (x, z) => world.floor(x, z);
+const vfx = new Vfx(scene, engine.quality.particleCap, floor);
+const fx = vfx.fx = new AnimeFx(scene, floor);
+const blobs = new BlobShadows(scene);
 const projectiles = new Projectiles(scene, world, combat, vfx);
 const director = new Director();
 const cam = new ThirdPersonCamera(engine.camera, world);
@@ -89,6 +97,7 @@ player.spawn(PLAYER_SPAWN);
 player.assistTargets = combat.targets;
 combat.add(player);
 cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
+const blade = astaModel.root.getObjectByName('weapon'), trail = blade?.userData.tip ? new BladeTrail(scene, blade) : null;
 
 const ctx = { scene, world, combat, projectiles, vfx, fx, director, player };
 const spawner = new Spawner(ctx, LAYOUT.enemySpawns);
@@ -132,11 +141,11 @@ on(EVENTS.ROOT_BROKEN, () => { sfx.cut(); hud.showBanner('Chains cut!', 0.9); })
 on(EVENTS.ENEMY_ATTACK, (e, kind) => { if (kind === 'cast' || kind === 'volley') sfx.enemyCast(); if (kind === 'lash' || kind === 'bind') sfx.chain(); });
 on(COMBAT_EVENTS.HIT, (hit, target, dealt) => {
   if (target === player) { sfx.hurt(); fx.spark(target.pos.x, 1.2, target.pos.z, 0xff6b3d, 1.1); dmg.spawn(target.pos.x, 1.8, target.pos.z, dealt, 'taken'); return; }
-  fx.spark(target.pos.x, 1.15, target.pos.z, hit.heavy ? 0xffe9a8 : 0xffffff, hit.heavy ? 2.0 : 1.3);
+  const ty = (target.pos.y || 0) + 1.15; fx.spark(target.pos.x, ty, target.pos.z, hit.heavy ? 0xffd98a : 0xf4ffd6, hit.heavy ? 2.2 : 1.35); if (hit.heavy) fx.spell.debris(target.pos.x, target.pos.z, 6, 3);
   sfx.hit(hit.heavy);
   dmg.spawn(target.pos.x, 1.9, target.pos.z, dealt, hit.heavy ? 'heavy' : 'normal');
 });
-on(COMBAT_EVENTS.KILL, (t) => { if (t !== player) sfx.enemyDie(); if (t.d?.kind === 'boss') villagers.setMood('cheer'); });
+on(COMBAT_EVENTS.KILL, (t) => { if (t !== player) { sfx.enemyDie(); fx.spell.wave(t.pos.x, t.pos.z, t.d?.kind === 'boss' ? 9 : 2.6, fx.hot, 0.6); if (t.d?.kind === 'boss') fx.slam(t.pos.x, t.pos.z, 4.5); } if (t.d?.kind === 'boss') villagers.setMood('cheer'); });
 on(COMBAT_EVENTS.SPELL_CUT, (p) => { sfx.cut(); fx.spark(p.x, p.y, p.z, 0xe8ffe8, 1.8); });
 const currentBoss = () => director.enemies.find((e) => e.d.kind === 'boss' && e.alive);
 on(BOSS_EVENTS.SHIELD, (up) => { if (!up) { sfx.shieldBreak(); hud.showBanner('Shield shattered!', 1); } else { const b = currentBoss(); hud.showTip(`${b?.d.name || 'The boss'} raised ${b?.d.shieldName || 'a shield'}. Anti Magic shatters it!`, 4); } });
@@ -160,51 +169,46 @@ const DEMO = params.has('demo');
 const NO_LOCK = params.has('nolock') || DEMO;
 const GOD = params.has('god');
 const chapter = new Chapter(CH, { dialogue, hud, spawner, player, sfx, results });
-const menuCam = new MenuCamera(engine.camera);
 let state = 'menu';
 let mode = params.has('arena') ? 'arena' : 'story';
-const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}${mode === 'arena' ? 'arena' : `chapter=${CHAPTER_ID}&retry&play`}`;
+const restartUrl = () => `?${NO_LOCK ? 'nolock&' : ''}${mode === 'arena' ? 'arena' : mode === 'explore' ? 'explore' : `chapter=${CHAPTER_ID}&retry&play`}`;
 const chapterUrl = (id) => `?${NO_LOCK ? 'nolock&' : ''}chapter=${id}&play`;
 const arena = new ArenaMode({ hud, spawner, player, sfx, results });
 const menu = new Menu({
   sfx,
   onStart: (id) => { if (id === CHAPTER_ID) startChapter(); else location.search = chapterUrl(id); },
   onArena: () => startArena(),
+  onExplore: () => startExplore(),
   onMap: () => worldMap.render(CHAPTER_ID, unlocked()),
   onBindings: () => { kbm.bindings = loadBindings(); },
   onResume: () => { if (NO_LOCK) setPlaying(); else kbm.requestLock(); },
   onRestart: () => { location.search = restartUrl(); },
   onQuit: () => { location.search = NO_LOCK ? '?nolock' : ''; },
-  onScreen: (name) => { menuCam.setMode(name === 'characters' ? 'pedestal' : 'flyover', player.pos); if (name !== 'characters') showModel('asta'); },
-  onCharacter: (c) => showModel(c.id),
+  onScreen: (name) => { lobby?.setShot(name === 'characters' ? 'focus' : name.startsWith('opening') ? name : 'squad'); },
+  onCharacter: (c) => lobby?.setShot('focus', ROSTER.indexOf(c)),
 });
 
-// character select: swap the figure on the square to the selected character (models cached)
-const showModels = new Map([['asta', { h: astaModel, anim: player.animator, params: player.anim }]]);
-let shown = 'asta';
-async function showModel(id) {
-  if (id === shown) return;
-  shown = id;
-  if (!showModels.has(id)) {
-    const h = await createCharacter(id, LOOKS[id]);
-    const params = animParams(); params.weaponStance = LOOKS[id].weapon?.id === 'demonSlayer' ? 'sword' : 'none';
-    showModels.set(id, { h, anim: new Animator(h), params });
-    scene.add(h.root);
-  }
-  for (const [k, m] of showModels) m.h.root.visible = k === shown;
+// the lobby (squad waiting in the hall) plays behind the menus; it is freed when a chapter starts
+let lobby = null;
+if (!DEMO && !params.has('go') && !params.has('explore')) {
+  lobby = new LobbyStage(ROSTER, LOOKS, (id) => createCharacter(id, LOOKS[id]), (i) => menu.characters(i));
+  menu.root.prepend(lobby.plates); engine.stage = lobby;
+  window.cloverLoad?.(70, 'Gathering the squad…'); await lobby.ready;
 }
+function leaveLobby() { if (!lobby) return; engine.stage = null; lobby.dispose(); lobby = null; engine.bakeShadows(); }
 results.onRetry = () => { location.search = restartUrl(); };
 const worldMap = new WorldMap();
 const unlocked = () => CHAPTERS.filter((c) => c.ready).map((c) => c.id);
 results.onNext = (next) => { results.el.hidden = true; worldMap.travel(CHAPTER_ID, next, unlocked()).then(() => { location.search = chapterUrl(next); }); };
 
-function setPlaying() { state = 'playing'; menu.hide(); hud.root.hidden = false; showModel('asta'); }
+function setPlaying() { state = 'playing'; menu.hide(); hud.root.hidden = false; leaveLobby(); }
 function startChapter() {
   setPlaying();
   music.play('battle');
   cam.setYaw(PLAYER_SPAWN.yaw - Math.PI);
   if (!NO_LOCK) kbm.requestLock(); // the menu click is the user gesture pointer lock needs
-  chapter.run(params.has('retry'));
+  if (DEMO) { chapter.run(params.has('retry')); return; }
+  const c = CHAPTERS.find((x) => x.id === CHAPTER_ID); menu.deploy(c.id, c.title, c.place); setTimeout(() => chapter.run(params.has('retry')), 2400);
 }
 function startArena() {
   mode = 'arena';
@@ -214,6 +218,17 @@ function startArena() {
   if (!NO_LOCK) kbm.requestLock();
   villagers.setMood('danger');
   arena.run();
+}
+let explore = null;
+async function startExplore() {
+  mode = 'explore'; setPlaying(); state = 'loading'; hud.root.hidden = true;
+  if (!NO_LOCK) kbm.requestLock();
+  const card = menu.deploy('ch1', 'Open world', 'Opening the gates', true);
+  explore = new Explore({ open, scene, player, spawner, director, hud, cam, sfx, music, vfx,
+    onMission: (c) => { location.search = `?${NO_LOCK ? 'nolock&' : ''}chapter=${c.id}&go`; },
+    release: () => { state = 'map'; document.exitPointerLock?.(); }, resume: () => { state = 'playing'; if (!NO_LOCK) kbm.requestLock(); } });
+  await explore.start((u, name) => card.step(u, name)); lights.follow(player.pos.x, player.pos.z);
+  engine.renderer.compile(scene, engine.camera); engine.bakeShadows(); music.play('explore'); state = 'playing'; hud.root.hidden = false; card.done();
 }
 function pauseGame() { if (state !== 'playing') return; state = 'paused'; menu.pause(); }
 
@@ -244,8 +259,9 @@ on(EVENTS.WAVE, (i) => {
 hud.root.hidden = true;
 window.cloverLoad?.(80, 'Summoning the villagers…');
 spawner.prewarm(); // build enemy templates now, not mid-fight
-requestAnimationFrame(() => { engine.renderer.compile(scene, engine.camera); window.cloverLoad?.(100); }); // pre-compile shaders, then reveal
-if (DEMO) startChapter();
+requestAnimationFrame(() => { engine.renderer.compile(scene, engine.camera); if (lobby) menu.portraits = lobby.portraits(engine.renderer); window.cloverLoad?.(100); }); // pre-compile shaders, then reveal
+if (DEMO || params.has('go')) startChapter();
+else if (params.has('explore')) startExplore();
 else {
   music.play('menu');
   if (params.has('arena')) { menu.root.classList.add('is-open'); menu.title(); }
@@ -269,26 +285,8 @@ if (params.has('record')) {
   const secs = +params.get('record');
   if (secs > 0) setTimeout(() => recorder.stop(), secs * 1000);
 }
+results.onExplore = () => { location.search = NO_LOCK ? '?nolock&explore' : '?explore'; };
 results.onShow = (win) => { state = 'results'; villagers.setMood(win ? 'cheer' : 'danger'); if (recorder.recording) setTimeout(() => recorder.stop(), 2500); };
-
-// character-select showcase: Asta cycles through his moves on the village square
-const SHOW = [['idle', 1.6], ['attack1', 0.5], ['attack2', 0.5], ['attack3', 0.8], ['idle', 0.8], ['thrust', 0.7], ['hurricane', 1.0], ['meteorite', 1.2]];
-let showI = 0, showT = 0;
-function showcase(dt) {
-  const a = player.anim;
-  showT += dt;
-  if (showT > SHOW[showI][1]) { showT = 0; showI = (showI + 1) % SHOW.length; }
-  const [name, dur] = SHOW[showI];
-  const on = menu.screen === 'characters' && name !== 'idle';
-  a.action = on ? name : null; a.actionU = Math.min(1, showT / dur);
-  a.spin = on && name === 'hurricane' ? a.actionU * Math.PI * 4 : 0;
-  a.speed = 0; a.grounded = true; a.roll = -1; a.dead = 0;
-  const m = showModels.get(shown) || showModels.get('asta');
-  if (m.params !== a) { m.params.action = shown === 'asta' ? a.action : (on ? 'cast' : null); m.params.actionU = a.actionU; }
-  m.h.root.position.set(player.pos.x, 0, player.pos.z);
-  m.h.root.rotation.y = PLAYER_SPAWN.yaw;
-  m.anim.update(dt, m.params);
-}
 
 let wasFull = false;
 const loop = new Loop({
@@ -320,14 +318,13 @@ const loop = new Loop({
     spawner.update(dt);
     projectiles.update(dt);
     vfx.update(dt);
-    if (mode === 'arena') arena.update(dt); else chapter.update(dt);
+    if (mode === 'explore') explore.update(dt, s); else if (mode === 'arena') arena.update(dt); else chapter.update(dt);
     if (player.gauge.full && !wasFull && !player.gauge.blackAsta) sfx.gaugeFull();
     wasFull = player.gauge.full;
   },
   render(alpha, frameDt) {
     if (state === 'menu') {
-      showcase(frameDt);
-      menuCam.update(frameDt);
+      lobby?.update(frameDt); engine.render(); engine.sample(frameDt); debug.frame(frameDt); return; // nothing in the arena is on screen
     } else if (state === 'cutscene') {
       player.render(1, frameDt);
       spawner.render(1, frameDt);
@@ -340,12 +337,22 @@ const loop = new Loop({
       const r = astaModel.root.position;
       cam.render(r.x, r.y, r.z, frameDt, a);
     }
+    const pp = astaModel.root.position, live = state === 'playing' && combat.hitstop <= 0;
+    open.track(pp.x, pp.z); if (lights.follow(pp.x, pp.z)) engine.bakeShadows();
+    if (explore) { ambience.follow(pp.x, pp.z); if (state === 'playing') explore.render(frameDt); }
+    const st = player.state, swing = st === 'attack' || st === 'slash' || st === 'skill', dark = player.gauge.blackAsta;
+    fx.hot = dark ? 0xff6a48 : 0xe6ff9a; heatVein(dark ? 1 : 0); fx.spell.aura(pp, dark, 0xff6a48, frameDt); trail?.update(live ? frameDt : 0, swing, fx.hot, dark ? 0x1a0508 : 0x0b0a18);
     ambience.update(state === 'paused' ? 0 : frameDt);
     villagers.render(state === 'paused' ? 0 : frameDt);
     allies.render(state === 'paused' ? 0 : frameDt);
-    grimoire.follow(state === 'menu' ? (showModels.get(shown)?.h.root || astaModel.root) : astaModel.root);
-    grimoire.root.visible = !!grimoire.root.children.length && (state !== 'menu' || shown === 'asta');
+    grimoire.follow(astaModel.root); grimoire.root.visible = !!grimoire.root.children.length;
     grimoire.update(state === 'paused' ? 0 : frameDt);
+    blobs.begin();
+    blobs.add(astaModel.root, 1.2, world.groundHeight(player.pos.x, player.pos.z, 0.4, player.pos.y, 0.1));
+    for (const e of director.enemies) { blobs.add(e.h.root, 1.3, floor(e.pos.x, e.pos.z)); if (e.d.kind !== 'boss') bodyDetail(e.h, Math.hypot(e.pos.x - pp.x, e.pos.z - pp.z)); }
+    for (const v of villagers.list) if (v.h.root.visible) blobs.add(v.h.root);
+    for (const a of allies.list) blobs.add(a.h.root);
+    blobs.end();
     fx.update(state === 'playing' || state === 'cutscene' ? frameDt : 0);
     engine.render();
     engine.sample(frameDt);
@@ -358,4 +365,4 @@ const loop = new Loop({
 loop.start();
 
 // dev-only handle for debugging in the browser console (stripped from production builds)
-if (import.meta.env.DEV) window.__clover = { player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder, menu, music, engine, settings, grimoire, fx, villagers, bossIntro };
+if (import.meta.env.DEV) window.__clover = { open, fx, vfx, hud, get explore() { return explore; }, get lobby() { return lobby; }, player, director, combat, spawner, lockOn, cam, projectiles, chapter, recorder, menu, music, engine, settings, grimoire, fx, villagers, bossIntro };

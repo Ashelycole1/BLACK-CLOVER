@@ -25,7 +25,7 @@ export class ThirdPersonCamera {
     this.prevYaw = 0; this.prevPitch = 0.32;
     this.focus = { x: 0, y: 0, z: 0 };
     this.dist = tuning.distance;
-    this.shakeT = 0; this.shakeDur = 0; this.shakeAmp = 0; this.shakeTime = 0;
+    this.kickT = 0; this.kickAmp = 0; this.shakeT = 0; this.shakeDur = 0; this.shakeAmp = 0; this.shakeTime = 0;
     this.shakeEnabled = localStorage.getItem('clover.shake') !== 'off';
     this._o = { x: 0, y: 0, z: 0 };
     this._d = { x: 0, y: 0, z: 0 };
@@ -49,6 +49,9 @@ export class ThirdPersonCamera {
     this.shakeAmp = Math.min(this.t.maxShake, Math.max(this.shakeAmp * (this.shakeT > 0 ? 1 : 0), intensity));
     this.shakeT = this.shakeDur = Math.min(0.15, duration); // COMBAT_AND_BALANCE: <= 150 ms
   }
+
+  /** Brief field-of-view punch (degrees). Negative pulls in, positive rushes out. */
+  kick(deg, seconds = 0.3) { if (!this.shakeEnabled) return; this.kickAmp = deg; this.kickT = this.kickDur = seconds; }
 
   /** Render: place the camera around the interpolated target. alpha interpolates look between ticks. */
   render(tx, ty, tz, frameDt, alpha) {
@@ -76,7 +79,7 @@ export class ThirdPersonCamera {
     this.dist = want < this.dist ? want : this.dist + (want - this.dist) * damp(t.zoomOutRate, frameDt);
 
     let px = o.x + d.x * this.dist, py = o.y + d.y * this.dist, pz = o.z + d.z * this.dist;
-    if (py < 0.3) py = 0.3;
+    const low = (this.world.floor?.(px, pz) ?? 0) + 0.3; if (py < low) py = low;
 
     if (this.shakeT > 0) {
       this.shakeTime += frameDt;
@@ -85,6 +88,7 @@ export class ThirdPersonCamera {
       px += Math.sin(f * 1.3) * a; py += Math.sin(f * 1.7 + 1) * a; pz += Math.sin(f * 1.1 + 2) * a;
     }
 
+    if (this.kickT > 0) { this.kickT = Math.max(0, this.kickT - frameDt); this.baseFov ??= this.cam.fov; const u = this.kickT / this.kickDur; this.cam.fov = this.baseFov + this.kickAmp * u * u; this.cam.updateProjectionMatrix(); }
     this.cam.position.set(px, py, pz);
     this.cam.lookAt(o.x, o.y, o.z);
   }

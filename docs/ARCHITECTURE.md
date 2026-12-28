@@ -16,12 +16,20 @@ game/src/
       gamepad.js           source: Gamepad API (optional)
       inputManager.js      merges sources into one action state per frame
   characters/
-    humanoid.js            procedural skinned humanoid from a looks spec (1 SkinnedMesh + outline); spawnHumanoid() clones templates
-    rig.js, skinning.js    skeleton definition, height-band skin weights, toon ramp, outline material
+    humanBody.js           CC0 human mesh: blend builds, cut and drape clothing
+    humanoid.js            dressed, skinned character from a looks spec; spawnHumanoid() clones templates
+    farBody.js             light body swapped in for people beyond about 9 m
     hair.js, weapons.js    hairstyles, Demon-Slayer/Demon-Dweller swords, chains
     animator.js, poses.js  procedural locomotion + keyframed action poses (visual only)
   combat/combat.js         damage formula, arc/sphere hit queries, hit-stop, combat events
-  fx/vfx.js                particles (1 draw call), slash trails, shockwaves, telegraph decals
+  fx/vfx.js                particles (1 draw call), telegraph decals
+  fx/spellFx.js, glsl.js   shader effects: arcs, flares, shockwaves, ground cracks, debris, rush, gust, aura (pooled)
+  fx/bladeTrail.js         ribbon sampled from the real blade
+  game/explore.js          free roam: camps, shrines, lost pages, mission beacons; worldSave.js keeps progress
+  ui/exploreHud.js         compass, place cards, prompt, travel map
+  world/openWorld.js       one map, home region at the scene origin; expand() adds the other regions; tiles hidden by distance
+  world/arena.js           buildRegion(): one settlement from its layout (data/arenas/)
+  world/buildings.js, ground.js, flame.js   building kit, terrain and water, campfires
   game/chapter1.js         chapter flow: scenes, waves, boss, results
   codex/main.js            Character Codex page
   player/

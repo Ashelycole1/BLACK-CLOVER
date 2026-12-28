@@ -10,16 +10,17 @@ uniform vec3 top; uniform vec3 horizon; uniform vec3 bottom; uniform vec3 sunDir
 varying vec3 vDir;
 void main() {
   float h = vDir.y;
-  vec3 col = h > 0.0 ? mix(horizon, top, pow(h, 0.55)) : mix(horizon, bottom, pow(-h, 0.4));
+  vec3 col = h > 0.0 ? mix(horizon, top, pow(h, 0.62)) : mix(horizon, bottom, pow(-h, 0.4));
   float sun = max(dot(normalize(vDir), normalize(sunDir)), 0.0);
   col += sunColor * (pow(sun, 400.0) * 1.5 + pow(sun, 12.0) * 0.35);
   gl_FragColor = vec4(col, 1.0);
+  #include <colorspace_fragment>
 }`;
 
 export const SKY_PRESETS = {
-  dusk: { top: 0x4a6fb3, horizon: 0xffb47a, bottom: 0x6b5a6e, sun: 0xffd2a0, mountains: [0x8c7f9e, 0x6f6888], cloud: 0xffe0cc },
-  night: { top: 0x0b1230, horizon: 0x3c3a72, bottom: 0x12182a, sun: 0xd6e6ff, mountains: [0x262c4c, 0x1e2440], cloud: 0x7c88b4 }, // moonlit
-  day: { top: 0x3f8fe0, horizon: 0xcfe9ff, bottom: 0x7c9a6a, sun: 0xfff6e0, mountains: [0x8fa8c0, 0x7891ab], cloud: 0xffffff },
+  dusk: { top: 0x3c4f9c, horizon: 0xf6b98f, bottom: 0xe0a68a, sun: 0xffc98a, mountains: [0x6a5f92, 0x8a7ba6], cloud: 0xffd9c4, rock: 0x6b5b86, runes: 0xffc45e },
+  night: { top: 0x0b1230, horizon: 0x4a4f8c, bottom: 0x2a2f58, sun: 0xd6e6ff, mountains: [0x20264a, 0x2f3664], cloud: 0x7c88b4, rock: 0x343c6c, runes: 0x74d8ff }, // moonlit
+  day: { top: 0x3f8fe0, horizon: 0xcfe9ff, bottom: 0xbcd6de, sun: 0xfff6e0, mountains: [0x6f93b8, 0x93b4d0], cloud: 0xffffff, rock: 0x7f8ea6, runes: 0xffd76a },
 };
 
 export function buildSky(scene, presetName = 'dusk', sunDir = new THREE.Vector3(-0.6, 0.25, -0.75)) {
@@ -33,19 +34,18 @@ export function buildSky(scene, presetName = 'dusk', sunDir = new THREE.Vector3(
   dome.renderOrder = -10;
   group.add(dome);
 
-  // mountains: two jagged rings, the far one lighter (aerial perspective)
-  const rings = [];
+  // mountains: two ridgelines from layered noise, fading into the horizon colour at their feet (aerial haze)
+  const rings = [], haze = new THREE.Color(p.horizon), v0 = new THREE.Color();
   for (let ring = 0; ring < 2; ring++) {
-    const R = 150 + ring * 40, n = 64, pos = [], col = [];
-    const c = new THREE.Color(p.mountains[ring]);
-    let s = 7 + ring * 13;
-    const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-    const heights = Array.from({ length: n }, (_, i) => 10 + rnd() * 22 + Math.sin(i * 0.7 + ring) * 8 + (i % 9 === 0 ? 18 : 0));
+    const R = 165 + ring * 38, n = 200, pos = [], col = [], c = new THREE.Color(p.mountains[ring]);
+    const ridge = (i) => { const a = ((i % n) / n) * Math.PI * 2, r = (f, o) => 1 - Math.abs(Math.sin(a * f + o)); // sharp crests
+      return 8 + ring * 9 + 24 * Math.pow(r(3, ring * 2.1 + 0.4), 1.6) + 12 * r(7, ring + 1.7) + 5 * r(17, 0.6 + ring) + 2.2 * r(41, 2.2); };
     for (let i = 0; i < n; i++) {
-      const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2;
-      const h0 = heights[i], h1 = heights[(i + 1) % n];
-      const v = [[Math.sin(a0) * R, -2, Math.cos(a0) * R], [Math.sin(a1) * R, -2, Math.cos(a1) * R], [Math.sin(a1) * R, h1, Math.cos(a1) * R], [Math.sin(a0) * R, h0, Math.cos(a0) * R]];
-      for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(...v[k]); const shade = v[k][1] > 5 ? 1.1 : 0.85; col.push(c.r * shade, c.g * shade, c.b * shade); }
+      const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2, h0 = ridge(i), h1 = ridge(i + 1);
+      const v = [[Math.sin(a0) * R, -4, Math.cos(a0) * R], [Math.sin(a1) * R, -4, Math.cos(a1) * R], [Math.sin(a1) * R, h1, Math.cos(a1) * R], [Math.sin(a0) * R, h0, Math.cos(a0) * R]];
+      const slope = (k) => 1 + Math.max(-0.13, Math.min(0.13, (ridge(k + 2) - ridge(k + n - 2)) * 0.016)); // light side / shade side, shared by neighbours
+      const lit = [slope(i), slope(i + 1), slope(i + 1), slope(i)];
+      for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(...v[k]); v0.copy(c).multiplyScalar(lit[k]).lerp(haze, v[k][1] < 0 ? 0.96 : 0.12 + ring * 0.2); col.push(v0.r, v0.g, v0.b); }
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));

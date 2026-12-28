@@ -2,6 +2,7 @@
 // Each builder pushes geometry into material buckets (merged later = few draw calls) and adds colliders.
 import * as THREE from 'three';
 import { worldUV } from './textures.js';
+import { treeGeometry, bushGeometry } from './foliage.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
 
@@ -17,6 +18,12 @@ export class Kit {
     if (!this.buckets.has(mat)) this.buckets.set(mat, []);
     this.buckets.get(mat).push(geo);
     return geo;
+  }
+
+  /** Add finished world-space geometry (keeps its own UVs and colours). */
+  raw(mat, geo) {
+    if (!this.buckets.has(mat)) this.buckets.set(mat, []);
+    this.buckets.get(mat).push(geo);
   }
 
   collide(x, z, w, d, h, base = 0) { this.world.addBox(x, z, w, d, h, base); }
@@ -54,7 +61,7 @@ export function house(k, { x, z, w = 6, d = 5, h = 3.4, ry = 0, roof = 'roofRed'
   // gable roof: ridge along local X
   const pitch = 0.62, half = d / 2 + 0.45, rise = Math.tan(pitch) * (d / 2), slab = half / Math.cos(pitch);
   for (const sz of [-1, 1]) {
-    const r = box(w + 0.9, 0.14, slab); r.rotateX(-sz * pitch); // outer edge low, ridge high
+    const r = box(w + 0.9, 0.14, slab); r.rotateX(sz * pitch); // outer edge low, ridge high
     L(0, h + rise / 2 + 0.05, sz * (half / 2 - 0.05), r, roof, 2);
   }
   L(0, h + rise + 0.05, 0, box(w + 1, 0.18, 0.3), 'timber', 1); // ridge beam
@@ -115,37 +122,19 @@ export function well(k, { x, z }) {
   k.put('water', new THREE.CircleGeometry(1.05, 16).rotateX(-Math.PI / 2), x, 0.75, z, 0, 2);
   for (const sx of [-1, 1]) k.put('timber', box(0.16, 2.4, 0.16), x + sx * 1.1, 1.2, z, 0, 1);
   k.put('timber', new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6).rotateZ(Math.PI / 2), x, 2.05, z, 0, 1);
-  for (const sz of [-1, 1]) { const r = box(2.8, 0.1, 1.2); r.rotateX(-sz * 0.6); k.put('roofRed', r, x, 2.65, z + sz * 0.45, 0, 1.5); }
+  for (const sz of [-1, 1]) { const r = box(2.8, 0.1, 1.2); r.rotateX(sz * 0.6); k.put('roofRed', r, x, 2.65, z + sz * 0.45, 0, 1.5); }
   k.put('planks', new THREE.CylinderGeometry(0.18, 0.15, 0.3, 8), x + 0.3, 1.4, z, 0, 0.6);
   k.collide(x, z, 2.5, 2.5, 1.0);
 }
 
-/** Stylised anime tree: tapered trunk + clustered faceted foliage (vertex-coloured greens). */
+/** Tree with a full painted canopy (foliage.js). */
 export function tree(k, { x, z, s = 1, kind = 'round' }, rnd) {
-  const trunk = new THREE.CylinderGeometry(0.2 * s, 0.38 * s, 2.6 * s, 7);
-  k.put('bark', trunk, x, 1.3 * s, z, 0, 1);
-  if (kind === 'pine') {
-    for (let i = 0; i < 4; i++) {
-      const c = new THREE.ConeGeometry((1.9 - i * 0.38) * s, 1.8 * s, 8);
-      k.put('leaves', tint(c, [0x355f34, 0x2f5530, 0x3c6b3a][i % 3]), x, (2.4 + i * 1.05) * s, z, rnd() * 3, 1);
-    }
-  } else {
-    const blobs = [[0, 3.6, 0, 1.7], [0.9, 3.1, 0.3, 1.2], [-0.8, 3.2, -0.4, 1.25], [0.2, 4.4, -0.2, 1.15], [-0.3, 3.0, 0.9, 1.05]];
-    for (const [bx, by, bz, br] of blobs) {
-      const g = new THREE.IcosahedronGeometry(br * s, 1);
-      jitter(g, 0.12 * s, rnd);
-      k.put('leaves', tint(g, [0x4f8a3c, 0x5f9a45, 0x447a34, 0x6aa84d][Math.floor(rnd() * 4)]), x + bx * s, by * s, z + bz * s, 0, 1);
-    }
-  }
+  const t = treeGeometry(kind, s, rnd), ry = rnd() * 6.28;
+  k.raw('bark', t.trunk.rotateY(ry).translate(x, 0, z)); k.raw('foliage', t.leaves.rotateY(ry).translate(x, 0, z));
   k.collide(x, z, 0.7 * s, 0.7 * s, 4 * s);
 }
 
-export function bush(k, { x, z, s = 1 }, rnd) {
-  for (let i = 0; i < 3; i++) {
-    const g = new THREE.IcosahedronGeometry((0.5 + rnd() * 0.3) * s, 1); jitter(g, 0.06, rnd);
-    k.put('leaves', tint(g, 0x4c8238), x + (rnd() - 0.5) * s, 0.45 * s, z + (rnd() - 0.5) * s, 0, 1);
-  }
-}
+export function bush(k, { x, z, s = 1 }, rnd) { k.raw('foliage', bushGeometry(s, rnd).translate(x, 0, z)); }
 
 export function rock(k, { x, z, s = 1 }, rnd) {
   const g = new THREE.DodecahedronGeometry(0.6 * s, 0); jitter(g, 0.15 * s, rnd); g.scale(1.3, 0.7, 1);
@@ -210,12 +199,4 @@ function jitter(g, amt, rnd) {
     p.setXYZ(i, p.getX(i) + a, p.getY(i) + b, p.getZ(i) + c);
   }
   g.computeVertexNormals();
-}
-
-function tint(g, hex) {
-  if (g.index) g = g.toNonIndexed();
-  const c = new THREE.Color(hex), n = g.attributes.position.count, arr = new Float32Array(n * 3);
-  for (let i = 0; i < n; i += 3) { const v = 0.85 + Math.random() * 0.3; for (let k = 0; k < 3 && i + k < n; k++) { arr[(i + k) * 3] = c.r * v; arr[(i + k) * 3 + 1] = c.g * v; arr[(i + k) * 3 + 2] = c.b * v; } }
-  g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
-  return g;
 }

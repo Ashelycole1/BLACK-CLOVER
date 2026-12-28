@@ -2,7 +2,6 @@
 // Callers keep a procedural fallback, so the game still works if a file is missing.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { toonGradient } from './skinning.js';
 
 const loader = new GLTFLoader();
 const cache = new Map();
@@ -14,7 +13,7 @@ export function loadProp(name) {
         if (!o.isMesh) return;
         o.castShadow = true;
         const m = o.material;
-        o.material = new THREE.MeshToonMaterial({ color: m.color, gradientMap: toonGradient(), emissive: m.emissive || 0x000000 });
+        o.material = new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.5, metalness: 0.3, emissive: m.emissive || 0x000000 });
       });
       return g.scene;
     }).catch(() => null));

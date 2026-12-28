@@ -16,14 +16,15 @@ varying float vAlpha; varying vec3 vColor;
 void main() {
   vec2 c = gl_PointCoord - 0.5; float d = dot(c, c);
   if (d > 0.25) discard;
-  gl_FragColor = vec4(vColor, vAlpha * (1.0 - d * 4.0));
+  float r = 1.0 - d * 4.0, star = max(0.0, 1.0 - abs(c.x) * 14.0) * r + max(0.0, 1.0 - abs(c.y) * 14.0) * r;
+  gl_FragColor = vec4(mix(vColor, vec3(1.0), r * r * r * 0.7), vAlpha * (r * r * 0.85 + star * 0.35)); // hot core, coloured fringe, faint glint
 }`;
 
 const _c = new THREE.Color();
 
 export class Vfx {
-  constructor(scene, particleCap = 300) {
-    this.scene = scene;
+  constructor(scene, particleCap = 300, floor = () => 0) {
+    this.scene = scene; this.floor = floor; this.fx = null; // fx = AnimeFx (set by main): shockwaves are drawn there
     // ---- particles ----
     const n = this.cap = particleCap;
     this.p = { x: new Float32Array(n), y: new Float32Array(n), z: new Float32Array(n), vx: new Float32Array(n),
@@ -105,7 +106,9 @@ export class Vfx {
     m.userData.t = life; m.userData.life = life; m.visible = true;
   }
 
-  ring(x, z, radius, color, life = 0.35, y = 0.05) {
+  ring(x, z, radius, color, life = 0.35, y = null) {
+    if (this.fx) { this.fx.spell.wave(x, z, radius * 1.1, color, life * 1.35, y === null ? null : this.floor(x, z) + y); return; }
+    y = this.floor(x, z) + (y ?? 0.05);
     const m = this.rings.find((r) => !r.visible) || this.rings[0];
     m.position.set(x, y, z); m.material.color.setHex(color);
     m.userData.t = life; m.userData.life = life; m.userData.r = radius; m.visible = true; m.scale.setScalar(0.1);
@@ -114,7 +117,7 @@ export class Vfx {
   /** Telegraph circle on the ground. Returns the decal so the owner can move/cancel it. */
   telegraph(x, z, radius, duration, owner) {
     const d = this.decals.find((g) => !g.visible) || this.decals[0];
-    d.position.set(x, 0.04, z); d.scale.setScalar(radius);
+    d.position.set(x, this.floor(x, z) + 0.05, z); d.scale.setScalar(radius);
     d.userData.t = 0; d.userData.dur = duration; d.userData.owner = owner; d.visible = true;
     d.userData.fill.scale.setScalar(0.01);
     return d;
@@ -136,7 +139,7 @@ export class Vfx {
       p.life[i] -= dt;
       p.vy[i] -= p.grav[i] * dt;
       p.x[i] += p.vx[i] * dt; p.y[i] += p.vy[i] * dt; p.z[i] += p.vz[i] * dt;
-      if (p.y[i] < 0.02) { p.y[i] = 0.02; p.vy[i] *= -0.3; }
+      const low = p.grav[i] > 0 ? this.floor(p.x[i], p.z[i]) + 0.02 : -99; if (p.y[i] < low) { p.y[i] = low; p.vy[i] *= -0.3; }
       pos[i * 3] = p.x[i]; pos[i * 3 + 1] = p.y[i]; pos[i * 3 + 2] = p.z[i];
       const u = Math.max(0, p.life[i] / p.max[i]);
       al[i] = u; sz[i] = p.size[i] * (0.5 + u * 0.5);

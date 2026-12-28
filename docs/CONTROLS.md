@@ -35,3 +35,11 @@ Tilt-only steering is hard for a 3D action game, so the phone is a **hybrid cont
 - Swing gesture: fast acceleration spike on `devicemotion` triggers `attack`.
 - Haptics: `navigator.vibrate` for rumble on hit/cast (Android; iOS Safari does not support it).
 - Calibrate button re-centers gyro.
+
+## Open world
+| Action | Keyboard | Gamepad |
+|--------|----------|---------|
+| Interact (beacon, shrine) | G or Enter | D-pad down |
+| World map and fast travel | M | D-pad up |
+
+Every bound action must also be listed in `BUTTONS` (`core/input/actions.js`); a unit test checks this.

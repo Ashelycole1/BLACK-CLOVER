@@ -4,15 +4,15 @@ import * as THREE from 'three';
 import { emit, EVENTS } from './events.js';
 
 export const QUALITY = Object.freeze({
-  low: { renderScale: 0.85, shadows: false, particleCap: 150, drawDistance: 70 },
-  medium: { renderScale: 1.0, shadows: false, particleCap: 220, drawDistance: 90 },
-  high: { renderScale: 1.0, shadows: true, particleCap: 300, drawDistance: 120 },
+  low: { renderScale: 0.85, shadows: false, particleCap: 150, drawDistance: 130 },
+  medium: { renderScale: 1.0, shadows: false, particleCap: 220, drawDistance: 145 },
+  high: { renderScale: 1.0, shadows: true, particleCap: 300, drawDistance: 160 },
 });
 const MAX_INTERNAL = { w: 1280, h: 720 }; // internal resolution cap
 
 export class Engine {
   constructor(container) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.info.autoReset = true;
@@ -44,7 +44,9 @@ export class Engine {
 
   applyQuality() {
     this.quality = QUALITY[this.qualityName];
-    this.renderer.shadowMap.enabled = this.quality.shadows;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.autoUpdate = this.quality.shadows; // off = scenery shadows baked once, see bakeShadows()
+    this.renderer.shadowMap.needsUpdate = true;
     // draw distance is enforced by fog (sky/mountains are fog-free backdrops)
     if (this.scene.fog) this.scene.fog.far = this.quality.drawDistance * 0.9;
     this.resize();
@@ -60,7 +62,19 @@ export class Engine {
     this.camera.updateProjectionMatrix();
   }
 
-  render() { this.renderer.render(this.scene, this.camera); }
+  /** Redraw the static shadow map once (after scenery finishes loading). */
+  bakeShadows() { this.renderer.shadowMap.needsUpdate = true; }
+
+  render() {
+    const sm = this.renderer.shadowMap;
+    if (this.stage) { sm.needsUpdate = true; this.renderer.render(this.stage.hall.scene, this.stage.camera); return; } // the lobby is on screen instead of the arena
+    if (!sm.needsUpdate || sm.autoUpdate) { this.renderer.render(this.scene, this.camera); return; }
+    // baking: leave characters (and what they hold) out, or their shadows would be frozen into the ground
+    const moving = [];
+    this.scene.traverse((o) => { if (o.isSkinnedMesh) o.traverse((c) => { if (c.castShadow) { c.castShadow = false; moving.push(c); } }); });
+    this.renderer.render(this.scene, this.camera);
+    for (const c of moving) c.castShadow = true;
+  }
 
   /**
    * Adaptive quality (PERFORMANCE.md): in 'auto' mode, if the average frame over 2 s is slower than 40 ms,

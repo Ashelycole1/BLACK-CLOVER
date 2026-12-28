@@ -111,12 +111,32 @@ export const TEX = {
     }
     if (rnd() < 2) for (let i = 0; i < 3; i++) { g.fillStyle = ['#f4e36b', '#f7f7f7', '#e98bb0'][i]; g.beginPath(); g.arc(s * (0.25 + i * 0.25), s * (0.35 + rnd() * 0.2), 5, 0, Math.PI * 2); g.fill(); }
   }),
+  leafClump: () => make('leafclump', 256, (g, s) => { // greyscale-ish: vertex colours supply the hue
+    g.clearRect(0, 0, s, s);
+    for (let i = 0; i < 190; i++) {
+      const a = rnd() * 6.283, r = Math.sqrt(rnd()) * s * 0.4, sh = 175 + rnd() * 80 | 0;
+      g.save(); g.translate(s / 2 + Math.cos(a) * r, s / 2 + Math.sin(a) * r); g.rotate(a + (rnd() - 0.5) * 1.6);
+      g.fillStyle = `rgb(${sh},${sh},${sh * 0.9 | 0})`; g.beginPath(); g.moveTo(-15, 0); g.quadraticCurveTo(0, -10, 17, 0); g.quadraticCurveTo(0, 10, -15, 0); g.fill(); g.restore();
+    }
+  }),
+  blades: () => make('blades', 128, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    for (let i = 0; i < 22; i++) {
+      const x = s * (0.08 + rnd() * 0.84), h = s * (0.4 + rnd() * 0.55), bend = (rnd() - 0.5) * 34, w = 4 + rnd() * 3, sh = 170 + rnd() * 85 | 0;
+      g.fillStyle = `rgb(${sh},${sh},${sh})`; g.beginPath(); g.moveTo(x - w, s); g.quadraticCurveTo(x - w * 0.4, s - h * 0.6, x + bend, s - h); g.quadraticCurveTo(x + w * 0.8, s - h * 0.5, x + w, s); g.fill();
+    }
+  }),
+  blossoms: () => make('blossoms', 128, (g, s) => {
+    g.clearRect(0, 0, s, s); g.lineWidth = 3; g.strokeStyle = '#5d8a45';
+    for (let i = 0; i < 6; i++) { const x = s * (0.14 + i * 0.145), y = s * (0.2 + rnd() * 0.4); g.beginPath(); g.moveTo(x + 4, s); g.lineTo(x, y); g.stroke();
+      g.fillStyle = '#fff'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + Math.cos(k * 1.257) * 6, y + Math.sin(k * 1.257) * 6, 5, 0, 6.3); g.fill(); } g.fillStyle = '#f3c14b'; g.beginPath(); g.arc(x, y, 4, 0, 6.3); g.fill(); }
+  }),
   cloud: () => make('cloud', 256, (g, s) => {
     g.clearRect(0, 0, s, s);
     for (let i = 0; i < 14; i++) {
       const x = s * (0.2 + rnd() * 0.6), y = s * (0.45 + rnd() * 0.2), r = s * (0.1 + rnd() * 0.14);
       const grd = g.createRadialGradient(x, y - r * 0.3, r * 0.1, x, y, r);
-      grd.addColorStop(0, 'rgba(255,248,240,0.95)'); grd.addColorStop(0.7, 'rgba(255,228,214,0.85)'); grd.addColorStop(1, 'rgba(255,220,210,0)');
+      grd.addColorStop(0, 'rgba(255,248,240,0.95)'); grd.addColorStop(0.7, 'rgba(255,255,255,0.85)'); grd.addColorStop(1, 'rgba(236,240,248,0)');
       g.fillStyle = grd; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
     }
   }),

@@ -75,12 +75,13 @@ export class Player {
     const wasBlack = this.gauge.blackAsta;
     this.gauge.update(dt);
     if (wasBlack && !this.gauge.blackAsta) emit(EVENTS.BLACK_ASTA, false);
-    if (this.alive && this.consume('transform') && this.gauge.transform()) { emit(EVENTS.BLACK_ASTA, true); this.cam?.shake(0.2, 0.15); this.fx?.flash(0.35); this.fx?.speedLines(0.9); }
-    if (this.gauge.blackAsta && this.fx && Math.random() < 0.7) this.fx.aura(p.x, p.y, p.z);
+    if (this.alive && this.consume('transform') && this.gauge.transform()) { emit(EVENTS.BLACK_ASTA, true); this.cam?.shake(0.2, 0.15); this.fx?.flash(0.35); this.fx?.speedLines(0.9); this.fx?.slam(p.x, p.z, 3, 0xff5a3c); this.fx?.spell.gust(p.x, p.y, p.z, 2, 5, 0.9, 0xff8a5a); this.cam?.kick?.(14, 0.7); }
 
     this.fsm.update(dt);
-    const landed = this.ctrl.integrate(dt);
-    if (landed) { emit(EVENTS.PLAYER_LAND); this.fx?.dust(p.x, p.z, 4, 0.7); }
+    const fall = this.ctrl.vel.y, landed = this.ctrl.integrate(dt);
+    if (landed) { const hard = fall < -11; emit(EVENTS.PLAYER_LAND); this.fx?.dust(p.x, p.z, hard ? 9 : 4, hard ? 1.2 : 0.7); if (hard) this.vfx?.ring(p.x, p.z, 1.8, 0xe8e2d4, 0.3); }
+    if (!this.ctrl.grounded && this.fx && (this.airT = (this.airT ?? 0) - dt) <= 0) { this.airT = 0.07; this.vfx?.burst(p.x + (Math.random() - 0.5) * 0.7, p.y + 0.2 + Math.random() * 1.2, p.z + (Math.random() - 0.5) * 0.7, 1, 0xd6eef5, 0.4, 0.4, 0.18, 0, -this.ctrl.vel.y * 0.12); } // air slipping past
+    if (this.sprinting && this.ctrl.grounded && this.fx && (this.stepT = (this.stepT ?? 0) - dt) <= 0) { this.stepT = 0.24; this.fx.dust(p.x, p.z, 1, 0.55); }
     this.stamina.update(dt, this.sprinting);
     if (this.gauge.blackAsta && this.vfx && Math.random() < 0.5) {
       this.vfx.burst(p.x + (Math.random() - 0.5) * 0.6, p.y + 0.5 + Math.random(), p.z + (Math.random() - 0.5) * 0.6, 1, Math.random() < 0.5 ? 0xe8ffe8 : 0x445544, 1, 0.5, 0.3, -2, 0.5);
@@ -231,7 +232,7 @@ const LOCO_STATES = {
         this.dodgeDir.x = Math.sin(this.yaw); this.dodgeDir.z = Math.cos(this.yaw);
       }
       this.yaw = Math.atan2(this.dodgeDir.x, this.dodgeDir.z);
-      this.fx?.dust(this.pos.x, this.pos.z, 5, 0.8);
+      this.fx?.dust(this.pos.x, this.pos.z, 5, 0.8); this.fx?.spell.rush(this.pos, this.yaw, 0.28, 0xcfeaf2); this.cam?.kick?.(5, 0.3);
       emit(EVENTS.PLAYER_DODGE);
     },
     update(dt) {
